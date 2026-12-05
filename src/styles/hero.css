@@ -91,3 +91,10 @@
 .hero__logo[hidden], .no-gl .hero__logo { display: none; }
 /* weicher Schatten unter dem Zeichen, nur auf großen Bildschirmen (kostet am Handy unnötig Leistung) */
 @media (min-width: 901px) { .hero__logo canvas { filter: drop-shadow(0 22px 26px rgba(0, 0, 0, .16)); } }
+
+/* Handy hochkant: der Start ist nur so hoch wie sein Inhalt, sonst steht eine große weiße Lücke
+   zwischen WhatsApp-Knopf und Name (05.12.2026). */
+@media (max-width: 600px) and (orientation: portrait) {
+  .hero { height: auto; min-height: 0; padding-bottom: clamp(48px, 16vw, 84px); }
+  .hero__center { align-self: start; margin-top: clamp(60px, 22vw, 104px); }
+}
