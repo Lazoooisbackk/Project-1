@@ -79,51 +79,105 @@
 
   </section>
 
-  <!-- Arbeiten: drei echte Kundenseiten, je im Handy, die Seite läuft von selbst durch (reines CSS) -->
-  <section class="manifest" id="arbeiten" aria-labelledby="works-title">
-    <p class="manifest__statement statement">
-      <span class="line-mask"><span class="line">Weggeklickt wird woanders.</span></span>
-    </p>
+  <!-- Arbeiten (seit 05.12.2026): ein Bogen mit drei Karten, der sich beim Scrollen dreht. Oben ein Schalter, mit dem man direkt
+       zu einer Karte springt. Logik: src/sections/arc.js, Aussehen: src/styles/arc.css.
+       Ohne JavaScript oder bei „Bewegung reduzieren“ stehen die drei Karten ruhig nebeneinander bzw. untereinander. -->
+  <section class="arcsec" id="arbeiten" aria-labelledby="works-title">
+    <div class="manifest">
+      <p class="manifest__statement statement">
+        <span class="line-mask"><span class="line">Weggeklickt wird woanders.</span></span>
+      </p>
+    </div>
 
-    <div class="works" data-works data-state="stack">
-      <h2 class="label works__title" id="works-title">Arbeiten</h2>
-      <div class="deck">
-        <div class="deck__stage">
-          <button class="screen screen--ounji" type="button" data-screen="ounji" aria-label="OUNJI">
-            <span class="screen__glow"></span>
-            <span class="screen__card">
-              <span class="screen__bar" aria-hidden="true"><i></i><i></i><i></i><span class="screen__url">www.ounji.at</span></span>
-              <span class="screen__view"><img class="screen__site" src="./works/ounji-computer.webp" srcset="./works/ounji-computer-640.webp 640w, ./works/ounji-computer.webp 1280w" sizes="(max-width: 900px) 80vw, 744px" width="1280" height="4276" alt="Die Website von OUNJI am Computer, läuft langsam von oben nach unten" loading="lazy" decoding="async"></span>
+    <div class="arc" data-arc>
+      <div class="arc__stage">
+        <div class="arc__glows" aria-hidden="true"><i class="arc__glow arc__glow--sahan"></i><i class="arc__glow arc__glow--ounji"></i><i class="arc__glow arc__glow--frei"></i></div>
+        <svg class="arc__orbit" aria-hidden="true" focusable="false"><path d="M0 0"/></svg>
+
+        <header class="arc__head">
+          <h2 class="arc__title" id="works-title">
+            <span class="sr-only">Arbeiten: eine Seite für den Marktstand, für das Beautystudio und für Ihren Betrieb</span>
+            <span aria-hidden="true">Eine Seite für
+              <span class="arc__reel"><span class="arc__reel-track"><span>den Marktstand</span><span>das Beautystudio</span><span>Ihren Betrieb</span></span></span>
             </span>
-          </button>
-          <button class="screen screen--sahan" type="button" data-screen="sahan" aria-label="Fleischerei Şahan">
-            <span class="screen__glow"></span>
-            <span class="screen__card">
-              <span class="screen__bar" aria-hidden="true"><i></i><i></i><i></i><span class="screen__url">fleischerei-sahan.vercel.app</span></span>
-              <span class="screen__view"><img class="screen__site" src="./works/sahan-computer.webp" srcset="./works/sahan-computer-640.webp 640w, ./works/sahan-computer.webp 1280w" sizes="(max-width: 900px) 80vw, 744px" width="1280" height="5670" alt="Die Website von Fleischerei Şahan am Computer, läuft langsam von oben nach unten" loading="lazy" decoding="async"></span>
-            </span>
-          </button>
-        </div>
-        <p class="deck__hint" data-deck-hint aria-live="polite">Tippen zum Auffächern</p>
+          </h2>
+          <div class="arc__switch" role="group" aria-label="Arbeit auswählen">
+            <span class="arc__thumb" aria-hidden="true"></span>
+            <button type="button" data-arc-go="0" aria-pressed="true">Şahan</button>
+            <button type="button" data-arc-go="1" aria-pressed="false">OUNJI</button>
+            <button type="button" data-arc-go="2" aria-pressed="false">Ihr Betrieb</button>
+          </div>
+        </header>
+
+        <ol class="arc__wheel">
+          <li class="arc-card arc-card--sahan" data-arc-card>
+            <div class="arc-card__tile">
+              <!-- Vorlage „Stapel“: die Abschnitte der Seite liegen schräg im Raum und ziehen langsam durch -->
+              <div class="tpl tpl--stapel" role="img" aria-label="Ausschnitte aus der Website der Fleischerei Şahan">
+                <div class="tpl__plane"><div class="tpl__run">
+                  <img src="./works/arc-sahan-s1.webp" width="680" height="425" alt="" loading="lazy" decoding="async">
+                  <img src="./works/arc-sahan-s2.webp" width="680" height="321" alt="" loading="lazy" decoding="async">
+                  <img src="./works/arc-sahan-s3.webp" width="680" height="226" alt="" loading="lazy" decoding="async">
+                  <img src="./works/arc-sahan-s4.webp" width="680" height="154" alt="" loading="lazy" decoding="async">
+                  <img src="./works/arc-sahan-s5.webp" width="680" height="279" alt="" loading="lazy" decoding="async">
+                  <img src="./works/arc-sahan-s6.webp" width="680" height="391" alt="" loading="lazy" decoding="async">
+                </div></div>
+              </div>
+            </div>
+            <div class="arc-card__info">
+              <div class="arc-card__who">
+                <h3 class="arc-card__name">Fleischerei Şahan</h3>
+                <p class="arc-card__meta">Fleischerei am Hannovermarkt, Wien 20</p>
+              </div>
+              <a class="arc-card__link" href="https://fleischerei-sahan.vercel.app/" target="_blank" rel="noopener">Seite ansehen<span class="sr-only">: Fleischerei Şahan (öffnet in einem neuen Tab)</span></a>
+              <p class="arc-card__text">Vorbestellen per WhatsApp mit fertiger Nachricht. Anrufen geht mit einem Fingertipp. Eigene Fotos und Videos vom Stand.</p>
+            </div>
+          </li>
+
+          <li class="arc-card arc-card--ounji" data-arc-card>
+            <div class="arc-card__tile">
+              <!-- Vorlage „Kreis“: sechs Handy-Ansichten drehen sich im Kreis -->
+              <div class="tpl tpl--orbit" role="img" aria-label="Ausschnitte aus der Website von OUNJI am Handy">
+                <div class="tpl__ring">
+                  <span class="orb"><img src="./works/arc-ounji-o1.webp" width="360" height="560" alt="" loading="lazy" decoding="async"></span>
+                  <span class="orb"><img src="./works/arc-ounji-o2.webp" width="360" height="560" alt="" loading="lazy" decoding="async"></span>
+                  <span class="orb"><img src="./works/arc-ounji-o3.webp" width="360" height="560" alt="" loading="lazy" decoding="async"></span>
+                  <span class="orb"><img src="./works/arc-ounji-o4.webp" width="360" height="560" alt="" loading="lazy" decoding="async"></span>
+                  <span class="orb"><img src="./works/arc-ounji-o5.webp" width="360" height="560" alt="" loading="lazy" decoding="async"></span>
+                  <span class="orb"><img src="./works/arc-ounji-o6.webp" width="360" height="560" alt="" loading="lazy" decoding="async"></span>
+                </div>
+              </div>
+            </div>
+            <div class="arc-card__info">
+              <div class="arc-card__who">
+                <h3 class="arc-card__name">OUNJI</h3>
+                <p class="arc-card__meta">Brows &amp; Lashes in Wien 3</p>
+              </div>
+              <a class="arc-card__link" href="https://www.ounji.at/" target="_blank" rel="noopener">Seite ansehen<span class="sr-only">: OUNJI (öffnet in einem neuen Tab)</span></a>
+              <p class="arc-card__text">Ein Onepager mit Preisliste, Terminanfrage über WhatsApp und Anbindung an Instagram.</p>
+            </div>
+          </li>
+
+          <li class="arc-card arc-card--frei" data-arc-card>
+            <div class="arc-card__tile">
+              <!-- Leere Karte: hier ist Platz für den nächsten Betrieb -->
+              <div class="tpl tpl--frei" aria-hidden="true">
+                <span class="frei__page frei__page--a"></span>
+                <span class="frei__page frei__page--b"></span>
+                <span class="frei__page frei__page--c"><span class="frei__plus"></span></span>
+              </div>
+            </div>
+            <div class="arc-card__info">
+              <div class="arc-card__who">
+                <h3 class="arc-card__name">Ihr Betrieb</h3>
+                <p class="arc-card__meta">Platz frei</p>
+              </div>
+              <a class="arc-card__link" href="#termin">Termin buchen</a>
+              <p class="arc-card__text">15 Minuten am Telefon, kostenlos. Sie sehen Ihre Startseite am Handy, bevor Sie sich entscheiden.</p>
+            </div>
+          </li>
+        </ol>
       </div>
-      <ul class="works__list">
-        <li class="work work--sahan">
-          <a class="work__link" href="https://fleischerei-sahan.vercel.app/" target="_blank" rel="noopener">
-            <span class="work__meta label">Fleischerei · Hannovermarkt, Wien 20</span>
-            <span class="work__name">Fleischerei Şahan</span>
-            <span class="work__text">Vorbestellen per WhatsApp mit fertiger Nachricht. Der Anruf-Knopf läutet nur in den Öffnungszeiten. Eigene Fotos und Videos vom Stand.</span>
-            <span class="work__url">fleischerei-sahan.vercel.app <i aria-hidden="true">↗</i></span>
-          </a>
-        </li>
-        <li class="work work--ounji">
-          <a class="work__link" href="https://www.ounji.at/" target="_blank" rel="noopener">
-            <span class="work__meta label">Brows &amp; Lashes · Wien 3</span>
-            <span class="work__name">OUNJI</span>
-            <span class="work__text">Ein Onepager mit Preisliste, Terminanfrage über WhatsApp und Anbindung an Instagram.</span>
-            <span class="work__url">www.ounji.at <i aria-hidden="true">↗</i></span>
-          </a>
-        </li>
-      </ul>
     </div>
   </section>
 
