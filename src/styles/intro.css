@@ -1,23 +1,23 @@
 /* Intro der Startseite (nur mit Skript-Klasse .js aus boot.js, nur ohne „weniger Bewegung“), reine CSS-Zeitleiste, ca. 3,4 s:
-   0,0–0,5 weißer Balken lädt auf Pflaume · 0,5–0,9 Lila quillt aus der Mitte · 0,75 „guskic“, 0,95 „studi“ ploppen
+   0,0–0,5 dunkler Balken lädt auf Hell · 0,5–0,9 die dunkle Fläche quillt aus der Mitte · 0,75 „guskic“, 0,95 „studi“ ploppen
    1,15–1,8 das grüne O fällt, schlägt auf, Stoßring · 1,9–2,05 Anlauf · 2,0–2,95 DURCHFLUG: die Kamera taucht durch das Loch im O,
    die Seite wird dahinter sichtbar und baut sich auf (Kopfleiste, Name, Satz, Knöpfe federn von unten ein). */
 .intro { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .js .intro {
     display: block; position: fixed; inset: 0; z-index: 200; overflow: hidden; pointer-events: none;
-    background: var(--ink);
+    background: var(--hell);
     animation: intro-grund 1ms linear .9s forwards, intro-aus 1ms linear 3s forwards;
   }
 }
 @keyframes intro-grund { to { background-color: transparent; } }
 @keyframes intro-aus { 0% { visibility: visible; } 1%, 100% { visibility: hidden; } }
 
-/* Lila Fläche: quillt aus der Mitte (wackelnder Rand), bleibt bis zum Durchflug, dann übernimmt die Platte mit dem Loch */
-.intro__lila {
+/* Dunkle Fläche (Farbe des Starts): quillt aus der Mitte (wackelnder Rand), bleibt bis zum Durchflug, dann übernimmt die Platte mit dem Loch */
+.intro__flaeche {
   position: absolute; z-index: 1; left: 50%; top: 50%; width: 170vmax; height: 170vmax; margin: -85vmax 0 0 -85vmax;
   width: calc(hypot(100vw, 100vh) * 1.1); height: calc(hypot(100vw, 100vh) * 1.1); margin: calc(hypot(100vw, 100vh) * -.55) 0 0 calc(hypot(100vw, 100vh) * -.55);
-  background: var(--violet); border-radius: 50% / 50%;
+  background: var(--dunkel); border-radius: 50% / 50%;
   scale: 0;
   animation: intro-blase 2.1s linear both;
 }
@@ -32,10 +32,10 @@
 /* Balken */
 .intro__bar {
   position: absolute; z-index: 2; left: 50%; top: 50%; width: min(56vw, 320px); height: 10px; margin: -5px 0 0 calc(min(56vw, 320px) / -2);
-  border-radius: 99px; background: rgba(246, 235, 217, .22); overflow: hidden;
+  border-radius: 99px; background: var(--strich); overflow: hidden;
   animation: intro-balken-weg .16s ease-in .5s both;
 }
-.intro__bar span { display: block; height: 100%; border-radius: 99px; background: var(--cream); transform-origin: 0 50%; animation: intro-balken .46s cubic-bezier(.65, 0, .3, 1) both; }
+.intro__bar span { display: block; height: 100%; border-radius: 99px; background: var(--dunkel); transform-origin: 0 50%; animation: intro-balken .46s cubic-bezier(.65, 0, .3, 1) both; }
 @keyframes intro-balken { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes intro-balken-weg { to { transform: scale(0); } }
 
@@ -44,7 +44,7 @@
 .intro__name {
   display: flex; align-items: baseline; white-space: nowrap;
   font-weight: 800; font-size: clamp(2.4rem, 14vw, 11.5rem); line-height: .95; letter-spacing: -.04em;
-  color: var(--cream); -webkit-text-stroke: .035em var(--ink); paint-order: stroke fill; text-shadow: .05em .06em 0 var(--ink);
+  color: var(--weiss);
 }
 .intro__w1, .intro__w2 { position: relative; z-index: 2; display: inline-block; transform-origin: 50% 85%; animation: intro-plopp .4s both, intro-text-weg .32s ease-in 1.98s forwards; }
 .intro__w1 { margin-right: .24em; animation-delay: .75s, 1.98s; }
@@ -71,14 +71,14 @@
 }
 .intro__o {
   position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
-  fill: var(--lime); stroke: var(--ink); stroke-width: 6; paint-order: stroke fill;
+  fill: var(--gruen);
   animation: intro-tauchen 3.6s linear both;
 }
-.intro__schatten { fill: var(--ink); stroke: var(--ink); }
-/* Lila Platte mit dem Loch genau an der Stelle des O-Lochs (gleiches abgerundetes Quadrat wie im Zeichen) */
+.intro__schatten { display: none; }   /* ruhiger Look: kein harter Schatten unter dem O */
+/* Platte in der Farbe des Starts, mit dem Loch genau an der Stelle des O-Lochs (gleiches abgerundetes Quadrat wie im Zeichen) */
 .intro__platte {
   position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: -1;
-  fill: var(--violet); visibility: hidden;
+  fill: var(--dunkel); visibility: hidden;
   animation: intro-tauchen-platte 3.6s linear both;
 }
 /* Anlauf (kleiner), dann Durchflug: Maßstab wächst nach und nach schneller, dazu eine Drehung */
@@ -93,7 +93,7 @@
 }
 /* Stoßring beim Aufprall */
 .intro__stoss {
-  position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: 50%; border: 4px solid var(--ink); opacity: 0;
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: 50%; border: 3px solid var(--gruen); opacity: 0;
   animation: intro-stoss .5s ease-out 1.46s both;
 }
 @keyframes intro-stoss { 0% { opacity: .9; scale: .9; } 100% { opacity: 0; scale: 3.4; } }

@@ -4,22 +4,24 @@
 @font-face { font-family: 'Bricolage'; font-weight: 200 800; font-display: swap; src: url('/fonts/bricolage-grotesque-s-cedilla-wght.woff2') format('woff2'); unicode-range: U+015E-015F; }
 @font-face { font-family: 'JetBrains Mono'; font-weight: 700; font-display: swap; src: url('/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
 
-/* Farben kommen aus den Figuren (Mädchen, Junge): Lila als Bühne, Pflaume für Schrift und Linien, dazu Lime, Orange, Kobalt, Himbeere.
-   Die Namen --violet, --ink, --cream bleiben, damit alle Regeln weiter passen. Weiß nur als Kartenfläche. */
+/* Drei Farben, sonst keine: Dunkel (Start, Schrift, dunkle Abschnitte), Hell (Fläche) und Grün (Knöpfe, das O).
+   Weiß nur für Karten. Alles andere wird aus diesen gemischt. Die Figuren bringen noch eigene Farben mit, sie kommen zuletzt. */
 :root {
-  --violet: #A78BFA;      /* Lila: Start */
-  --lime: #C8F04A;
-  --ink: #2A1630;         /* Pflaume: Schrift, Linien, harte Schatten */
-  --cream: #F6EBD9;
-  --orange: #FF6B2C;
-  --kobalt: #3346E0;
-  --himbeere: #E83A72;
-  --ink-soft: #5B4A63;
+  --dunkel: #000000;
+  --hell: #F4F4F4;
+  --gruen: #C8F04A;
   --weiss: #FFFFFF;
 
-  --line: 2px solid var(--ink);
-  --shadow-hart: 4px 4px 0 var(--ink);
-  --shadow-gross: 6px 6px 0 var(--ink);
+  --leise: color-mix(in srgb, var(--dunkel) 72%, var(--weiss));          /* Nebentext auf hell */
+  --hell-leise: color-mix(in srgb, var(--weiss) 76%, var(--dunkel));     /* Nebentext auf dunkel */
+  --dunkel-2: color-mix(in srgb, var(--weiss) 9%, var(--dunkel));        /* Fläche auf dunkel, etwa der Code-Reiter */
+  --strich: color-mix(in srgb, var(--dunkel) 15%, transparent);          /* feine Linien auf hell */
+  --strich-hell: color-mix(in srgb, var(--weiss) 22%, transparent);      /* feine Linien auf dunkel */
+  --strich-stark: color-mix(in srgb, var(--dunkel) 55%, var(--weiss));   /* Rand von Eingabefeldern: mindestens 3:1 zu Weiß */
+  --fehler: #B3261E;                                                      /* nur für Hinweise im Formular */
+
+  --line: 1px solid var(--strich);
+  --schatten: 0 1px 2px rgba(10, 16, 30, .06), 0 12px 28px -16px rgba(10, 16, 30, .22);
   --radius-md: 16px;
   --radius-lg: 24px;
   --radius-pill: 999px;
