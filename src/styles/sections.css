@@ -62,7 +62,7 @@
 .werk__bild { position: relative; padding: 28px 28px 0; background: var(--violet); border-bottom: var(--line); overflow: hidden; }
 .werk__bild--hell { background: var(--lime); }
 .werk__desk { display: block; width: 84%; border: var(--line); border-bottom: 0; border-radius: 12px 12px 0 0; overflow: hidden; background: var(--ink); }
-.werk__desk img { width: 100%; height: auto; }
+.werk__desk img { width: 100%; height: auto; aspect-ratio: 960 / 560; object-fit: cover; object-position: top; }   /* unten endet der Ausschnitt vor dem nächsten Abschnitt der gezeigten Seite */
 .werk__handy {
   position: absolute; right: 6%; bottom: -12%; width: 24%;
   border: var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-hart); background: var(--ink);
@@ -189,9 +189,12 @@ html:not(.js) .kontakt__ohnejs { display: block; }
 .fuss__zeile::before { content: ''; display: block; height: 1px; margin-bottom: 20px; background: var(--cream); opacity: .22; }
 
 /* ========== schmaler ========== */
-@media (max-width: 980px) {
+/* drei Preis-Spalten brauchen Platz: darunter brechen die Knöpfe um, also zwei Spalten und die Betreuung breit darunter */
+@media (max-width: 1130px) {
   .preise { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .preis--pflege { grid-column: 1 / -1; }
+}
+@media (max-width: 980px) {
   .fuss__in { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 760px) {

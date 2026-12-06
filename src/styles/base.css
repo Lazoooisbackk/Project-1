@@ -24,6 +24,8 @@ button, input, textarea { font: inherit; color: inherit; }
 
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
 .on-dunkel :focus-visible { outline-color: var(--lime); }
+/* helle Flächen im dunklen Abschnitt (weiße Karte, Lime-Streifen): dort wieder der dunkle Ring */
+.on-dunkel .karte :focus-visible, .on-dunkel .werk-frei :focus-visible { outline-color: var(--ink); }
 
 .wrap { width: 100%; max-width: calc(var(--max) + 2 * var(--pad)); margin: 0 auto; padding: 0 var(--pad); }
 
@@ -37,23 +39,28 @@ button, input, textarea { font: inherit; color: inherit; }
   cursor: pointer;
   transition: transform .12s ease, box-shadow .12s ease;
 }
-.btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
+@media (hover: hover) { .btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); } }
 .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
 .btn--lime { background: var(--lime); }
 .btn--ink { background: var(--ink); color: var(--cream); box-shadow: 4px 4px 0 var(--violet); }
-.btn--ink:hover { box-shadow: 5px 5px 0 var(--violet); }
+@media (hover: hover) { .btn--ink:hover { box-shadow: 5px 5px 0 var(--violet); } }
 .btn--ink:active { box-shadow: 1px 1px 0 var(--violet); }
 .btn--klein { min-height: 44px; padding: 8px 18px; font-size: 1rem; box-shadow: 3px 3px 0 var(--ink); }
-.btn--klein:hover { box-shadow: 4px 4px 0 var(--ink); }
+@media (hover: hover) { .btn--klein:hover { box-shadow: 4px 4px 0 var(--ink); } }
 .btn svg { width: 22px; height: 22px; flex: none; fill: currentColor; }
 /* Auf dunklem Grund braucht der harte Schatten eine helle Farbe */
 .on-dunkel .btn { box-shadow: 4px 4px 0 var(--violet); }
-.on-dunkel .btn:hover { box-shadow: 5px 5px 0 var(--violet); }
+@media (hover: hover) { .on-dunkel .btn:hover { box-shadow: 5px 5px 0 var(--violet); } }
 .on-dunkel .btn:active { box-shadow: 1px 1px 0 var(--violet); }
 
 .link { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.link:hover { text-decoration-color: var(--himbeere); }
-.on-dunkel .link:hover { text-decoration-color: var(--lime); }
+@media (hover: hover) {
+  .link:hover { text-decoration-color: var(--himbeere); }
+  .on-dunkel .link:hover { text-decoration-color: var(--lime); }
+  .on-dunkel .karte .link:hover { text-decoration-color: var(--himbeere); }
+}
+/* Häkchen als Zeichnung: das Zeichen ✓ fehlt in beiden Schriften und käme sonst dünn aus der Systemschrift */
+.ok { display: inline-block; width: .82em; height: .82em; margin-left: .32em; vertical-align: -.07em; }
 
 /* ---------- Abschnitte ---------- */
 .sec { padding: var(--sec) 0; border-top: var(--line); }
@@ -64,7 +71,7 @@ button, input, textarea { font: inherit; color: inherit; }
   font-weight: 800; font-size: clamp(2.25rem, 5.4vw, 4.25rem); line-height: .98; letter-spacing: -.04em;
   max-width: 16ch; text-wrap: balance;
 }
-.sec__lead { margin-top: 18px; max-width: 46ch; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); color: var(--ink-soft); }
+.sec__lead { margin-top: 18px; max-width: 46ch; text-wrap: pretty; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); color: var(--ink-soft); }
 .sec--ink .sec__lead { color: var(--cream); opacity: .82; }
 .sec__kopf { margin-bottom: clamp(36px, 5vw, 64px); }
 

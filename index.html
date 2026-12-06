@@ -38,6 +38,7 @@
 
 <!-- Zeichen, die mehrmals vorkommen -->
 <svg class="sr-only" aria-hidden="true" focusable="false">
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M3.5 12.8l5.6 5.7L20.5 6" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
   <symbol id="i-tel" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></symbol>
 </svg>
@@ -98,7 +99,7 @@
                 <li class="is-in" data-step="380"><span class="c-t">&lt;/a&gt;</span></li>
                 <li data-step="380"><span class="c-t">&lt;/header&gt;</span><span class="code__cur"></span></li>
               </ol>
-              <span class="code__live" data-step="500">Online ✓</span>
+              <span class="code__live" data-step="500">Online<svg class="ok" aria-hidden="true" focusable="false"><use href="#i-ok"/></svg></span>
               </div>
               <div class="ui ui--site" data-step="750">
                 <div class="site__bar"><span class="site__logo"></span><b>Ihr Betrieb</b></div>
@@ -119,7 +120,7 @@
     <div class="wrap">
       <div class="sec__kopf">
         <h2 class="sec__title" id="h-leistungen">Das nimmt Ihnen die Seite ab.</h2>
-        <p class="sec__lead">Vier Dinge bringt jede Seite mit, egal ob eine Seite oder mehrere.</p>
+        <p class="sec__lead">Vier Dinge bringt jede Website mit, egal ob sie eine Seite hat oder mehrere.</p>
       </div>
 
       <ul class="abnahme">
@@ -130,8 +131,8 @@
             <p>Ihre Kundschaft tippt auf einen Knopf und schickt eine fertige Nachricht. Sie antworten, wann es Ihnen passt.</p>
           </div>
           <div class="mock mock--wa" aria-hidden="true">
-            <span class="mock__knopf"><svg focusable="false"><use href="#i-wa"/></svg>Per WhatsApp vorbestellen</span>
-            <p class="mock__nachricht">Grüß Gott! Ich möchte vorbestellen: …<br>Abholung am: …</p>
+            <span class="mock__knopf"><svg focusable="false"><use href="#i-wa"/></svg>Vorbestellen</span>
+            <p class="mock__nachricht">Grüß Gott! Ich möchte vorbestellen:&nbsp;…<br>Abholung am:&nbsp;…</p>
           </div>
         </li>
 
@@ -155,7 +156,7 @@
           </div>
           <div class="mock mock--handy" aria-hidden="true">
             <span class="mock__geraet"><i></i><i></i><i></i><i></i></span>
-            <span class="mock__notiz mono">fertig geladen ✓</span>
+            <span class="mock__notiz mono">fertig geladen<svg class="ok" aria-hidden="true" focusable="false"><use href="#i-ok"/></svg></span>
           </div>
         </li>
 
@@ -298,8 +299,8 @@
         <li class="schritt schritt--ziel">
           <span class="schritt__nr mono" aria-hidden="true">3</span>
           <h3 class="schritt__titel">Live in 10 Tagen.</h3>
-          <p>Texte, Bilder, Domain: ich richte alles ein, Sie geben frei.</p>
-          <span class="schritt__ziel" aria-hidden="true">Online ✓</span>
+          <p>Texte, Bilder, Domain: Ich richte alles ein, Sie geben frei.</p>
+          <span class="schritt__ziel" aria-hidden="true">Online<svg class="ok" aria-hidden="true" focusable="false"><use href="#i-ok"/></svg></span>
         </li>
       </ol>
     </div>

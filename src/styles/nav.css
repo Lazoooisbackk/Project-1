@@ -7,7 +7,7 @@
   background: var(--cream); color: var(--ink);
   border: var(--line); border-radius: var(--radius-pill); box-shadow: var(--shadow-hart);
 }
-.nav__home { display: flex; align-items: center; min-height: 44px; padding: 0 6px; border-radius: 12px; }
+.nav__home { display: flex; align-items: center; flex: none; min-height: 44px; padding: 0 6px; border-radius: 12px; }
 .nav__home img { width: 32px; height: 32px; }
 .nav__home { gap: 10px; text-decoration: none; }
 .nav__name { font-weight: 800; font-size: 1.125rem; letter-spacing: -.02em; white-space: nowrap; }
@@ -16,14 +16,18 @@
   display: flex; align-items: center; min-height: 44px; padding: 0 14px;
   border-radius: var(--radius-pill); font-weight: 600; text-decoration: none;
 }
-.nav__links a:hover { background: var(--lime); }
 .nav__cta { margin-left: 6px; box-shadow: none; }
-.nav__cta:hover { box-shadow: 3px 3px 0 var(--ink); }
+.nav__home + .nav__cta { margin-left: auto; }   /* Unterseiten haben keine Menüpunkte: der Knopf steht trotzdem rechts */
 .nav__menu {
   display: none; align-items: center; min-height: 44px; padding: 0 16px;
   background: none; border: 0; border-radius: var(--radius-pill); font-weight: 700; cursor: pointer;
 }
-.nav__menu:hover { background: var(--lime); }
+/* Zeiger-Effekte nur dort, wo es einen Zeiger gibt: am Handy bleiben sie sonst nach dem Tippen kleben */
+@media (hover: hover) {
+  .nav__links a:hover { background: var(--lime); }
+  .nav__cta:hover { box-shadow: 3px 3px 0 var(--ink); }
+  .nav__menu:hover { background: var(--lime); }
+}
 
 @media (max-width: 860px) {
   .nav__bar { padding-left: 12px; }
@@ -36,4 +40,12 @@
   }
   .nav__links a { min-height: 52px; padding: 0 16px; font-size: 1.125rem; font-weight: 700; border-radius: 14px; }
   .nav.is-open .nav__links { display: flex; }
+}
+/* schmale Handys: auf den Unterseiten bleibt das O, der Name ist nur noch für Vorleseprogramme da */
+@media (max-width: 380px) {
+  .nav__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 343px) {
+  .nav__cta { padding: 8px 12px; }
+  .nav__menu { padding: 0 10px; }
 }
