@@ -1,5 +1,5 @@
-/* Start: Marke groß, darunter das Versprechen. Daneben die Frau: auf dem Handy in ihrer Hand entsteht eine Website. */
-.hero { position: relative; background: var(--violet); color: var(--ink); overflow: clip; }
+/* Start: oben klein die Marke, groß darunter, was es gibt. Daneben die Frau: auf dem Handy in ihrer Hand entsteht eine Website. */
+.hero { position: relative; background: var(--dunkel); color: var(--weiss); overflow: clip; }
 .hero__in {
   max-width: calc(var(--max) + 2 * var(--pad)); margin: 0 auto;
   padding: calc(var(--nav-h) + 12px + clamp(16px, 3vh, 36px)) var(--pad) 0;
@@ -10,22 +10,19 @@
 .hero__title { font-weight: 800; }
 .hero__brand {
   display: flex; align-items: baseline; white-space: nowrap;
-  font-size: clamp(3.2rem, 6.5vw, 6.9rem); line-height: .95; letter-spacing: -.04em;
-  color: var(--cream);
-  -webkit-text-stroke: .035em var(--ink); paint-order: stroke fill;
-  text-shadow: .05em .06em 0 var(--ink);
+  font-size: clamp(1.5rem, 2.1vw, 1.9rem); line-height: 1; letter-spacing: -.03em;
+  color: var(--weiss);
 }
 .hero__o {
   width: .72em; height: .72em; margin-left: .05em; flex: none; align-self: center; transform: translateY(.07em);
-  fill: var(--lime); stroke: var(--ink); stroke-width: 6; paint-order: stroke fill; overflow: visible;
-  filter: drop-shadow(.05em .06em 0 var(--ink));
+  fill: var(--gruen); overflow: visible;
 }
 .hero__claim {
-  display: block; margin-top: .5em; max-width: 12ch;
-  font-size: clamp(2rem, 3.7vw, 3.75rem); line-height: 1; letter-spacing: -.035em; color: var(--ink);
+  display: block; margin-top: .55em; max-width: 12ch;
+  font-size: clamp(2.6rem, 4.3vw, 4.75rem); line-height: 1; letter-spacing: -.04em; color: var(--weiss);   /* nicht größer: auf Laptops steht die Sprechblase gleich daneben */
   text-wrap: balance;
 }
-.hero__sub { margin-top: 24px; max-width: 29ch; font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.42; font-weight: 500; }
+.hero__sub { margin-top: 24px; max-width: 29ch; font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.42; font-weight: 500; color: var(--hell-leise); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
 
 /* ---------- Bühne: die Frau ---------- */
@@ -49,12 +46,12 @@
 .phone__ui { position: absolute; inset: 0; transform: rotate(2.4deg); transform-origin: 50% 0; }
 /* Sichtbar ist etwa 24–88 % der Breite: links liegen ihre Finger darüber. Ablauf: Code tippt sich, „Online“, die fertige Seite fährt hoch. */
 .ui { position: absolute; inset: 0; padding: 10cqw 12cqw 0 21cqw; }
-.ui--code { background: var(--ink); color: var(--cream); font-size: 13cqw; }   /* Zeilenhöhe wächst mit dem Handy mit, sonst rutscht der Code auf kleinen Bildschirmen nach unten */
+.ui--code { background: var(--dunkel); color: var(--weiss); font-size: 13cqw; }   /* Zeilenhöhe wächst mit dem Handy mit, sonst rutscht der Code auf kleinen Bildschirmen nach unten */
 .code__tab {
   display: inline-flex; align-items: center; gap: 2cqw; margin-bottom: 6cqw; padding: 2cqw 3.4cqw;
-  font: 700 4.4cqw/1 var(--mono); background: #45294F; border-radius: 2.4cqw;
+  font: 700 4.4cqw/1 var(--mono); background: var(--dunkel-2); border-radius: 2.4cqw;
 }
-.code__tab i { width: 2.6cqw; height: 2.6cqw; border-radius: 50%; background: var(--lime); }
+.code__tab i { width: 2.6cqw; height: 2.6cqw; border-radius: 50%; background: var(--gruen); }
 .code { font: 700 5cqw/1.8 var(--mono); }
 /* Ohne Skript steht gleich die fertige Seite da; nur mit Skript beginnt es leer und tippt sich */
 .code li { white-space: nowrap; }
@@ -62,35 +59,35 @@
 .js .code li.is-on { clip-path: inset(0 -10% 0 0); }
 .code .is-in { padding-left: 4cqw; }
 .code .is-in2 { padding-left: 8cqw; }
-.c-t { color: var(--lime); }
-.c-a { color: #FF9A6B; }
-.code__cur { display: inline-block; width: 2.6cqw; height: 5.6cqw; margin-left: 1cqw; vertical-align: -.8cqw; background: var(--cream); animation: blink 1s steps(2, start) infinite; }
+.c-t { color: var(--gruen); }
+.c-a { color: var(--hell-leise); }
+.code__cur { display: inline-block; width: 2.6cqw; height: 5.6cqw; margin-left: 1cqw; vertical-align: -.8cqw; background: var(--weiss); animation: blink 1s steps(2, start) infinite; }
 .code__live {
   display: inline-block; margin-top: 7cqw; padding: 2.6cqw 4.4cqw;
-  background: var(--lime); color: var(--ink); border-radius: var(--radius-pill);
+  background: var(--gruen); color: var(--dunkel); border-radius: var(--radius-pill);
   font: 800 5.8cqw/1 var(--sans);
 }
 .js .code__live { transform: scale(0); transition: transform .4s cubic-bezier(.2, 1.6, .4, 1); }
 .js .code__live.is-on { transform: none; }
 @keyframes blink { to { visibility: hidden; } }
 
-.ui--site { background: var(--cream); color: var(--ink); }
+.ui--site { background: var(--hell); color: var(--dunkel); }
 .js .ui--site { transform: translateY(104%); transition: transform .65s cubic-bezier(.2, .9, .25, 1); }
 .js .ui--site.is-on { transform: none; }
 .site__bar { display: flex; align-items: center; gap: 2.6cqw; margin-bottom: 5cqw; font: 800 5.4cqw/1 var(--sans); }
-.site__logo { width: 8cqw; height: 8cqw; border-radius: 2.4cqw; background: var(--orange); border: .8cqw solid var(--ink); }
+.site__logo { width: 8cqw; height: 8cqw; border-radius: 2.4cqw; background: var(--dunkel); }
 .site__hero {
   display: grid; align-content: end; gap: 1cqw; height: 42cqw; padding: 4cqw 5cqw;
-  background: var(--orange); color: var(--ink); border: .8cqw solid var(--ink); border-radius: 4cqw; box-shadow: 1cqw 1.2cqw 0 var(--ink);
+  background: var(--dunkel); color: var(--weiss); border-radius: 4cqw;
 }
 .site__hero b { font: 800 9.4cqw/1 var(--sans); letter-spacing: -.03em; }
 .site__hero small { font: 700 4.4cqw/1 var(--mono); }
 .site__btn {
   display: block; margin: 6cqw 0; padding: 3.4cqw 0; text-align: center;
-  background: var(--lime); border: .8cqw solid var(--ink); border-radius: var(--radius-pill); box-shadow: 1cqw 1.2cqw 0 var(--ink);
+  background: var(--gruen); color: var(--dunkel); border-radius: var(--radius-pill);
   font: 800 5.4cqw/1 var(--sans);
 }
-.site__line { display: block; height: 2.6cqw; margin-bottom: 3cqw; border-radius: 9px; background: var(--ink); opacity: .18; }
+.site__line { display: block; height: 2.6cqw; margin-bottom: 3cqw; border-radius: 9px; background: var(--dunkel); opacity: .18; }
 .site__line.is-short { width: 62%; }
 
 /* ---------- Sprechblase: sie grüßt und fragt nach dem Problem ---------- */
@@ -98,14 +95,14 @@
 .frau { margin-top: 78px; }
 .blase {
   position: absolute; z-index: 6; left: 0; bottom: calc(100% - 20px); width: max-content; max-width: min(56%, 250px);
-  padding: 13px 17px 15px; background: var(--cream); color: var(--ink);
-  border: var(--line); border-radius: 20px; box-shadow: var(--shadow-hart);
+  padding: 13px 17px 15px; background: var(--weiss); color: var(--dunkel);
+  border-radius: 20px; box-shadow: var(--schatten);
   font-size: 1.0625rem; line-height: 1.3; font-weight: 500; text-wrap: balance;
 }
 .blase b { display: block; margin-bottom: 2px; font-weight: 800; font-size: 1.4rem; line-height: 1.1; letter-spacing: -.02em; }
 .blase::after {
-  content: ''; position: absolute; right: 26px; bottom: -11px; width: 18px; height: 18px;
-  background: var(--cream); border-right: var(--line); border-bottom: var(--line); transform: rotate(45deg);
+  content: ''; position: absolute; right: 26px; bottom: -8px; width: 18px; height: 18px;
+  background: var(--weiss); transform: rotate(45deg);
 }
 .js .blase { opacity: 0; transform: translateY(10px) scale(.94); transform-origin: 80% 100%; transition: opacity .25s ease, transform .5s cubic-bezier(.2, 1.5, .4, 1); }
 .js .blase.is-on { opacity: 1; transform: none; }
@@ -114,7 +111,7 @@
 @media (min-width: 1180px) {
   .frau { margin-top: 0; }
   .blase { left: auto; right: 94%; bottom: auto; top: 33%; max-width: 215px; transform: rotate(-3deg); }   /* links neben ihrer Hand, nicht auf den Fingern */
-  .blase::after { right: -11px; bottom: auto; top: 44%; border-bottom: 0; border-top: var(--line); }
+  .blase::after { right: -8px; bottom: auto; top: 44%; }
   .js .blase { transform: translateX(-24px) rotate(-3deg) scale(.94); transform-origin: 100% 50%; }
   .js .blase.is-on { transform: rotate(-3deg); }
 }
@@ -123,38 +120,38 @@
 @media (max-width: 899px) {
   .hero__in { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .hero__copy { padding-bottom: 0; }
-  .hero__brand { font-size: clamp(2.9rem, 11vw, 6.4rem); }
-  .hero__claim { font-size: clamp(2rem, 6vw, 3.4rem); max-width: 14ch; }
-  .hero__sub { max-width: 34ch; font-size: 1.25rem; }
+  .hero__brand { font-size: clamp(1.5rem, 4vw, 1.9rem); }
+  .hero__claim { font-size: clamp(2.6rem, 8vw, 4.4rem); max-width: 13ch; }
+  .hero__sub { max-width: 36ch; font-size: 1.25rem; }
   .hero__stage { justify-content: flex-end; margin-top: 8px; }
   .frau { width: min(66vw, 520px); margin: 0 2vw -4vw 0; }
   .blase { left: auto; right: 88%; bottom: 62%; max-width: min(240px, 30vw); }
-  .blase::after { right: -11px; bottom: auto; top: 44%; border-bottom: 0; border-top: var(--line); }
+  .blase::after { right: -8px; bottom: auto; top: 44%; }
 }
 
-/* ---------- Handy: Marke, Versprechen, dann gleich die Frau. Der Satz und die Knöpfe stehen darunter auf cream. ---------- */
+/* ---------- Handy: Marke, was es gibt, dann gleich die Frau. Der Satz und die Knöpfe stehen darunter auf hell. ---------- */
 @media (max-width: 640px) {
-  .hero__in { padding-top: calc(var(--nav-h) + 12px + 22px); }
+  .hero__in { padding-top: calc(var(--nav-h) + 12px + 26px); }
   .hero__copy { display: contents; }
   .hero__title { order: 1; }
   .hero__stage { order: 2; }
   .hero__sub { order: 3; }
   .hero__actions { order: 4; }
-  .hero__brand { font-size: clamp(2.5rem, 12.6vw, 4.6rem); }
-  .hero__claim { margin-top: .46em; font-size: clamp(1.9rem, 9vw, 2.9rem); line-height: 1.02; max-width: none; }
+  .hero__brand { font-size: 1.4rem; }
+  .hero__claim { margin-top: .5em; font-size: clamp(2.3rem, 11vw, 3.3rem); line-height: 1.02; max-width: none; }
 
   /* Die Frau steht rechts, links bleibt ein Streifen frei: dort beginnt die Sprechblase */
   .hero__stage { --frei: calc(20vw - 2 * var(--pad)); margin-top: 0; }
   .frau { width: 80vw; margin: 22px 0 -5vw auto; }
-  /* die Blase steht hier im Fluss über dem Bild: egal wie viele Zeilen sie hat, der Abstand zum Versprechen bleibt gleich */
+  /* die Blase steht hier im Fluss über dem Bild: egal wie viele Zeilen sie hat, der Abstand zum Satz darüber bleibt gleich */
   .blase { position: relative; left: auto; right: auto; bottom: auto; margin: 0 0 -10px calc(-1 * var(--frei)); max-width: calc(52% + var(--frei)); padding: 11px 14px 13px; font-size: 1rem; }
   .blase b { font-size: 1.3rem; }
   /* Spitze unten rechts, nach rechts geneigt: sie zeigt an ihrem Handy vorbei zu ihr */
-  .blase::after { right: 16px; top: auto; bottom: -11px; border-top: 0; border-bottom: var(--line); transform: skewX(28deg) rotate(45deg); }
+  .blase::after { right: 16px; top: auto; bottom: -8px; transform: skewX(28deg) rotate(45deg); }
 
-  /* unter der Kante: Pflaume auf cream */
-  .hero__sub, .hero__actions { position: relative; z-index: 3; margin: 0 calc(var(--pad) * -1); padding-left: var(--pad); padding-right: var(--pad); background: var(--cream); }
-  .hero__sub { max-width: none; padding-top: 26px; border-top: var(--line); font-size: 1.1875rem; line-height: 1.4; }
+  /* unter der Kante: dunkle Schrift auf hell */
+  .hero__sub, .hero__actions { position: relative; z-index: 3; margin: 0 calc(var(--pad) * -1); padding-left: var(--pad); padding-right: var(--pad); background: var(--hell); color: var(--dunkel); }
+  .hero__sub { max-width: none; padding-top: 26px; font-size: 1.1875rem; line-height: 1.4; }
   .hero__actions { flex-direction: column; gap: 12px; padding-top: 22px; padding-bottom: 44px; }
   .hero__actions .btn { width: 100%; min-height: 56px; }
 }

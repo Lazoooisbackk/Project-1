@@ -5,15 +5,16 @@
 .seite h2 { margin-top: 2.1em; font-weight: 800; font-size: 1.35rem; line-height: 1.2; letter-spacing: -.02em; }
 .seite p { margin-top: .7em; }
 .seite a { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; overflow-wrap: anywhere; }
-.seite a:hover { text-decoration-color: var(--himbeere); }
+.seite a:hover { text-decoration-thickness: 3px; }
 
 .fuss--klein { padding: 28px 0; }
 .fuss--klein .wrap { display: flex; flex-wrap: wrap; gap: 4px 28px; }
 .fuss--klein a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; }
-.fuss--klein a:hover { text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.fuss--klein a:hover { text-decoration: underline; text-decoration-color: var(--gruen); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
 /* 404: die Frau hält ihr Handy hoch, darauf steht 404 */
-.nichtda { min-height: 100svh; display: grid; align-items: end; background: var(--violet); color: var(--ink); padding: calc(var(--nav-h) + 12px + clamp(28px, 6vh, 72px)) 0 0; overflow: clip; }
+.nichtda :focus-visible { outline-color: var(--gruen); }
+.nichtda { min-height: 100svh; display: grid; align-items: end; background: var(--dunkel); color: var(--weiss); padding: calc(var(--nav-h) + 12px + clamp(28px, 6vh, 72px)) 0 0; overflow: clip; }
 .nichtda__in { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center; gap: clamp(20px, 5vw, 64px); }
 .nichtda__text { padding-bottom: clamp(48px, 10vh, 120px); }
 .nichtda h1 { font-weight: 800; font-size: clamp(2.5rem, 7vw, 5rem); line-height: .98; letter-spacing: -.04em; max-width: 12ch; }
@@ -21,7 +22,7 @@
 .nichtda__knoepfe { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
 .nichtda .frau { align-self: end; justify-self: center; width: min(100%, 460px, 62svh); margin: 0 0 -3vh; }
 .ui--404 { display: grid; align-content: center; justify-items: start; gap: 4cqw; padding-top: 0; }
-.ui--404 b { font: 800 27cqw/1 var(--sans); letter-spacing: -.045em; color: var(--lime); }
+.ui--404 b { font: 800 27cqw/1 var(--sans); letter-spacing: -.045em; color: var(--gruen); }
 .ui--404 span { font: 700 5.6cqw/1.25 var(--mono); }
 @media (max-width: 700px) {
   .nichtda__in { grid-template-columns: minmax(0, 1fr); gap: 8px; }

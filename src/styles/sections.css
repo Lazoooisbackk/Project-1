@@ -1,22 +1,22 @@
 /* ========== Leistungen: was nervt (durchgestrichen) und was die Seite daraus macht ========== */
 .abnahme { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .abn { display: flex; flex-direction: column; padding: clamp(22px, 2.6vw, 32px); }
-.abn__nervt { margin-bottom: 12px; color: var(--ink-soft); }
-.abn__nervt s { text-decoration: line-through; text-decoration-color: var(--himbeere); text-decoration-thickness: 2px; }
+.abn__nervt { margin-bottom: 12px; color: var(--leise); }
+.abn__nervt s { text-decoration: line-through; text-decoration-thickness: 2px; }
 .abn__titel { margin-bottom: 8px; font-weight: 800; font-size: clamp(1.45rem, 2.2vw, 1.75rem); line-height: 1.1; letter-spacing: -.025em; }
 .abn__text p:not(.abn__nervt) { max-width: 44ch; }
 
 /* kleine Bilder: so sieht es auf der Seite des Betriebs aus */
 .mock {
   margin-top: auto; min-height: 164px; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 22px;
-  background: var(--cream); border: var(--line); border-radius: var(--radius-md);
+  background: var(--hell); border: var(--line); border-radius: var(--radius-md);
 }
 .abn__text + .mock { margin-top: 24px; }
 .abn { gap: 0; }
 .abn .mock { flex: 1 0 auto; }
 .mock__knopf {
   align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px;
-  background: var(--lime); border: var(--line); border-radius: var(--radius-pill); box-shadow: 3px 3px 0 var(--ink);
+  background: var(--gruen); color: var(--dunkel); border-radius: var(--radius-pill);
   font-weight: 700; font-size: .95rem; line-height: 1.2;
 }
 .mock__knopf svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
@@ -25,98 +25,98 @@
   border: var(--line); border-radius: 14px 14px 3px 14px; font-size: .92rem; line-height: 1.4;
 }
 .mock--tel, .mock--handy { flex-direction: row; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; }
-.mock__knopf--gross { align-self: center; padding: 16px 34px; font-size: 1.3rem; box-shadow: var(--shadow-hart); }
+.mock__knopf--gross { align-self: center; padding: 16px 34px; font-size: 1.3rem; }
 .mock__knopf--gross svg { width: 24px; height: 24px; }
 .mock__notiz { font-size: .82rem; font-weight: 700; }
 .mock__geraet {
   width: 78px; height: 124px; padding: 9px 8px; display: grid; align-content: start; gap: 6px;
-  background: var(--weiss); border: var(--line); border-radius: 12px; box-shadow: 3px 3px 0 var(--ink);
+  background: var(--weiss); border: var(--line); border-radius: 12px;
 }
-.mock__geraet i { display: block; height: 6px; background: var(--ink); opacity: .16; }
-.mock__geraet i:nth-child(1) { height: 40px; background: var(--violet); opacity: 1; border-radius: 5px; }
+.mock__geraet i { display: block; height: 6px; background: var(--dunkel); opacity: .16; }
+.mock__geraet i:nth-child(1) { height: 40px; background: var(--dunkel); opacity: 1; border-radius: 5px; }
 .mock__geraet i:nth-child(3) { width: 64%; }
-.mock__geraet i:nth-child(4) { height: 16px; margin-top: 4px; background: var(--lime); opacity: 1; border: 1.5px solid var(--ink); border-radius: var(--radius-pill); }
+.mock__geraet i:nth-child(4) { height: 16px; margin-top: 4px; background: var(--gruen); opacity: 1; border-radius: var(--radius-pill); }
 .mock--suche { justify-content: center; }
 .mock__feld { align-self: flex-start; padding: 7px 16px; background: var(--weiss); border: var(--line); border-radius: var(--radius-pill); font-size: .82rem; }
 .mock__treffer { display: grid; gap: 8px; padding: 14px 16px; background: var(--weiss); border: var(--line); border-radius: 12px; }
-.mock__treffer b { color: var(--kobalt); font-size: 1.05rem; line-height: 1.2; }
-.mock__zeile { display: block; height: 6px; background: var(--ink); opacity: .14; }
+.mock__treffer b { font-size: 1.05rem; line-height: 1.2; }
+.mock__zeile { display: block; height: 6px; background: var(--dunkel); opacity: .14; }
 .mock__zeile.is-kurz { width: 58%; }
 .mock__chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
-.mock__chips i { padding: 3px 10px; border: 1.5px solid var(--ink); border-radius: var(--radius-pill); font: 700 .72rem/1.3 var(--mono); }
-.mock__chips i:first-child { background: var(--lime); }
+.mock__chips i { padding: 3px 10px; border: var(--line); border-radius: var(--radius-pill); font: 700 .72rem/1.3 var(--mono); }
+.mock__chips i:first-child { background: var(--gruen); border-color: var(--gruen); }
 
-/* letzte Karte: die offene Frage, in Lila */
+/* letzte Karte: die offene Frage, dunkel */
 .abn--frage {
   grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px clamp(24px, 4vw, 56px);
-  background: var(--violet);
+  background: var(--dunkel); color: var(--weiss); border-color: var(--dunkel);
 }
+.abn--frage :focus-visible { outline-color: var(--gruen); }
 .abn--frage .abn__titel { font-size: clamp(1.7rem, 3vw, 2.4rem); }
-.abn--frage .abn__text p { max-width: 54ch; font-weight: 500; }
+.abn--frage .abn__text p { max-width: 54ch; font-weight: 500; color: var(--hell-leise); }
 .abn--frage .btn { justify-self: start; }
 
 /* ========== Arbeiten ========== */
-.sec--ink .karte { box-shadow: 6px 6px 0 var(--violet); }
 .werke { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
 .werk { display: flex; flex-direction: column; overflow: hidden; }
-.werk__bild { position: relative; padding: 28px 28px 0; background: var(--violet); border-bottom: var(--line); overflow: hidden; }
-.werk__bild--hell { background: var(--lime); }
-.werk__desk { display: block; width: 84%; border: var(--line); border-bottom: 0; border-radius: 12px 12px 0 0; overflow: hidden; background: var(--ink); }
+.werk__bild { position: relative; padding: 28px 28px 0; background: var(--hell); border-bottom: var(--line); overflow: hidden; }
+.werk__desk { display: block; width: 84%; border: var(--line); border-bottom: 0; border-radius: 12px 12px 0 0; overflow: hidden; background: var(--dunkel); }
 .werk__desk img { width: 100%; height: auto; aspect-ratio: 960 / 560; object-fit: cover; object-position: top; }   /* unten endet der Ausschnitt vor dem nächsten Abschnitt der gezeigten Seite */
 .werk__handy {
   position: absolute; right: 6%; bottom: -12%; width: 24%;
-  border: var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-hart); background: var(--ink);
+  border: var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--schatten); background: var(--dunkel);
 }
 .werk__handy img { width: 100%; height: auto; }
 .werk__text { display: grid; gap: 8px; padding: 24px 28px 28px; justify-items: start; }
 .werk__name { font-weight: 800; font-size: clamp(1.5rem, 2.4vw, 1.9rem); line-height: 1.1; letter-spacing: -.03em; }
-.werk__ort { font-size: .82rem; color: var(--ink-soft); }
+.werk__ort { font-size: .82rem; color: var(--leise); }
 .werk__text .link { margin-top: 6px; display: inline-flex; align-items: center; min-height: 44px; }
 .werk-frei {
   grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
-  padding: 28px clamp(22px, 3vw, 36px); background: var(--lime); color: var(--ink); border-radius: var(--radius-lg);
+  padding: 28px clamp(22px, 3vw, 36px); border: 1px solid var(--strich-hell); border-radius: var(--radius-lg);
 }
+.werk-frei p { color: var(--hell-leise); }
 .werk-frei__titel { font-weight: 800; font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.1; letter-spacing: -.03em; margin-bottom: 4px; }
-.werk-frei .btn--ink { box-shadow: 4px 4px 0 var(--violet); }
 
 /* ========== Preise ========== */
 .preise { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
 .preis { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: clamp(24px, 2.6vw, 32px); }
-.preis--haupt { background: var(--lime); }
+.preis--haupt { background: var(--dunkel); color: var(--weiss); border-color: var(--dunkel); }
+.preis--haupt :focus-visible { outline-color: var(--gruen); }
 .preis__name { font-weight: 800; font-size: 1.35rem; line-height: 1.2; }
 .preis__zahl { font-weight: 800; font-size: clamp(2.5rem, 3.8vw, 3.3rem); line-height: 1; letter-spacing: -.045em; white-space: nowrap; }
 .preis__zahl--klein { font-size: clamp(1.45rem, 2vw, 1.75rem); letter-spacing: -.03em; line-height: 1.15; white-space: normal; }
-.preis__fuer { color: var(--ink-soft); }
-.preis--haupt .preis__fuer { color: var(--ink); }
+.preis__fuer { color: var(--leise); }
+.preis--haupt .preis__fuer { color: var(--hell-leise); }
 .haken { display: grid; gap: 8px; margin: 8px 0 22px; }
-.haken li { position: relative; padding-left: 26px; }
+.haken li { position: relative; padding-left: 24px; }
 .haken li::before {
-  content: ''; position: absolute; left: 0; top: .4em; width: 13px; height: 13px;
-  background: var(--lime); border: 2px solid var(--ink); border-radius: 50%;
+  content: ''; position: absolute; left: 0; top: .5em; width: 10px; height: 10px;
+  background: var(--dunkel); border-radius: 50%;
 }
-.preis--haupt .haken li::before { background: var(--cream); }
+.preis--haupt .haken li::before { background: var(--gruen); }
 .preis .btn { margin-top: auto; }
-.preise__note { margin-top: 30px; max-width: 72ch; color: var(--ink-soft); }
+.preise__note { margin-top: 30px; max-width: 72ch; color: var(--leise); }
 
 /* ========== Ablauf: eine Linie führt durch die drei Schritte bis „Online“ ========== */
 .schritte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 36px; padding-top: 44px; }
 .schritt { position: relative; padding-top: 84px; }
-.schritt::before { content: ''; position: absolute; top: 27px; left: 56px; right: -36px; height: 2px; background: var(--ink); }
+.schritt::before { content: ''; position: absolute; top: 27px; left: 56px; right: -36px; height: 2px; background: var(--strich); }
 .schritt--ziel::before { right: 0; }
 .schritt__nr {
   position: absolute; top: 0; left: 0; width: 56px; height: 56px; display: grid; place-items: center;
-  background: var(--lime); border: var(--line); border-radius: 50%; box-shadow: 3px 3px 0 var(--ink); font-weight: 700; font-size: 1.3rem;
+  background: var(--dunkel); color: var(--weiss); border-radius: 50%; font-weight: 700; font-size: 1.3rem;
 }
 .schritt__titel { margin-bottom: 8px; font-weight: 800; font-size: clamp(1.45rem, 2.2vw, 1.75rem); line-height: 1.1; letter-spacing: -.025em; }
 .schritt p { max-width: 34ch; }
 .schritt__ziel {   /* Ende der Linie */
   position: absolute; right: 0; top: 28px; transform: translateY(-50%);
-  padding: 10px 17px; background: var(--lime); border: var(--line); border-radius: var(--radius-pill); box-shadow: 3px 3px 0 var(--ink);
+  padding: 10px 17px; background: var(--gruen); color: var(--dunkel); border-radius: var(--radius-pill);
   font-weight: 800; font-size: 1.0625rem; line-height: 1; white-space: nowrap;
 }
 
-/* ========== Kontakt: orange. Der Mann zeigt auf die Besucherin und steht auf der Notiz-Karte ========== */
-.sec--orange { overflow-x: clip; }
+/* ========== Kontakt: dunkel. Der Mann zeigt auf die Besucherin und steht auf der Notiz-Karte ========== */
+.sec--kontakt { overflow-x: clip; }
 .kontakt {
   display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); grid-template-areas: 'text mann' 'form form';
   column-gap: clamp(24px, 5vw, 80px); align-items: end;
@@ -126,11 +126,11 @@
   grid-area: mann; position: relative; z-index: 2; justify-self: center; pointer-events: none;
   width: min(100%, 450px); height: auto; margin: -36px 0 -28px;   /* der Schuh steht auf der Karte */
 }
-.kontakt__lead { margin-top: 18px; font-size: 1.5rem; line-height: 1.3; font-weight: 600; }
+.kontakt__lead { margin-top: 18px; font-size: 1.5rem; line-height: 1.3; font-weight: 600; color: var(--hell-leise); }
 .kontakt__knoepfe { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
 .kontakt__wer {
   margin-top: 36px; max-width: 31ch; padding: 14px 18px;
-  background: var(--cream); color: var(--ink); border: var(--line); border-radius: var(--radius-md); box-shadow: var(--shadow-hart);
+  border: 1px solid var(--strich-hell); border-radius: var(--radius-md);
   font-weight: 500;
 }
 .kontakt__form { grid-area: form; position: relative; }
@@ -139,17 +139,17 @@
 .notiz__titel { font-weight: 800; font-size: 1.6rem; line-height: 1.1; letter-spacing: -.025em; }
 .feld label { display: block; margin-bottom: 6px; font-weight: 700; }
 .feld input, .feld textarea {
-  display: block; width: 100%; padding: 12px 14px; background: var(--cream); color: var(--ink);
-  border: var(--line); border-radius: 12px; font-size: 1.0625rem; line-height: 1.4;
+  display: block; width: 100%; padding: 12px 14px; background: var(--weiss); color: var(--dunkel);
+  border: 1px solid var(--strich-stark); border-radius: 12px; font-size: 1.0625rem; line-height: 1.4;
 }
 .feld textarea { resize: vertical; min-height: 116px; }
-.feld input:focus-visible, .feld textarea:focus-visible { outline: 3px solid var(--kobalt); outline-offset: 2px; border-radius: 12px; }
-.feld.is-falsch input, .feld.is-falsch textarea { border-color: var(--himbeere); box-shadow: 3px 3px 0 var(--himbeere); }
+.feld input:focus-visible, .feld textarea:focus-visible { outline: 3px solid var(--dunkel); outline-offset: 2px; border-radius: 12px; }
+.feld.is-falsch input, .feld.is-falsch textarea { border-color: var(--fehler); box-shadow: inset 0 0 0 1px var(--fehler); }
 .feld__hinweis { position: relative; margin-top: 8px; padding-left: 20px; font-size: .95rem; font-weight: 700; }
-.feld__hinweis::before { content: ''; position: absolute; left: 0; top: .38em; width: 10px; height: 10px; border-radius: 50%; background: var(--himbeere); }
+.feld__hinweis::before { content: ''; position: absolute; left: 0; top: .38em; width: 10px; height: 10px; border-radius: 50%; background: var(--fehler); }
 .feld--leer { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .notiz .btn { justify-self: start; }
-.notiz__klein { font-size: .92rem; color: var(--ink-soft); }
+.notiz__klein { font-size: .92rem; color: var(--leise); }
 .notiz__status { font-weight: 700; }
 .notiz__status:empty { display: none; }
 .notiz__danke { display: grid; gap: 8px; padding: 6px 0; }
@@ -176,17 +176,17 @@ html:not(.js) .kontakt__ohnejs { display: block; }
 }
 
 /* ========== Fuß ========== */
-.fuss { background: var(--ink); color: var(--cream); border-top: var(--line); padding: 72px 0 28px; }
+.fuss { background: var(--dunkel); color: var(--weiss); border-top: 1px solid var(--strich-hell); padding: 72px 0 28px; }
 .fuss__in { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.3fr; gap: 40px; }
 .fuss__logo { width: 52px; height: 52px; }
 .fuss__name { margin-top: 16px; font-weight: 800; font-size: 1.7rem; line-height: 1.1; letter-spacing: -.03em; }
-.fuss__marke p:last-child { margin-top: 6px; max-width: 24ch; opacity: .82; }
+.fuss__marke p:last-child { margin-top: 6px; max-width: 24ch; color: var(--hell-leise); }
 .fuss__spalte { display: grid; align-content: start; justify-items: start; }
-.fuss__h { margin-bottom: 6px; font-size: .8rem; font-weight: 700; color: var(--lime); }
+.fuss__h { margin-bottom: 6px; font-size: .8rem; font-weight: 700; color: var(--gruen); }
 .fuss__spalte a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 500; }
-.fuss__spalte a:hover { text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.fuss__zeile { margin-top: 48px; padding-top: 20px; font-size: .92rem; }
-.fuss__zeile::before { content: ''; display: block; height: 1px; margin-bottom: 20px; background: var(--cream); opacity: .22; }
+.fuss__spalte a:hover { text-decoration: underline; text-decoration-color: var(--gruen); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.fuss__zeile { margin-top: 48px; padding-top: 20px; font-size: .92rem; color: var(--hell-leise); }
+.fuss__zeile::before { content: ''; display: block; height: 1px; margin-bottom: 20px; background: var(--strich-hell); }
 
 /* ========== schmaler ========== */
 /* drei Preis-Spalten brauchen Platz: darunter brechen die Knöpfe um, also zwei Spalten und die Betreuung breit darunter */

@@ -1,11 +1,11 @@
-/* Kopfleiste: schwebt als Pille über jeder Farbe. Links nur das O (die Marke steht groß im Start). */
+/* Kopfleiste: schwebt als weiße Pille über jeder Fläche. Links nur das O. */
 .nav { position: fixed; top: 12px; left: 0; right: 0; z-index: 50; padding: 0 var(--pad); pointer-events: none; }
 .nav__bar {
   position: relative; pointer-events: auto;
   max-width: var(--max); height: var(--nav-h); margin: 0 auto; padding: 0 7px 0 16px;
   display: flex; align-items: center; gap: 6px;
-  background: var(--cream); color: var(--ink);
-  border: var(--line); border-radius: var(--radius-pill); box-shadow: var(--shadow-hart);
+  background: var(--weiss); color: var(--dunkel);
+  border: var(--line); border-radius: var(--radius-pill); box-shadow: var(--schatten);
 }
 .nav__home { display: flex; align-items: center; flex: none; min-height: 44px; padding: 0 6px; border-radius: 12px; }
 .nav__home img { width: 32px; height: 32px; }
@@ -16,7 +16,7 @@
   display: flex; align-items: center; min-height: 44px; padding: 0 14px;
   border-radius: var(--radius-pill); font-weight: 600; text-decoration: none;
 }
-.nav__cta { margin-left: 6px; box-shadow: none; }
+.nav__cta { margin-left: 6px; }
 .nav__home + .nav__cta { margin-left: auto; }   /* Unterseiten haben keine Menüpunkte: der Knopf steht trotzdem rechts */
 .nav__menu {
   display: none; align-items: center; min-height: 44px; padding: 0 16px;
@@ -24,9 +24,8 @@
 }
 /* Zeiger-Effekte nur dort, wo es einen Zeiger gibt: am Handy bleiben sie sonst nach dem Tippen kleben */
 @media (hover: hover) {
-  .nav__links a:hover { background: var(--lime); }
-  .nav__cta:hover { box-shadow: 3px 3px 0 var(--ink); }
-  .nav__menu:hover { background: var(--lime); }
+  .nav__links a:hover { background: var(--hell); }
+  .nav__menu:hover { background: var(--hell); }
 }
 
 @media (max-width: 860px) {
@@ -34,9 +33,9 @@
   .nav__cta { margin-left: auto; }
   .js .nav__menu { display: inline-flex; }
   .nav__links {
-    display: none; position: absolute; left: -2px; right: -2px; top: calc(100% + 10px);
+    display: none; position: absolute; left: -1px; right: -1px; top: calc(100% + 10px);
     flex-direction: column; align-items: stretch; gap: 0; margin: 0; padding: 8px;
-    background: var(--cream); border: var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-hart);
+    background: var(--weiss); border: var(--line); border-radius: var(--radius-lg); box-shadow: var(--schatten);
   }
   .nav__links a { min-height: 52px; padding: 0 16px; font-size: 1.125rem; font-weight: 700; border-radius: 14px; }
   .nav.is-open .nav__links { display: flex; }

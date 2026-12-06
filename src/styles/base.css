@@ -1,7 +1,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 28px); }
 body {
-  margin: 0; background: var(--cream); color: var(--ink);
+  margin: 0; background: var(--hell); color: var(--dunkel);
   font: 400 1.0625rem/1.55 var(--sans);
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   overflow-x: clip;
@@ -12,73 +12,72 @@ h1, h2, h3, p, ul, ol, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 a { color: inherit; }
 button, input, textarea { font: inherit; color: inherit; }
-::selection { background: var(--lime); color: var(--ink); }
+::selection { background: var(--gruen); color: var(--dunkel); }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip {
   position: fixed; left: 12px; top: 12px; z-index: 100; padding: 12px 18px;
-  background: var(--lime); color: var(--ink); border: var(--line); border-radius: var(--radius-pill);
+  background: var(--gruen); color: var(--dunkel); border-radius: var(--radius-pill);
   font-weight: 700; transform: translateY(-200%);
 }
 .skip:focus { transform: none; }
 
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
-.on-dunkel :focus-visible { outline-color: var(--lime); }
-/* helle Flächen im dunklen Abschnitt (weiße Karte, Lime-Streifen): dort wieder der dunkle Ring */
-.on-dunkel .karte :focus-visible, .on-dunkel .werk-frei :focus-visible { outline-color: var(--ink); }
+:focus-visible { outline: 3px solid var(--dunkel); outline-offset: 3px; border-radius: 6px; }
+.on-dunkel :focus-visible { outline-color: var(--gruen); }
+/* helle Flächen im dunklen Abschnitt (weiße Karte): dort wieder der dunkle Ring */
+.on-dunkel .karte :focus-visible { outline-color: var(--dunkel); }
+.on-dunkel .karte--dunkel :focus-visible { outline-color: var(--gruen); }
 
 .wrap { width: 100%; max-width: calc(var(--max) + 2 * var(--pad)); margin: 0 auto; padding: 0 var(--pad); }
 
-/* ---------- Knöpfe ---------- */
+/* ---------- Knöpfe: flach, ohne harte Schatten. Grün = Hauptknopf, sonst nur Umriss ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-height: 54px; padding: 12px 26px;
-  background: var(--cream); color: var(--ink);
-  border: var(--line); border-radius: var(--radius-pill); box-shadow: var(--shadow-hart);
+  background: transparent; color: inherit;
+  border: 1.5px solid currentColor; border-radius: var(--radius-pill);
   font-weight: 700; font-size: 1.0625rem; line-height: 1.2; text-decoration: none; text-align: center;
   cursor: pointer;
-  transition: transform .12s ease, box-shadow .12s ease;
+  transition: background-color .15s ease, border-color .15s ease, filter .15s ease;
 }
-@media (hover: hover) { .btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); } }
-.btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
-.btn--lime { background: var(--lime); }
-.btn--ink { background: var(--ink); color: var(--cream); box-shadow: 4px 4px 0 var(--violet); }
-@media (hover: hover) { .btn--ink:hover { box-shadow: 5px 5px 0 var(--violet); } }
-.btn--ink:active { box-shadow: 1px 1px 0 var(--violet); }
-.btn--klein { min-height: 44px; padding: 8px 18px; font-size: 1rem; box-shadow: 3px 3px 0 var(--ink); }
-@media (hover: hover) { .btn--klein:hover { box-shadow: 4px 4px 0 var(--ink); } }
-.btn svg { width: 22px; height: 22px; flex: none; fill: currentColor; }
-/* Auf dunklem Grund braucht der harte Schatten eine helle Farbe */
-.on-dunkel .btn { box-shadow: 4px 4px 0 var(--violet); }
-@media (hover: hover) { .on-dunkel .btn:hover { box-shadow: 5px 5px 0 var(--violet); } }
-.on-dunkel .btn:active { box-shadow: 1px 1px 0 var(--violet); }
-
-.link { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.btn--gruen { background: var(--gruen); color: var(--dunkel); border-color: var(--gruen); }
+.btn--dunkel { background: var(--dunkel); color: var(--weiss); border-color: var(--dunkel); }
 @media (hover: hover) {
-  .link:hover { text-decoration-color: var(--himbeere); }
-  .on-dunkel .link:hover { text-decoration-color: var(--lime); }
-  .on-dunkel .karte .link:hover { text-decoration-color: var(--himbeere); }
+  .btn:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+  .btn--gruen:hover { background: var(--gruen); filter: brightness(.92); }
+  .btn--dunkel:hover { background: var(--dunkel-2); border-color: var(--dunkel-2); }
+}
+.btn:active { transform: translateY(1px); }
+.btn--klein { min-height: 44px; padding: 8px 18px; font-size: 1rem; }
+.btn svg { width: 22px; height: 22px; flex: none; fill: currentColor; }
+
+.link { font-weight: 700; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+@media (hover: hover) {
+  .link:hover { text-decoration-thickness: 3px; }
+  .on-dunkel .link:hover { text-decoration-color: var(--gruen); }
+  .on-dunkel .karte .link:hover { text-decoration-color: currentColor; }
 }
 /* Häkchen als Zeichnung: das Zeichen ✓ fehlt in beiden Schriften und käme sonst dünn aus der Systemschrift */
 .ok { display: inline-block; width: .82em; height: .82em; margin-left: .32em; vertical-align: -.07em; }
 
 /* ---------- Abschnitte ---------- */
 .sec { padding: var(--sec) 0; border-top: var(--line); }
-.sec--ink { background: var(--ink); color: var(--cream); }
-.sec--violet { background: var(--violet); color: var(--ink); }
-.sec--orange { background: var(--orange); color: var(--ink); }
+.sec--dunkel { background: var(--dunkel); color: var(--weiss); border-top: 0; }
 .sec__title {
   font-weight: 800; font-size: clamp(2.25rem, 5.4vw, 4.25rem); line-height: .98; letter-spacing: -.04em;
   max-width: 16ch; text-wrap: balance;
 }
-.sec__lead { margin-top: 18px; max-width: 46ch; text-wrap: pretty; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); color: var(--ink-soft); }
-.sec--ink .sec__lead { color: var(--cream); opacity: .82; }
+.sec__lead { margin-top: 18px; max-width: 46ch; text-wrap: pretty; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); color: var(--leise); }
+.sec--dunkel .sec__lead { color: var(--hell-leise); }
 .sec__kopf { margin-bottom: clamp(36px, 5vw, 64px); }
 
 .karte {
-  background: var(--weiss); color: var(--ink);
-  border: var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-gross);
+  background: var(--weiss); color: var(--dunkel);
+  border: var(--line); border-radius: var(--radius-lg); box-shadow: var(--schatten);
 }
+.sec--dunkel .karte { border-color: transparent; }
+/* dunkle Karte auf heller Fläche: hebt eine Sache hervor */
+.karte--dunkel { background: var(--dunkel); color: var(--weiss); border-color: var(--dunkel); }
 .mono { font-family: var(--mono); font-weight: 700; }   /* die Mono-Schrift gibt es nur fett: eine Datei weniger */
 
 @media (prefers-reduced-motion: reduce) {
