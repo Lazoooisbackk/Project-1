@@ -1,6 +1,6 @@
 /* Intro der Startseite (nur mit Skript-Klasse .js aus boot.js, nur ohne „weniger Bewegung“), reine CSS-Zeitleiste, ca. 3,4 s:
    0,0–0,5 weißer Balken lädt auf Pflaume · 0,5–0,9 Lila quillt aus der Mitte · 0,75 „guskic“, 0,95 „studi“ ploppen
-   1,15–1,8 das blaue O fällt, schlägt auf, Stoßring · 1,9–2,05 Anlauf · 2,0–2,95 DURCHFLUG: die Kamera taucht durch das Loch im O,
+   1,15–1,8 das grüne O fällt, schlägt auf, Stoßring · 1,9–2,05 Anlauf · 2,0–2,95 DURCHFLUG: die Kamera taucht durch das Loch im O,
    die Seite wird dahinter sichtbar und baut sich auf (Kopfleiste, Name, Satz, Knöpfe federn von unten ein). */
 .intro { display: none; }
 @media (prefers-reduced-motion: no-preference) {
@@ -71,11 +71,11 @@
 }
 .intro__o {
   position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
-  fill: var(--blau); stroke: var(--ink); stroke-width: 5; paint-order: stroke fill;
+  fill: var(--lime); stroke: var(--ink); stroke-width: 6; paint-order: stroke fill;
   animation: intro-tauchen 3.6s linear both;
 }
 .intro__schatten { fill: var(--ink); stroke: var(--ink); }
-/* Lila Platte mit dem Loch genau an der Stelle des O-Lochs (gleiche Ellipse wie im Zeichen) */
+/* Lila Platte mit dem Loch genau an der Stelle des O-Lochs (gleiches abgerundetes Quadrat wie im Zeichen) */
 .intro__platte {
   position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: -1;
   fill: var(--violet); visibility: hidden;
@@ -110,6 +110,7 @@
   .js .intro ~ main .hero__claim { animation-delay: 2.6s; }
   .js .intro ~ main .hero__sub { animation-delay: 2.7s; }
   .js .intro ~ main .hero__actions { animation-delay: 2.8s; }
+  .js .intro ~ main .hero__stage { animation: intro-ankunft-frau .85s cubic-bezier(.2, 1.35, .4, 1) 2.55s both; }
 }
 @keyframes intro-ankunft { from { translate: 0 64px; scale: .93; } to { translate: none; scale: none; } }
 @keyframes intro-ankunft-oben { from { translate: 0 -70px; } to { translate: none; } }
@@ -125,3 +126,4 @@
   77.8% { visibility: visible; scale: 55; rotate: -19deg; }
   81.9%, 100% { visibility: visible; scale: 130; rotate: -25deg; }
 }
+@keyframes intro-ankunft-frau { from { translate: 0 110px; scale: .94; } to { translate: none; scale: none; } }
