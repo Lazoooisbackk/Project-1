@@ -1,37 +1,48 @@
 <!doctype html>
-<html lang="de">
+<html lang="de-AT">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#6C5CE7">
+<link rel="icon" href="/logo-o.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="256x256">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/geist-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/styles/main.css">
 <title>Seite nicht gefunden – guskic studiO</title>
 <meta name="robots" content="noindex">
-<script type="module" src="/src/page.js"></script>
 </head>
 <body>
-<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <header class="nav">
   <div class="nav__bar">
-    <a class="nav__brand" href="/" aria-label="guskic studiO – zur Startseite"><span class="nav__logo" aria-hidden="true"></span><span>guskic studiO</span></a>
-    <a class="nav__cta" href="/#termin">Termin buchen</a>
+    <a class="nav__home" href="/"><img src="/logo-o.svg" width="32" height="32" alt=""><span class="nav__name">guskic studiO</span><span class="sr-only">, zur Startseite</span></a>
+    <a class="btn btn--lime btn--klein nav__cta" href="/#kontakt">Erstgespräch</a>
   </div>
 </header>
 
-<main id="main" class="page">
-  <div class="page__bar label"><span>404</span><span>guskic studiO</span></div>
-  <h1>Diese Seite gibt es nicht.</h1>
-  <p>Der Link ist alt oder vertippt. Die Startseite gibt es sicher.</p>
-  <p><a href="/">Zur Startseite</a> · <a href="tel:+436764916144">+43 676 491 61 44</a></p>
+<main id="inhalt" class="nichtda">
+  <div class="wrap nichtda__in">
+    <div class="nichtda__text">
+      <h1>Diese Seite gibt es nicht.</h1>
+      <p>Der Link ist alt oder vertippt. Die Startseite gibt es sicher.</p>
+      <div class="nichtda__knoepfe">
+        <a class="btn btn--lime" href="/">Zur Startseite</a>
+        <a class="btn" href="tel:+436764916144">Anrufen: +43 676 491 61 44</a>
+      </div>
+    </div>
+    <div class="frau">
+      <picture>
+        <source type="image/avif" srcset="/figuren/frau-720.avif 720w, /figuren/frau-1100.avif 1100w" sizes="(max-width: 700px) 74vw, 460px">
+        <img class="frau__img" src="/figuren/frau-720.webp" srcset="/figuren/frau-720.webp 720w, /figuren/frau-1100.webp 1100w" sizes="(max-width: 700px) 74vw, 460px" width="720" height="900" alt="">
+      </picture>
+      <div class="phone" aria-hidden="true">
+        <div class="phone__ui">
+          <div class="ui ui--code ui--404"><b>404</b><span>Seite nicht<br>gefunden</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
 </main>
-
-<footer class="page__foot label">
-  <a class="u-link" href="/impressum.html">Impressum</a>
-  <a class="u-link" href="/datenschutz.html">Datenschutz</a>
-</footer>
 </body>
 </html>
