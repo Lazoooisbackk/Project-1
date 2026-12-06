@@ -1,6 +1,6 @@
 /*
   guskic studiO – kleines Skript. Die Seite funktioniert auch ohne (Texte, Links, Knöpfe stehen im HTML).
-  1) Menü am Handy  2) Start: auf dem Handy der Frau tippt sich Code, dann steht die fertige Seite da  3) Notiz-Formular
+  1) Menü am Handy  2) Notiz-Formular
 */
 const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const warte = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -20,45 +20,7 @@ if (nav && menu) {
   document.addEventListener('click', (e) => { if (!nav.contains(e.target)) zu(); });
 }
 
-/* ---------- 2) Start ---------- */
-const stage = document.querySelector('[data-stage]');
-if (stage) {
-  const steps = [...stage.querySelectorAll('[data-step]')];
-  const note = stage.querySelector('[data-note]');
-  const zeig = () => note && note.classList.add('is-on');
-
-  if (ruhig) {
-    /* keine Bewegung gewünscht: gleich die fertige Seite zeigen */
-    steps.forEach((s) => s.classList.add('is-on'));
-    zeig();
-  } else {
-    let sichtbar = true;
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([e]) => { sichtbar = e.isIntersecting; }, { threshold: 0.1 }).observe(stage);
-    }
-    const darf = async () => { while (!sichtbar || document.hidden) await warte(400); };
-    /* Drei Durchgänge, dann bleibt die fertige Seite stehen und alles kommt zur Ruhe */
-    const RUNDEN = 3;
-    const runde = async () => {
-      for (let n = 1; n <= RUNDEN; n++) {
-        for (const s of steps) {
-          await warte(Number(s.dataset.step) || 400);
-          await darf();
-          s.classList.add('is-on');
-        }
-        if (n === RUNDEN) break;
-        await warte(4200);
-        await darf();
-        steps.forEach((s) => s.classList.remove('is-on'));
-        await warte(700);
-      }
-    };
-    setTimeout(zeig, 500);
-    runde();
-  }
-}
-
-/* ---------- 3) Notiz ---------- */
+/* ---------- 2) Notiz ---------- */
 const form = document.querySelector('[data-notiz]');
 if (form) {
   const ZIEL = 'https://api.web3forms.com/submit';
