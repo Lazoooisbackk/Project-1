@@ -1,10 +1,7 @@
+/* guskic studiO – Figuren-Look (Lila, Pflaume, Creme, Lime, Orange). Reihenfolge: Grundwerte, Grundlagen, Kopfleiste, Start, Abschnitte, Unterseiten. */
 @import './tokens.css';
 @import './base.css';
-@import './loader.css';
 @import './nav.css';
 @import './hero.css';
 @import './sections.css';
-@import './arc.css';
-@import './offer.css';
-@import './footer.css';
 @import './pages.css';

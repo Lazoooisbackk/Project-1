@@ -1,395 +1,383 @@
 <!doctype html>
-<html lang="de">
+<html lang="de-AT">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#A78BFA">
+<link rel="icon" href="/logo-o.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="256x256">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/geist-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/ibm-plex-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/fonts/fonts.css">
-<title>guskic studiO – Websites, die man anfassen möchte.</title>
-<meta name="description" content="guskic studiO ist das Webdesign-Studio von Lazar Guskic aus Wien: individuelle Websites mit eigenem Code, Typografie, Motion und 3D.">
+<link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/styles/main.css">
+<title>Webdesign Wien für lokale Betriebe – guskic studiO</title>
+<!-- Die Preise stehen auch hier, in den Daten für Google weiter unten und in public/llms.txt. Ändert sich ein Preis, überall mitziehen. -->
+<meta name="description" content="Websites für Betriebe in Wien und Umgebung: Onepager ab 600 €, Entwurf in 48 Stunden, live in 10 Tagen. Eigener Code statt Baukasten, Erstgespräch kostenlos.">
 <link rel="canonical" href="https://guskicstudio.vercel.app/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="guskic studiO – Websites, die man anfassen möchte.">
-<meta property="og:description" content="Webdesign-Studio aus Wien. Individuelle Websites mit eigenem Code, Typografie, Motion und 3D.">
+<meta property="og:title" content="Webdesign Wien für lokale Betriebe – guskic studiO">
+<meta property="og:description" content="Websites für Betriebe in Wien und Umgebung. Entwurf in 48 Stunden, live in 10 Tagen, Erstgespräch kostenlos.">
 <meta property="og:url" content="https://guskicstudio.vercel.app/">
 <meta property="og:site_name" content="guskic studiO">
 <meta property="og:image" content="https://guskicstudio.vercel.app/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="guskic studiO – Wortmarke auf Folie">
+<meta property="og:image:alt" content="guskic studiO: Websites, die Ihnen Arbeit abnehmen. Daneben eine gezeichnete Frau, die ihr Handy mit einer fertigen Website zeigt.">
 <meta property="og:locale" content="de_AT">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="guskic studiO – Websites, die man anfassen möchte.">
+<meta name="twitter:title" content="Webdesign Wien für lokale Betriebe – guskic studiO">
+<meta name="twitter:description" content="Websites für Betriebe in Wien und Umgebung. Entwurf in 48 Stunden, live in 10 Tagen, Erstgespräch kostenlos.">
 <meta name="twitter:image" content="https://guskicstudio.vercel.app/og.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"guskic studiO","url":"https://guskicstudio.vercel.app/","image":"https://guskicstudio.vercel.app/og.jpg","description":"Webdesign-Studio aus Wien: individuelle Websites mit eigenem Code, Typografie, Motion und 3D.","telephone":"+43 676 491 61 44","email":"guskic.studio@gmail.com","founder":{"@type":"Person","name":"Lazar Guskic"},"address":{"@type":"PostalAddress","addressCountry":"AT"},"areaServed":["Wien","Niederösterreich","Österreich"],"sameAs":["https://www.instagram.com/l.guskic/"]}
+{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://guskicstudio.vercel.app/#studio","name":"guskic studiO","url":"https://guskicstudio.vercel.app/","image":"https://guskicstudio.vercel.app/og.jpg","logo":"https://guskicstudio.vercel.app/favicon.png","description":"Webdesign für Betriebe in Wien und Umgebung: Onepager und Websites mit eigenem Code, zuerst für das Handy gebaut.","telephone":"+43 676 491 61 44","email":"guskic.studio@gmail.com","priceRange":"ab 600 €","founder":{"@type":"Person","name":"Lazar Guskic"},"address":{"@type":"PostalAddress","addressCountry":"AT"},"areaServed":[{"@type":"City","name":"Wien"},{"@type":"State","name":"Niederösterreich"},{"@type":"Country","name":"Österreich"}],"knowsAbout":["Webdesign","Onepager","Websites für lokale Betriebe"],"makesOffer":[{"@type":"Offer","name":"Onepager","description":"Start, Leistungen und Kontakt auf einer Seite","priceSpecification":{"@type":"PriceSpecification","minPrice":600,"priceCurrency":"EUR"}},{"@type":"Offer","name":"Website","description":"Mehrere Seiten, bis zu sechs Unterseiten","priceSpecification":{"@type":"PriceSpecification","minPrice":1200,"priceCurrency":"EUR"}}],"sameAs":["https://www.instagram.com/l.guskic/"]}
 </script>
-<!-- Der schwarze Intro-Vorhang steht schon im HTML. Notbremse: Kommt das Skript nicht (Netz, Fehler), gibt CSS die Seite nach 10 s frei;
-     ohne JavaScript ist er gar nicht da. loader.js setzt „loader-ok“, sobald es übernimmt. -->
-<style>.loader{position:fixed;top:0;left:0;right:0;height:100%;background:#000;z-index:1000;animation:gs-off 0s 10s forwards}.loader[hidden]{display:none}body.is-loading{animation:gs-scroll 0s 10s forwards}.loader-ok .loader,.loader-ok body.is-loading{animation:none}@keyframes gs-off{to{visibility:hidden}}@keyframes gs-scroll{to{overflow:visible}}</style>
-<noscript><style>.loader{display:none}html body.is-loading{overflow:visible}</style></noscript>
+<script src="/boot.js"></script>
 <script type="module" src="/src/main.js"></script>
 </head>
-<body class="is-loading has-hero">
-<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
-<div class="loader" id="loader" aria-hidden="true">
-  <div class="loader__center">
-    <span class="loader__mask"><span class="loader__g">g</span></span>
-    <span class="loader__win"></span>
-    <span class="loader__o-wrap"><span class="loader__bl"></span><canvas class="loader__chrome" aria-hidden="true"></canvas></span>
-  </div>
-  <span class="loader__counter">100</span>
-</div>
+<!-- Zeichen, die mehrmals vorkommen -->
+<svg class="sr-only" aria-hidden="true" focusable="false">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></symbol>
+</svg>
 
-<header class="nav">
+<header class="nav" data-nav>
   <div class="nav__bar">
-    <a class="nav__brand" href="./#stage" aria-label="guskic studiO – zur Startseite"><span class="nav__logo" aria-hidden="true"></span><span>guskic studiO</span></a>
-    <nav class="nav__links" aria-label="Hauptmenü">
+    <a class="nav__home" href="#top"><img src="/logo-o.svg" width="32" height="32" alt=""><span class="sr-only">guskic studiO, zum Seitenanfang</span></a>
+    <nav class="nav__links" id="menue" aria-label="Seite">
+      <a href="#leistungen">Leistungen</a>
       <a href="#arbeiten">Arbeiten</a>
-      <a href="#pakete">Preise</a>
+      <a href="#preise">Preise</a>
       <a href="#ablauf">Ablauf</a>
     </nav>
-    <a class="nav__cta" href="#termin">Termin buchen</a>
+    <a class="btn btn--lime btn--klein nav__cta" href="#kontakt">Erstgespräch</a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menue" data-menu>Menü</button>
   </div>
 </header>
 
-<main id="main">
+<main id="inhalt">
 
-  <!-- Start: weiß. Wischen mit dem Zeiger legt die Folien-Version des Namens frei. Das O ist das Chrom-O (Lazars Entscheidung 20.11.2026; die Fassung mit dem Zeichen statt O liegt in _pruefung/heroStage-logo-statt-O.js). -->
-  <section class="hero" id="stage" data-hero aria-label="guskic studiO">
-    <canvas class="hero__gl" id="gl" aria-hidden="true"></canvas>
+  <!-- ========== Start ========== -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero__in">
+      <div class="hero__copy">
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__brand" aria-hidden="true">guskic studi<svg class="hero__o" viewBox="0 0 100 100" focusable="false"><path fill-rule="evenodd" d="M24 4h52a20 20 0 0 1 20 20v52a20 20 0 0 1-20 20H24A20 20 0 0 1 4 76V24A20 20 0 0 1 24 4zM36 28h28a8 8 0 0 1 8 8v28a8 8 0 0 1-8 8H36a8 8 0 0 1-8-8V36a8 8 0 0 1 8-8z"/></svg></span>
+          <span class="sr-only">guskic studiO: </span>
+          <span class="hero__claim">Websites, die Ihnen Arbeit abnehmen.</span>
+        </h1>
+        <p class="hero__sub">Für Betriebe in Wien und Umgebung. Sie sehen Ihre Startseite am eigenen Handy, bevor Sie sich entscheiden.</p>
+        <div class="hero__actions">
+          <a class="btn btn--lime" href="https://api.whatsapp.com/send?phone=436764916144&amp;text=Gr%C3%BC%C3%9F%20Gott%2C%20Lazar!%20%F0%9F%91%8B%0AIch%20bin%20%E2%80%A6%20von%20%E2%80%A6%20(Betrieb)%20und%20interessiere%20mich%20f%C3%BCr%20eine%20Website.%0A%0A%F0%9F%93%8D%20Wo%3A%20%E2%80%A6%0A%E2%8F%B0%20Am%20besten%20erreichbar%3A%20%E2%80%A6" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Auf WhatsApp schreiben</a>
+          <a class="btn" href="#arbeiten">Arbeiten ansehen</a>
+        </div>
+      </div>
 
-    <div class="hero__top">
-      <p class="hero__tag">
-        <span class="line-mask"><span class="line">Websites, die man anfassen möchte.</span></span>
-      </p>
-      <p class="hero__sub">Für Betriebe in Wien und Umgebung, die gefunden werden und Anfragen bekommen wollen.</p>
-      <span class="magnetic"><a class="btn btn--blend" href="https://api.whatsapp.com/send?phone=436764916144&amp;text=Gr%C3%BC%C3%9F%20Gott%2C%20Lazar!%20%F0%9F%91%8B%0AIch%20bin%20%E2%80%A6%20von%20%E2%80%A6%20(Betrieb)%20und%20interessiere%20mich%20f%C3%BCr%20eine%20Website.%0A%0A%F0%9F%93%8D%20Wo%3A%20%E2%80%A6%0A%E2%8F%B0%20Am%20besten%20erreichbar%3A%20%E2%80%A6" target="_blank" rel="noopener" data-wa><span>Anfrage auf WhatsApp</span><i aria-hidden="true">→</i></a></span>
-    </div>
-
-    <div class="hero__center">
-      <h1 class="mark" id="mark" aria-label="guskic studiO"><span class="mark__text">guskic studiO</span></h1>
-    </div>
-
-  </section>
-
-  <!-- Arbeiten (seit 05.12.2026): ein Bogen mit drei Karten, der sich beim Scrollen dreht. Oben ein Schalter, mit dem man direkt
-       zu einer Karte springt. Logik: src/sections/arc.js, Aussehen: src/styles/arc.css.
-       Ohne JavaScript oder bei „Bewegung reduzieren“ stehen die drei Karten ruhig nebeneinander bzw. untereinander. -->
-  <section class="arcsec" id="arbeiten" aria-labelledby="works-title">
-    <div class="manifest">
-      <p class="manifest__statement statement">
-        <span class="line-mask"><span class="line">Weggeklickt wird woanders.</span></span>
-      </p>
-    </div>
-
-    <div class="arc" data-arc>
-      <div class="arc__stage">
-        <div class="arc__glows" aria-hidden="true"><i class="arc__glow arc__glow--sahan"></i><i class="arc__glow arc__glow--ounji"></i><i class="arc__glow arc__glow--frei"></i></div>
-        <svg class="arc__orbit" aria-hidden="true" focusable="false"><path d="M0 0"/></svg>
-
-        <header class="arc__head">
-          <h2 class="arc__title" id="works-title">
-            <span class="sr-only">Arbeiten: eine Seite für den Marktstand, für das Beautystudio und für Ihren Betrieb</span>
-            <span aria-hidden="true">Eine Seite für
-              <span class="arc__reel"><span class="arc__reel-track"><span>den Marktstand</span><span>das Beautystudio</span><span>Ihren Betrieb</span></span></span>
-            </span>
-          </h2>
-          <div class="arc__switch" role="group" aria-label="Arbeit auswählen">
-            <span class="arc__thumb" aria-hidden="true"></span>
-            <button type="button" data-arc-go="0" aria-pressed="true">Şahan</button>
-            <button type="button" data-arc-go="1" aria-pressed="false">OUNJI</button>
-            <button type="button" data-arc-go="2" aria-pressed="false">Ihr Betrieb</button>
+      <div class="hero__stage" data-stage>
+        <div class="frau">
+          <p class="blase" data-note><b>Servus!</b> Was nervt Sie gerade im Betrieb?</p>
+          <div class="frau__bild">
+          <picture>
+            <!-- Handy: eigene, leichtere Stufen. AVIF ist halb so groß; ältere Browser bekommen WebP. -->
+            <source media="(max-width: 640px)" type="image/avif" srcset="/figuren/frau-600.avif 1.75x, /figuren/frau-720.avif 2.3x, /figuren/frau-1100.avif 3x">
+            <source media="(max-width: 640px)" srcset="/figuren/frau-600.webp 1.75x, /figuren/frau-720.webp 2x">
+            <source type="image/avif" srcset="/figuren/frau-720.avif 720w, /figuren/frau-1100.avif 1100w" sizes="(max-width: 899px) 66vw, 42vw">
+            <img class="frau__img" src="/figuren/frau-720.webp" srcset="/figuren/frau-720.webp 720w, /figuren/frau-1100.webp 1100w" sizes="(max-width: 899px) 66vw, 42vw" width="720" height="900" alt="" fetchpriority="high">
+          </picture>
+          <!-- Auf ihrem Handy tippt sich Code, dann fährt die fertige Seite hoch (nur Bild, kein Inhalt) -->
+          <div class="phone" aria-hidden="true">
+            <div class="phone__ui">
+              <div class="ui ui--code">
+              <span class="code__tab"><i></i>index.html</span>
+              <ol class="code">
+                <li data-step="500"><span class="c-t">&lt;header&gt;</span></li>
+                <li class="is-in" data-step="420"><span class="c-t">&lt;h1&gt;</span>Ihr Betrieb<span class="c-t">&lt;/h1&gt;</span></li>
+                <li class="is-in" data-step="420"><span class="c-t">&lt;a</span> <span class="c-a">href</span>="#termin"<span class="c-t">&gt;</span></li>
+                <li class="is-in is-in2" data-step="380">Termin anfragen</li>
+                <li class="is-in" data-step="380"><span class="c-t">&lt;/a&gt;</span></li>
+                <li data-step="380"><span class="c-t">&lt;/header&gt;</span><span class="code__cur"></span></li>
+              </ol>
+              <span class="code__live" data-step="500">Online ✓</span>
+              </div>
+              <div class="ui ui--site" data-step="750">
+                <div class="site__bar"><span class="site__logo"></span><b>Ihr Betrieb</b></div>
+                <div class="site__hero"><b>Ihr Betrieb</b><small>Wien</small></div>
+                <span class="site__btn">Termin anfragen</span>
+                <span class="site__line"></span><span class="site__line is-short"></span><span class="site__line"></span>
+              </div>
+            </div>
           </div>
-        </header>
-
-        <ol class="arc__wheel">
-          <li class="arc-card arc-card--sahan" data-arc-card>
-            <div class="arc-card__tile">
-              <!-- Vorlage „Stapel“: die Abschnitte der Seite liegen schräg im Raum und ziehen langsam durch -->
-              <div class="tpl tpl--stapel" role="img" aria-label="Ausschnitte aus der Website der Fleischerei Şahan">
-                <div class="tpl__plane"><div class="tpl__run">
-                  <img src="./works/arc-sahan-s1.webp" width="680" height="425" alt="" loading="lazy" decoding="async">
-                  <img src="./works/arc-sahan-s2.webp" width="680" height="321" alt="" loading="lazy" decoding="async">
-                  <img src="./works/arc-sahan-s3.webp" width="680" height="226" alt="" loading="lazy" decoding="async">
-                  <img src="./works/arc-sahan-s4.webp" width="680" height="154" alt="" loading="lazy" decoding="async">
-                  <img src="./works/arc-sahan-s5.webp" width="680" height="279" alt="" loading="lazy" decoding="async">
-                  <img src="./works/arc-sahan-s6.webp" width="680" height="391" alt="" loading="lazy" decoding="async">
-                </div></div>
-              </div>
-            </div>
-            <div class="arc-card__info">
-              <div class="arc-card__who">
-                <h3 class="arc-card__name">Fleischerei Şahan</h3>
-                <p class="arc-card__meta">Fleischerei am Hannovermarkt, Wien 20</p>
-              </div>
-              <a class="arc-card__link" href="https://fleischerei-sahan.vercel.app/" target="_blank" rel="noopener">Seite ansehen<span class="sr-only">: Fleischerei Şahan (öffnet in einem neuen Tab)</span></a>
-              <p class="arc-card__text">Vorbestellen per WhatsApp mit fertiger Nachricht. Anrufen geht mit einem Fingertipp. Eigene Fotos und Videos vom Stand.</p>
-            </div>
-          </li>
-
-          <li class="arc-card arc-card--ounji" data-arc-card>
-            <div class="arc-card__tile">
-              <!-- Vorlage „Kreis“: sechs Handy-Ansichten drehen sich im Kreis -->
-              <div class="tpl tpl--orbit" role="img" aria-label="Ausschnitte aus der Website von OUNJI am Handy">
-                <div class="tpl__ring">
-                  <span class="orb"><img src="./works/arc-ounji-o1.webp" width="360" height="560" alt="" loading="lazy" decoding="async"></span>
-                  <span class="orb"><img src="./works/arc-ounji-o2.webp" width="360" height="560" alt="" loading="lazy" decoding="async"></span>
-                  <span class="orb"><img src="./works/arc-ounji-o3.webp" width="360" height="560" alt="" loading="lazy" decoding="async"></span>
-                  <span class="orb"><img src="./works/arc-ounji-o4.webp" width="360" height="560" alt="" loading="lazy" decoding="async"></span>
-                  <span class="orb"><img src="./works/arc-ounji-o5.webp" width="360" height="560" alt="" loading="lazy" decoding="async"></span>
-                  <span class="orb"><img src="./works/arc-ounji-o6.webp" width="360" height="560" alt="" loading="lazy" decoding="async"></span>
-                </div>
-              </div>
-            </div>
-            <div class="arc-card__info">
-              <div class="arc-card__who">
-                <h3 class="arc-card__name">OUNJI</h3>
-                <p class="arc-card__meta">Brows &amp; Lashes in Wien 3</p>
-              </div>
-              <a class="arc-card__link" href="https://www.ounji.at/" target="_blank" rel="noopener">Seite ansehen<span class="sr-only">: OUNJI (öffnet in einem neuen Tab)</span></a>
-              <p class="arc-card__text">Ein Onepager mit Preisliste, Terminanfrage über WhatsApp und Anbindung an Instagram.</p>
-            </div>
-          </li>
-
-          <li class="arc-card arc-card--frei" data-arc-card>
-            <div class="arc-card__tile">
-              <!-- Leere Karte: hier ist Platz für den nächsten Betrieb -->
-              <div class="tpl tpl--frei" aria-hidden="true">
-                <span class="frei__page frei__page--a"></span>
-                <span class="frei__page frei__page--b"></span>
-                <span class="frei__page frei__page--c"><span class="frei__plus"></span></span>
-              </div>
-            </div>
-            <div class="arc-card__info">
-              <div class="arc-card__who">
-                <h3 class="arc-card__name">Ihr Betrieb</h3>
-                <p class="arc-card__meta">Platz frei</p>
-              </div>
-              <a class="arc-card__link" href="#termin">Termin buchen</a>
-              <p class="arc-card__text">15 Minuten am Telefon, kostenlos. Sie sehen Ihre Startseite am Handy, bevor Sie sich entscheiden.</p>
-            </div>
-          </li>
-        </ol>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Studio -->
-  <section class="studio" id="studio" aria-label="Das Studio">
-    <!-- Text links entfernt (Lazar, 21.11.2026); früher: „Das Studio“, „Gebaut von Lazar Guskic.“, zwei Sätze. CSS .studio__person bleibt für später (z. B. mit Foto). -->
-    <!-- Glas-Säule: Ausschnitte aus den Kundenseiten laufen langsam nach unten; der Satz steht zweimal drin, damit die Schleife nahtlos ist -->
-    <div class="strip" aria-hidden="true">
-      <div class="strip__track">
-      <figure class="strip__item"><img src="./works/sahan-d0.webp" width="1152" height="720" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="strip__item"><img src="./works/ounji-d1.webp" width="1152" height="720" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="strip__item"><img src="./works/sahan-d1.webp" width="1152" height="720" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="strip__item"><img src="./works/ounji-d2.webp" width="1152" height="720" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="strip__item"><img src="./works/sahan-d0.webp" width="1152" height="720" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="strip__item"><img src="./works/ounji-d1.webp" width="1152" height="720" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="strip__item"><img src="./works/sahan-d0.webp" width="1152" height="720" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="strip__item"><img src="./works/ounji-d1.webp" width="1152" height="720" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="strip__item"><img src="./works/sahan-d1.webp" width="1152" height="720" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="strip__item"><img src="./works/ounji-d2.webp" width="1152" height="720" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="strip__item"><img src="./works/sahan-d0.webp" width="1152" height="720" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="strip__item"><img src="./works/ounji-d1.webp" width="1152" height="720" alt="" loading="lazy" decoding="async"></figure>
+  <!-- ========== Leistungen ========== -->
+  <section class="sec" id="leistungen" aria-labelledby="h-leistungen">
+    <div class="wrap">
+      <div class="sec__kopf">
+        <h2 class="sec__title" id="h-leistungen">Das nimmt Ihnen die Seite ab.</h2>
+        <p class="sec__lead">Vier Dinge bringt jede Seite mit, egal ob eine Seite oder mehrere.</p>
       </div>
+
+      <ul class="abnahme">
+        <li class="karte abn">
+          <div class="abn__text">
+            <p class="abn__nervt"><span class="sr-only">Das nervt: </span><s>Das Telefon läutet mitten in der Arbeit.</s></p>
+            <h3 class="abn__titel">Anfragen per WhatsApp</h3>
+            <p>Ihre Kundschaft tippt auf einen Knopf und schickt eine fertige Nachricht. Sie antworten, wann es Ihnen passt.</p>
+          </div>
+          <div class="mock mock--wa" aria-hidden="true">
+            <span class="mock__knopf"><svg focusable="false"><use href="#i-wa"/></svg>Per WhatsApp vorbestellen</span>
+            <p class="mock__nachricht">Grüß Gott! Ich möchte vorbestellen: …<br>Abholung am: …</p>
+          </div>
+        </li>
+
+        <li class="karte abn">
+          <div class="abn__text">
+            <p class="abn__nervt"><span class="sr-only">Das nervt: </span><s>Die Nummer muss man erst abtippen.</s></p>
+            <h3 class="abn__titel">Anrufen mit einem Fingertipp</h3>
+            <p>Ihre Telefonnummer ist ein Knopf. Am Handy wählt er sofort.</p>
+          </div>
+          <div class="mock mock--tel" aria-hidden="true">
+            <span class="mock__knopf mock__knopf--gross"><svg focusable="false"><use href="#i-tel"/></svg>Anrufen</span>
+            <span class="mock__notiz mono">wählt sofort</span>
+          </div>
+        </li>
+
+        <li class="karte abn">
+          <div class="abn__text">
+            <p class="abn__nervt"><span class="sr-only">Das nervt: </span><s>Die Seite lädt am Handy ewig.</s></p>
+            <h3 class="abn__titel">Von Hand gebaut, lädt schnell</h3>
+            <p>Eigener Code statt Baukasten. Jede Seite entsteht zuerst für das Handy.</p>
+          </div>
+          <div class="mock mock--handy" aria-hidden="true">
+            <span class="mock__geraet"><i></i><i></i><i></i><i></i></span>
+            <span class="mock__notiz mono">fertig geladen ✓</span>
+          </div>
+        </li>
+
+        <li class="karte abn">
+          <div class="abn__text">
+            <p class="abn__nervt"><span class="sr-only">Das nervt: </span><s>Bei Google findet man den Betrieb nicht.</s></p>
+            <h3 class="abn__titel">Bei Google auffindbar</h3>
+            <p>Titel, Texte und Firmendaten sind so angelegt, dass Google Ihren Betrieb richtig einordnet.</p>
+          </div>
+          <div class="mock mock--suche" aria-hidden="true">
+            <span class="mock__feld mono">ihr betrieb wien</span>
+            <div class="mock__treffer">
+              <b>Ihr Betrieb · Wien</b>
+              <span class="mock__zeile"></span><span class="mock__zeile is-kurz"></span>
+              <span class="mock__chips"><i>Geöffnet</i><i>Route</i><i>Anrufen</i></span>
+            </div>
+          </div>
+        </li>
+
+        <li class="karte abn abn--frage">
+          <div class="abn__text">
+            <h3 class="abn__titel">Nervt etwas anderes?</h3>
+            <p>Schreiben Sie mir, was im Betrieb Zeit frisst. Für manches reicht eine gute Website, für anderes baue ich ein kleines Tool.</p>
+          </div>
+          <a class="btn btn--lime" href="https://api.whatsapp.com/send?phone=436764916144&amp;text=Gr%C3%BC%C3%9F%20Gott%2C%20Lazar!%20In%20meinem%20Betrieb%20nervt%20gerade%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Problem schildern</a>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <!-- Drei Wege, Ablauf und Instagram. Preise zeigt die Seite nur,
-       wenn src/content.js sie einschaltet (offer.showPrices). -->
-  <section class="offer on-dark" id="pakete" aria-labelledby="offer-title">
-    <h2 class="offer__title statement" id="offer-title">Drei Wege zu Ihrer Website.</h2>
+  <!-- ========== Arbeiten ========== -->
+  <section class="sec sec--ink on-dunkel" id="arbeiten" aria-labelledby="h-arbeiten">
+    <div class="wrap">
+      <div class="sec__kopf">
+        <h2 class="sec__title" id="h-arbeiten">Gebaut für Betriebe in Wien.</h2>
+        <p class="sec__lead">Beide Seiten sind online. Schauen Sie selbst.</p>
+      </div>
 
-    <ul class="offer__packs">
-      <li class="pack">
-        <h3 class="pack__name">Onepager</h3>
-        <p class="pack__price" data-price="onepager" hidden></p>
-        <p class="pack__lead">Eine Seite, die alles sagt.</p>
-        <ul class="pack__list">
-          <li>Start, Leistungen und Kontakt auf einer Seite</li>
-          <li>Für das Handy gebaut, lädt schnell</li>
-          <li>Texte und Bilder richte ich mit Ihnen ein</li>
-        </ul>
-      </li>
-      <li class="pack">
-        <h3 class="pack__name">Website</h3>
-        <p class="pack__price" data-price="website" hidden></p>
-        <p class="pack__lead">Mehrere Seiten für Betriebe, die mehr zeigen wollen.</p>
-        <ul class="pack__list">
-          <li>Bis zu sechs Unterseiten, etwa Leistungen, Team, Galerie</li>
-          <li>Bei Google auffindbar: Titel, Texte, Firmendaten</li>
-          <li>Anfrage-Formular oder Terminbuchung</li>
-        </ul>
-      </li>
-      <li class="pack pack--last">
-        <div class="pack__text">
-          <h3 class="pack__name">Betreuung</h3>
-          <p class="pack__price" data-price="care" hidden></p>
-          <p class="pack__lead">Damit Ihre Seite aktuell bleibt.</p>
-          <ul class="pack__list">
+      <ul class="werke">
+        <li class="karte werk">
+          <div class="werk__bild" aria-hidden="true">
+            <span class="werk__desk"><img src="/works/sahan-desk.webp" width="960" height="600" alt="" loading="lazy"></span>
+            <span class="werk__handy"><img src="/works/sahan-handy.webp" width="360" height="700" alt="" loading="lazy"></span>
+          </div>
+          <div class="werk__text">
+            <h3 class="werk__name">Fleischerei Şahan</h3>
+            <p class="werk__ort mono">Fleischerei am Hannovermarkt, Wien 20</p>
+            <p>Vorbestellen per WhatsApp mit fertiger Nachricht. Anrufen geht mit einem Fingertipp. Eigene Fotos und Videos vom Stand.</p>
+            <a class="link" href="https://fleischerei-sahan.vercel.app/" target="_blank" rel="noopener">Seite ansehen<span class="sr-only">: Fleischerei Şahan (öffnet in einem neuen Tab)</span></a>
+          </div>
+        </li>
+
+        <li class="karte werk">
+          <div class="werk__bild werk__bild--hell" aria-hidden="true">
+            <span class="werk__desk"><img src="/works/ounji-desk.webp" width="960" height="600" alt="" loading="lazy"></span>
+            <span class="werk__handy"><img src="/works/ounji-handy.webp" width="360" height="700" alt="" loading="lazy"></span>
+          </div>
+          <div class="werk__text">
+            <h3 class="werk__name">OUNJI</h3>
+            <p class="werk__ort mono">Brows &amp; Lashes in Wien 3</p>
+            <p>Ein Onepager mit Preisliste, Terminanfrage über WhatsApp und Anbindung an Instagram.</p>
+            <a class="link" href="https://www.ounji.at/" target="_blank" rel="noopener">Seite ansehen<span class="sr-only">: OUNJI (öffnet in einem neuen Tab)</span></a>
+          </div>
+        </li>
+
+        <li class="werk-frei">
+          <div>
+            <h3 class="werk-frei__titel">Ihr Betrieb. Platz frei.</h3>
+            <p>Den Entwurf für Ihre Startseite bekommen Sie zwei Tage nach dem Erstgespräch.</p>
+          </div>
+          <a class="btn btn--ink" href="#kontakt">Erstgespräch vereinbaren</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== Preise ========== -->
+  <section class="sec" id="preise" aria-labelledby="h-preise">
+    <div class="wrap">
+      <div class="sec__kopf">
+        <h2 class="sec__title" id="h-preise">Was es kostet.</h2>
+        <p class="sec__lead">Den genauen Preis nenne ich Ihnen im Erstgespräch.</p>
+      </div>
+
+      <ul class="preise">
+        <li class="karte preis">
+          <h3 class="preis__name">Onepager</h3>
+          <p class="preis__zahl">ab 600 €</p>
+          <p class="preis__fuer">Eine Seite für Betriebe, die das Wichtigste zeigen wollen.</p>
+          <ul class="haken">
+            <li>Start, Leistungen und Kontakt</li>
+            <li>Alles auf einer Seite, ohne Unterseiten</li>
+          </ul>
+          <a class="btn" href="https://api.whatsapp.com/send?phone=436764916144&amp;text=Gr%C3%BC%C3%9F%20Gott%2C%20Lazar!%20Ich%20interessiere%20mich%20f%C3%BCr%20einen%20Onepager.%20Mein%20Betrieb%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Onepager anfragen</a>
+        </li>
+
+        <li class="karte preis preis--haupt">
+          <h3 class="preis__name">Website</h3>
+          <p class="preis__zahl">ab 1.200 €</p>
+          <p class="preis__fuer">Mehrere Seiten für Betriebe, die mehr zeigen wollen.</p>
+          <ul class="haken">
+            <li>Bis zu sechs Unterseiten, etwa Leistungen, Team, Galerie</li>
+            <li>Anfrage-Formular oder Terminbuchung</li>
+          </ul>
+          <a class="btn btn--ink" href="https://api.whatsapp.com/send?phone=436764916144&amp;text=Gr%C3%BC%C3%9F%20Gott%2C%20Lazar!%20Ich%20interessiere%20mich%20f%C3%BCr%20eine%20Website%20mit%20mehreren%20Seiten.%20Mein%20Betrieb%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Website anfragen</a>
+        </li>
+
+        <li class="karte preis preis--pflege">
+          <h3 class="preis__name">Betreuung</h3>
+          <p class="preis__zahl preis__zahl--klein">optional, 50 € im Monat</p>
+          <p class="preis__fuer">Damit Ihre Seite aktuell bleibt.</p>
+          <ul class="haken">
             <li>Hosting, Sicherheit, Updates</li>
             <li>Änderungen innerhalb von 48 Stunden</li>
             <li>Jeden Monat ein Bericht: Besucher, Anfragen, Tempo</li>
           </ul>
-        </div>
-      </li>
-    </ul>
-    <p class="offer__note" data-price="note" hidden></p>
-
-    <!-- So läuft es: drei Schritte mit Zeitangabe, darunter das Versprechen -->
-    <div class="offer__steps" id="ablauf">
-      <h3 class="steps__title">So läuft es.</h3>
-      <ol class="steps">
-        <li class="step"><span class="step__t">Nachricht oder Anruf.</span><span class="step__d">Sie erzählen, was Ihr Betrieb braucht. Ich sage Ihnen, was es kostet und wie lange es dauert.</span></li>
-        <li class="step"><span class="step__t">Entwurf in 48 Stunden.</span><span class="step__d">Sie sehen Ihre Startseite am Handy, bevor Sie sich entscheiden.</span></li>
-        <li class="step"><span class="step__t">Live in 10 Tagen.</span><span class="step__d">Texte, Bilder, Domain: ich richte alles ein, Sie geben frei.</span></li>
-      </ol>
+        </li>
+      </ul>
+      <p class="preise__note">In Onepager und Website enthalten: WhatsApp-Knopf, Anruf-Knopf, bei Google auffindbar, zuerst für das Handy gebaut. Texte und Bilder richte ich mit Ihnen ein. Als Kleinunternehmer verrechne ich keine Umsatzsteuer.</p>
     </div>
-
   </section>
 
-  <!-- Erstgespräch buchen: Tag, Uhrzeit, Name. Die Anfrage geht als fertige WhatsApp-Nachricht an Lazar (src/sections/booking.js). -->
-  <section class="services on-dark" id="termin" aria-labelledby="book-title">
-    <div class="book-intro">
-      <h2 class="statement" id="book-title">Erstgespräch vereinbaren.</h2>
-      <p class="book-intro__lead">15 Minuten am Telefon, kostenlos. Schreiben Sie mir auf WhatsApp oder rufen Sie an.</p>
-      <div class="contact__handle">
-        <a class="handle" href="https://www.instagram.com/l.guskic/" target="_blank" rel="noopener" data-handle>
-          <svg class="handle__icon" viewBox="0 0 24 24" fill="none" stroke="url(#handle-ig)" stroke-width="2" aria-hidden="true">
-            <defs>
-              <radialGradient id="handle-ig" gradientUnits="userSpaceOnUse" cx="7" cy="25.5" r="30">
-                <stop offset=".05" stop-color="#FDF497"/><stop offset=".45" stop-color="#FD5949"/><stop offset=".6" stop-color="#D6249F"/><stop offset=".9" stop-color="#285AEB"/>
-              </radialGradient>
-            </defs>
-            <rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.6"/>
-            <circle cx="12" cy="12" r="4.5"/>
-            <circle cx="17.5" cy="6.5" r="1.25" fill="url(#handle-ig)" stroke="none"/>
-          </svg>
-          <span class="handle__name" aria-hidden="true">l.guskic</span><span class="sr-only">l.guskic auf Instagram</span>
-        </a>
+  <!-- ========== Ablauf ========== -->
+  <section class="sec" id="ablauf" aria-labelledby="h-ablauf">
+    <div class="wrap">
+      <div class="sec__kopf">
+        <h2 class="sec__title" id="h-ablauf">So läuft es.</h2>
       </div>
+      <ol class="schritte">
+        <li class="schritt">
+          <span class="schritt__nr mono" aria-hidden="true">1</span>
+          <h3 class="schritt__titel">Nachricht oder Anruf.</h3>
+          <p>Sie erzählen, was Ihr Betrieb braucht. Ich sage Ihnen, was es kostet und wie lange es dauert.</p>
+        </li>
+        <li class="schritt">
+          <span class="schritt__nr mono" aria-hidden="true">2</span>
+          <h3 class="schritt__titel">Entwurf in 48 Stunden.</h3>
+          <p>Sie bekommen einen Link und schauen sich Ihre Startseite in Ruhe an.</p>
+        </li>
+        <li class="schritt schritt--ziel">
+          <span class="schritt__nr mono" aria-hidden="true">3</span>
+          <h3 class="schritt__titel">Live in 10 Tagen.</h3>
+          <p>Texte, Bilder, Domain: ich richte alles ein, Sie geben frei.</p>
+          <span class="schritt__ziel" aria-hidden="true">Online ✓</span>
+        </li>
+      </ol>
     </div>
+  </section>
 
-    <!-- Einfache Karte (Standard). Die Buchung mit Tag und Uhrzeit darunter ist ausgeschaltet: src/content.js → booking.mode -->
-    <div class="quick" id="quick">
-      <p class="quick__lead">Schreiben Sie mir kurz, wer Sie sind und was Ihr Betrieb braucht. Stichworte reichen, ich melde mich.</p>
-      <div class="quick__actions">
-        <a class="quick__btn quick__btn--wa" href="https://api.whatsapp.com/send?phone=436764916144&amp;text=Gr%C3%BC%C3%9F%20Gott%2C%20Lazar!%20Ich%20m%C3%B6chte%20ein%20kostenloses%20Erstgespr%C3%A4ch.%20Mein%20Betrieb%3A%20" target="_blank" rel="noopener" data-wa><svg class="quick__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6zm0 1.8a7.6 7.6 0 1 1-3.9 14.1l-.3-.2-2.8.7.7-2.7-.2-.3A7.6 7.6 0 0 1 12 4.4z"/></svg>Auf WhatsApp schreiben</a>
-        <a class="quick__btn quick__btn--tel" href="tel:+436764916144">Anrufen: +43 676 491 61 44</a>
+  <!-- ========== Kontakt ========== -->
+  <section class="sec sec--orange" id="kontakt" aria-labelledby="h-kontakt">
+    <div class="wrap kontakt">
+      <div class="kontakt__text">
+        <h2 class="sec__title" id="h-kontakt">Erstgespräch vereinbaren.</h2>
+        <p class="kontakt__lead">15 Minuten am Telefon, kostenlos.</p>
+        <div class="kontakt__knoepfe">
+          <a class="btn btn--lime" href="https://api.whatsapp.com/send?phone=436764916144&amp;text=Gr%C3%BC%C3%9F%20Gott%2C%20Lazar!%20Ich%20m%C3%B6chte%20ein%20kostenloses%20Erstgespr%C3%A4ch.%20Mein%20Betrieb%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Auf WhatsApp schreiben</a>
+          <a class="btn" href="tel:+436764916144"><svg aria-hidden="true" focusable="false"><use href="#i-tel"/></svg>Anrufen: +43 676 491 61 44</a>
+        </div>
+        <p class="kontakt__wer">Sie schreiben direkt mit mir, Lazar Guskic. Ich baue jede Seite selbst.</p>
       </div>
-      <p class="quick__or"><span>oder schriftlich</span></p>
 
-      <!-- Die Notiz: ein Feld zum Hineinschreiben. Erst beim Senden fragt es nach der E-Mail-Adresse für die Antwort (src/sections/offer.js). -->
-      <form class="note" id="notiz" data-note novalidate aria-labelledby="note-title">
-        <p class="note__title" id="note-title">Schreiben Sie auf, wie Ihre Website werden soll.</p>
-        <div class="note__bubble" data-note-bubble>
-          <label class="sr-only" for="n-text">Ihre Notiz</label>
-          <textarea id="n-text" name="notiz" rows="2" placeholder="Zum Beispiel: Friseur in Wien 10, Preisliste und Terminanfrage"></textarea>
-          <div class="note__mail" data-note-mail hidden>
-            <label for="n-email">Ihre eigene E-Mail-Adresse, damit ich Ihnen antworten kann.</label>
-            <input id="n-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="name@beispiel.at">
-            <p class="note__legal">Nur für meine Antwort. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+      <picture>
+        <source type="image/avif" srcset="/figuren/mann-560.avif 560w, /figuren/mann-900.avif 900w" sizes="(max-width: 760px) 80vw, 450px">
+        <img class="kontakt__mann" src="/figuren/mann-560.webp" srcset="/figuren/mann-560.webp 560w, /figuren/mann-900.webp 900w" sizes="(max-width: 760px) 80vw, 450px" width="560" height="700" alt="" loading="lazy">
+      </picture>
+
+      <div class="kontakt__form">
+        <form class="karte notiz" data-notiz novalidate>
+          <h3 class="notiz__titel">Oder schriftlich</h3>
+          <div class="feld feld--text">
+            <label for="n-text">Was braucht Ihr Betrieb?</label>
+            <textarea id="n-text" name="Notiz" rows="4" required maxlength="2000"></textarea>
           </div>
-          <div class="form__trap" aria-hidden="true"><label>Dieses Feld bitte leer lassen<input name="_honey" type="text" tabindex="-1" autocomplete="off"></label></div>
-          <button class="round round--dark note__send" type="submit" aria-label="Notiz senden">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
-          </button>
-        </div>
-        <div class="note__done" data-note-done tabindex="-1" hidden>
-          <p class="note__thanks" data-note-thanks>Danke, Ihre Notiz ist angekommen.</p>
-          <p>Ich antworte Ihnen so schnell wie möglich per E-Mail.</p>
-        </div>
-        <p class="note__hint" role="alert" data-note-hint hidden></p>
-        <p class="note__intro">Die Notiz geht mit dem Pfeil an mich, ich antworte per E-Mail.</p>
-      </form>
-    </div>
-
-    <form class="book" id="book" novalidate hidden>
-      <fieldset class="book__group">
-        <legend>1. Tag wählen</legend>
-        <div class="slots slots--days" id="book-days" role="radiogroup" aria-label="Tag"></div>
-      </fieldset>
-      <fieldset class="book__group">
-        <legend>2. Uhrzeit wählen</legend>
-        <div class="slots" id="book-times" role="radiogroup" aria-label="Uhrzeit"></div>
-      </fieldset>
-      <fieldset class="book__group">
-        <legend>3. Wer sind Sie?</legend>
-        <div class="book__fields">
-          <label class="book__field"><span>Ihr Name</span><input type="text" name="name" autocomplete="name" required></label>
-          <label class="book__field"><span>Ihr Betrieb</span><input type="text" name="betrieb" autocomplete="organization"></label>
-        </div>
-      </fieldset>
-      <p class="book__summary" id="book-summary" aria-live="polite">Wählen Sie zuerst einen Tag und eine Uhrzeit.</p>
-      <div class="book__actions">
-        <button class="book__send" type="submit">Termin auf WhatsApp anfragen</button>
-        <a class="book__mail u-link" id="book-mail" href="mailto:guskic.studio@gmail.com">Lieber per E-Mail anfragen</a>
+          <div class="feld feld--mail">
+            <label for="n-mail">Ihre E-Mail-Adresse</label>
+            <input id="n-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" required maxlength="200">
+          </div>
+          <div class="feld feld--leer" aria-hidden="true">
+            <label for="n-web">Dieses Feld bitte leer lassen</label>
+            <input id="n-web" name="botcheck" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button class="btn btn--lime" type="submit">Notiz senden</button>
+          <p class="notiz__klein">Nur für meine Antwort. Mehr in der <a class="link" href="datenschutz.html">Datenschutzerklärung</a>.</p>
+          <p class="notiz__status" role="status" aria-live="polite" data-status></p>
+        </form>
+        <p class="kontakt__ohnejs">Oder per E-Mail: <a class="link" href="mailto:guskic.studio@gmail.com">guskic.studio@gmail.com</a></p>
       </div>
-      <p class="book__hint" id="book-hint" role="status"></p>
-      <p class="book__small">Die Anfrage öffnet WhatsApp mit einer fertigen Nachricht. Gesendet wird erst, wenn Sie dort auf Senden tippen. Ich bestätige den Termin im Chat.</p>
-    </form>
+    </div>
   </section>
 
 </main>
 
-<div class="form-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="form-title" data-lenis-prevent>
-  <button class="form-overlay__close label u-link" type="button">Schließen</button>
-  <div class="form-overlay__inner">
-    <span class="label">Kontakt</span>
-    <h2 class="statement" id="form-title">Projekt anfragen</h2>
-    <form class="form" novalidate>
-      <fieldset class="form__types">
-        <legend class="sr-only">Art der Anfrage</legend>
-        <label class="chip"><input type="radio" name="type" value="projekt" checked><span>Projekt</span></label>
-        <label class="chip"><input type="radio" name="type" value="check"><span>Website-Check</span></label>
-      </fieldset>
-      <div class="form__row">
-        <div class="form__field"><label class="label" for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
-        <div class="form__field"><label class="label" for="f-email">E-Mail</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
-      </div>
-      <div class="form__field" data-for="check" hidden><label class="label" for="f-url">Ihre Website</label><input id="f-url" name="website" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="www.beispiel.at"></div>
-      <div class="form__row" data-for="termin" hidden>
-        <div class="form__field"><label class="label" for="f-day">Wunschtag</label><input id="f-day" name="day" type="date"></div>
-        <div class="form__field"><label class="label" for="f-time">Uhrzeit</label><select id="f-time" name="time"><option value="">Egal</option><option>Vormittag</option><option>Nachmittag</option><option>Abend</option></select></div>
-      </div>
-      <div class="form__field"><label class="label" for="f-message" data-form-message-label>Worum geht es?</label><textarea id="f-message" name="message" rows="3"></textarea></div>
-      <div class="form__trap" aria-hidden="true"><label>Dieses Feld bitte leer lassen<input name="_honey" type="text" tabindex="-1" autocomplete="off"></label></div>
-      <p class="form__error" role="alert" data-form-error hidden></p>
-      <div class="form__foot">
-        <span class="magnetic"><button class="btn btn--ghost" type="submit"><span data-form-submit>Absenden</span><i aria-hidden="true">→</i></button></span>
-        <p class="form__legal">Ihre Angaben werden nur verwendet, um Ihre Anfrage zu beantworten. Mehr in der <a class="u-link" href="datenschutz.html">Datenschutzerklärung</a>.</p>
-      </div>
-    </form>
-    <div class="form__done" data-form-done tabindex="-1" hidden>
-      <p role="status">Ich melde mich so schnell wie möglich bei Ihnen.</p>
-      <span class="magnetic"><button class="btn btn--ghost" type="button" data-form-close><span>Schließen</span></button></span>
+<footer class="fuss on-dunkel">
+  <div class="wrap fuss__in">
+    <div class="fuss__marke">
+      <img class="fuss__logo" src="/logo-o.svg" width="52" height="52" alt="" loading="lazy">
+      <p class="fuss__name">guskic studiO</p>
+      <p>Webdesign für Betriebe in Wien und Umgebung</p>
+    </div>
+    <nav class="fuss__spalte" aria-label="Seite, noch einmal">
+      <h2 class="fuss__h mono">Seite</h2>
+      <a href="#leistungen">Leistungen</a>
+      <a href="#arbeiten">Arbeiten</a>
+      <a href="#preise">Preise</a>
+      <a href="#ablauf">Ablauf</a>
+    </nav>
+    <div class="fuss__spalte">
+      <h2 class="fuss__h mono">Rechtliches</h2>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </div>
+    <div class="fuss__spalte fuss__spalte--kontakt">
+      <h2 class="fuss__h mono">Kontakt</h2>
+      <a href="https://api.whatsapp.com/send?phone=436764916144&amp;text=Gr%C3%BC%C3%9F%20Gott%2C%20Lazar!%20Ich%20m%C3%B6chte%20ein%20kostenloses%20Erstgespr%C3%A4ch.%20Mein%20Betrieb%3A%20" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="tel:+436764916144">+43 676 491 61 44</a>
+      <a href="mailto:guskic.studio@gmail.com">guskic.studio@gmail.com</a>
+      <a href="https://www.instagram.com/l.guskic/" target="_blank" rel="noopener">Instagram<span class="sr-only"> (öffnet in einem neuen Tab)</span></a>
     </div>
   </div>
-</div>
-
-<footer class="footer on-dark" aria-label="Fußzeile">
-  <!-- Ganz unten: das Zeichen in Chrom, ein X, das Chrom-O (src/sections/footer.js) -->
-  <div class="footer__mark lockup" role="img" aria-label="guskic studiO: das Zeichen und das O">
-    <span class="lockup__cell lockup__cell--logo"><canvas class="lockup__logo" aria-hidden="true"></canvas></span>
-    <span class="lockup__x" aria-hidden="true">X</span>
-    <span class="lockup__cell lockup__cell--o"><canvas class="lockup__o" aria-hidden="true"></canvas></span>
-  </div>
-  <div class="footer__links">
-    <span>©<span data-year>2026</span> — guskic studiO</span>
-    <ul>
-      <li><a class="u-link" href="impressum.html">Impressum</a></li>
-      <li><a class="u-link" href="datenschutz.html">Datenschutz</a></li>
-    </ul>
-    <span>Wien und Umgebung · <a class="u-link" href="mailto:guskic.studio@gmail.com">guskic.studio@gmail.com</a></span>
-  </div>
+  <p class="wrap fuss__zeile">© 2026 guskic studiO</p>
 </footer>
+
 </body>
 </html>
