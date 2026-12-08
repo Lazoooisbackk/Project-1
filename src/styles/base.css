@@ -12,25 +12,23 @@ h1, h2, h3, p, ul, ol, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 a { color: inherit; }
 button, input, textarea { font: inherit; color: inherit; }
-::selection { background: var(--gruen); color: var(--dunkel); }
+::selection { background: var(--akzent); color: var(--tinte); }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip {
   position: fixed; left: 12px; top: 12px; z-index: 100; padding: 12px 18px;
-  background: var(--gruen); color: var(--dunkel); border-radius: var(--radius-pill);
+  background: var(--akzent); color: var(--tinte); border: 1.5px solid var(--tinte); border-radius: var(--radius-pill);
   font-weight: 700; transform: translateY(-200%);
 }
 .skip:focus { transform: none; }
 
-:focus-visible { outline: 3px solid var(--dunkel); outline-offset: 3px; border-radius: 6px; }
-.on-dunkel :focus-visible { outline-color: var(--gruen); }
-/* helle Flächen im dunklen Abschnitt (weiße Karte): dort wieder der dunkle Ring */
-.on-dunkel .karte :focus-visible { outline-color: var(--dunkel); }
-.on-dunkel .karte--dunkel :focus-visible { outline-color: var(--gruen); }
+:focus-visible { outline: 3px solid var(--tinte); outline-offset: 3px; border-radius: 6px; }   /* auf hell und auf der beigen Fläche gleich gut zu sehen */
+/* auf Tinte (Fuß, dunkle Karten) der orange Ring */
+.on-dunkel :focus-visible, .karte--dunkel :focus-visible { outline-color: var(--akzent); }
 
 .wrap { width: 100%; max-width: calc(var(--max) + 2 * var(--pad)); margin: 0 auto; padding: 0 var(--pad); }
 
-/* ---------- Knöpfe: flach, ohne harte Schatten. Grün = Hauptknopf, sonst nur Umriss ---------- */
+/* ---------- Knöpfe: flach, ohne harte Schatten. Orange mit Tinte-Umriss = Hauptknopf, sonst nur Umriss ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-height: 54px; padding: 12px 26px;
@@ -40,11 +38,11 @@ button, input, textarea { font: inherit; color: inherit; }
   cursor: pointer;
   transition: background-color .15s ease, border-color .15s ease, filter .15s ease;
 }
-.btn--gruen { background: var(--gruen); color: var(--dunkel); border-color: var(--gruen); }
+.btn--akzent { background: var(--akzent); color: var(--tinte); border-color: var(--tinte); }
 .btn--dunkel { background: var(--dunkel); color: var(--weiss); border-color: var(--dunkel); }
 @media (hover: hover) {
   .btn:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
-  .btn--gruen:hover { background: var(--gruen); filter: brightness(.92); }
+  .btn--akzent:hover { background: color-mix(in srgb, var(--akzent) 80%, var(--tinte)); }
   .btn--dunkel:hover { background: var(--dunkel-2); border-color: var(--dunkel-2); }
 }
 .btn:active { transform: translateY(1px); }
@@ -54,29 +52,28 @@ button, input, textarea { font: inherit; color: inherit; }
 .link { font-weight: 700; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 @media (hover: hover) {
   .link:hover { text-decoration-thickness: 3px; }
-  .on-dunkel .link:hover { text-decoration-color: var(--gruen); }
-  .on-dunkel .karte .link:hover { text-decoration-color: currentColor; }
+  .on-dunkel .link:hover { text-decoration-color: var(--akzent); }
 }
 /* Häkchen als Zeichnung: das Zeichen ✓ fehlt in beiden Schriften und käme sonst dünn aus der Systemschrift */
 .ok { display: inline-block; width: .82em; height: .82em; margin-left: .32em; vertical-align: -.07em; }
 
 /* ---------- Abschnitte ---------- */
 .sec { padding: var(--sec) 0; border-top: var(--line); }
-.sec--dunkel { background: var(--dunkel); color: var(--weiss); border-top: 0; }
+.sec--flaeche { background: var(--flaeche); color: var(--tinte); border-top: 0; }
 .sec__title {
   font-weight: 800; font-size: clamp(2.25rem, 5.4vw, 4.25rem); line-height: .98; letter-spacing: -.04em;
   max-width: 16ch; text-wrap: balance;
 }
 .sec__lead { margin-top: 18px; max-width: 46ch; text-wrap: pretty; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); color: var(--leise); }
-.sec--dunkel .sec__lead { color: var(--hell-leise); }
+.sec--flaeche .sec__lead { color: var(--flaeche-leise); }
 .sec__kopf { margin-bottom: clamp(36px, 5vw, 64px); }
 
 .karte {
   background: var(--weiss); color: var(--dunkel);
   border: var(--line); border-radius: var(--radius-lg); box-shadow: var(--schatten);
 }
-.sec--dunkel .karte { border-color: transparent; }
-/* dunkle Karte auf heller Fläche: hebt eine Sache hervor */
+.sec--flaeche .karte { border-color: transparent; }
+/* dunkle Karte (Tinte) auf heller Fläche: hebt eine Sache hervor */
 .karte--dunkel { background: var(--dunkel); color: var(--weiss); border-color: var(--dunkel); }
 .mono { font-family: var(--mono); font-weight: 700; }   /* die Mono-Schrift gibt es nur fett: eine Datei weniger */
 

@@ -4,20 +4,28 @@
 @font-face { font-family: 'Bricolage'; font-weight: 200 800; font-display: swap; src: url('/fonts/bricolage-grotesque-s-cedilla-wght.woff2') format('woff2'); unicode-range: U+015E-015F; }
 @font-face { font-family: 'JetBrains Mono'; font-weight: 700; font-display: swap; src: url('/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
 
-/* Drei Farben, sonst keine: Dunkel (Start, Schrift, dunkle Abschnitte), Hell (Fläche) und Grün (Knöpfe, das O).
-   Weiß nur für Karten. Alles andere wird aus diesen gemischt. Die Figuren bringen noch eigene Farben mit, sie kommen zuletzt. */
+/* Beige ist die Fläche (Start, Arbeiten, Kontakt), Orange die zweite Farbe (Knöpfe, das O, Sprechblase, kleine Akzente),
+   Tinte (ein tiefes Marineblau) ist Schrift, Umriss, dunkle Karten und der Fuß. Hell ist das warme Papier dazwischen, Weiß gibt es nur für Karten.
+   Seit 08.12.2026 getauscht (vorher Orange-Fläche, Beige-Akzent): darum heißen die Rollen --flaeche und --akzent, die Farben selbst --orange und --beige.
+   Seit 08.12.2026 wieder die alten Figuren (sie tragen selbst Orange, Blau und Giftgrün). Alles andere wird aus diesen Farben gemischt. */
 :root {
-  --dunkel: #000000;
-  --hell: #F4F4F4;
-  --gruen: #C8F04A;
+  --tinte: #0D1533;
+  --orange: #FF6A2B;
+  --beige: #E8DCC4;
+  --hell: #F6F1E8;
   --weiss: #FFFFFF;
+  --flaeche: var(--beige);                                               /* große Flächen */
+  --akzent: var(--orange);                                               /* Knöpfe, das O, Sprechblase */
+  --dunkel: var(--tinte);                                                /* alter Name: Schrift und dunkle Karten */
 
-  --leise: color-mix(in srgb, var(--dunkel) 72%, var(--weiss));          /* Nebentext auf hell */
-  --hell-leise: color-mix(in srgb, var(--weiss) 76%, var(--dunkel));     /* Nebentext auf dunkel */
-  --dunkel-2: color-mix(in srgb, var(--weiss) 9%, var(--dunkel));        /* Fläche auf dunkel, etwa der Code-Reiter */
-  --strich: color-mix(in srgb, var(--dunkel) 15%, transparent);          /* feine Linien auf hell */
-  --strich-hell: color-mix(in srgb, var(--weiss) 22%, transparent);      /* feine Linien auf dunkel */
-  --strich-stark: color-mix(in srgb, var(--dunkel) 55%, var(--weiss));   /* Rand von Eingabefeldern: mindestens 3:1 zu Weiß */
+  --leise: color-mix(in srgb, var(--tinte) 72%, var(--weiss));           /* Nebentext auf hell */
+  --flaeche-leise: color-mix(in srgb, var(--tinte) 90%, var(--flaeche)); /* Nebentext auf der Fläche */
+  --hell-leise: color-mix(in srgb, var(--weiss) 78%, var(--tinte));      /* Nebentext auf Tinte */
+  --dunkel-2: color-mix(in srgb, var(--weiss) 9%, var(--tinte));         /* Fläche auf Tinte */
+  --strich: color-mix(in srgb, var(--tinte) 15%, transparent);           /* feine Linien auf hell */
+  --strich-flaeche: color-mix(in srgb, var(--tinte) 38%, transparent);   /* feine Linien auf der Fläche */
+  --strich-hell: color-mix(in srgb, var(--weiss) 22%, transparent);      /* feine Linien auf Tinte */
+  --strich-stark: color-mix(in srgb, var(--tinte) 55%, var(--weiss));    /* Rand von Eingabefeldern: mindestens 3:1 zu Weiß */
   --fehler: #B3261E;                                                      /* nur für Hinweise im Formular */
 
   --line: 1px solid var(--strich);

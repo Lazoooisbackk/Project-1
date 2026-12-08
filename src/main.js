@@ -9,15 +9,17 @@ const warte = (ms) => new Promise((r) => setTimeout(r, ms));
 const nav = document.querySelector('[data-nav]');
 const menu = document.querySelector('[data-menu]');
 if (nav && menu) {
-  const zu = () => { nav.classList.remove('is-open'); menu.setAttribute('aria-expanded', 'false'); menu.textContent = 'Menü'; };
+  /* Der Name des Knopfes bleibt immer „Menü“; ob offen oder zu, sagt aria-expanded */
+  const zu = () => { nav.classList.remove('is-open'); menu.setAttribute('aria-expanded', 'false'); };
   menu.addEventListener('click', () => {
     const offen = nav.classList.toggle('is-open');
     menu.setAttribute('aria-expanded', String(offen));
-    menu.textContent = offen ? 'Zu' : 'Menü';
   });
   nav.querySelectorAll('.nav__links a').forEach((a) => a.addEventListener('click', zu));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('is-open')) { zu(); menu.focus(); } });
   document.addEventListener('click', (e) => { if (!nav.contains(e.target)) zu(); });
+  /* Wandert der Fokus aus der Leiste hinaus (Tab), klappt das Menü zu und verdeckt nichts mehr */
+  nav.addEventListener('focusout', (e) => { if (e.relatedTarget && !nav.contains(e.relatedTarget)) zu(); });
 }
 
 /* ---------- 2) Start ---------- */
@@ -37,8 +39,8 @@ if (stage) {
       new IntersectionObserver(([e]) => { sichtbar = e.isIntersecting; }, { threshold: 0.1 }).observe(stage);
     }
     const darf = async () => { while (!sichtbar || document.hidden) await warte(400); };
-    /* Drei Durchgänge, dann bleibt die fertige Seite stehen und alles kommt zur Ruhe */
-    const RUNDEN = 3;
+    /* Ein Durchgang (unter 5 s), dann bleibt die fertige Seite stehen und alles kommt zur Ruhe (WCAG 2.2.2) */
+    const RUNDEN = 1;
     const runde = async () => {
       for (let n = 1; n <= RUNDEN; n++) {
         for (const s of steps) {
@@ -54,7 +56,7 @@ if (stage) {
       }
     };
     /* liegt das Intro über der Seite, beginnt die Geschichte erst, wenn das Loch aufgeht (ca. 2,5 s) */
-    const intro = document.querySelector('.intro') ? 2500 : 0;
+    const intro = document.querySelector('.intro') && !document.documentElement.classList.contains('intro-seen') ? 2500 : 0;
     setTimeout(zeig, 500 + intro);
     warte(intro).then(runde);
   }

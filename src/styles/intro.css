@@ -1,6 +1,6 @@
 /* Intro der Startseite (nur mit Skript-Klasse .js aus boot.js, nur ohne „weniger Bewegung“), reine CSS-Zeitleiste, ca. 3,4 s:
-   0,0–0,5 dunkler Balken lädt auf Hell · 0,5–0,9 die dunkle Fläche quillt aus der Mitte · 0,75 „guskic“, 0,95 „studi“ ploppen
-   1,15–1,8 das grüne O fällt, schlägt auf, Stoßring · 1,9–2,05 Anlauf · 2,0–2,95 DURCHFLUG: die Kamera taucht durch das Loch im O,
+   0,0–0,5 Balken lädt auf Hell · 0,5–0,9 die beige Fläche quillt aus der Mitte · 0,75 „guskic“, 0,95 „studi“ ploppen
+   1,15–1,8 das orange O fällt, schlägt auf, Stoßring · 1,9–2,05 Anlauf · 2,0–2,95 DURCHFLUG: die Kamera taucht durch das Loch im O,
    die Seite wird dahinter sichtbar und baut sich auf (Kopfleiste, Name, Satz, Knöpfe federn von unten ein). */
 .intro { display: none; }
 @media (prefers-reduced-motion: no-preference) {
@@ -17,7 +17,7 @@
 .intro__flaeche {
   position: absolute; z-index: 1; left: 50%; top: 50%; width: 170vmax; height: 170vmax; margin: -85vmax 0 0 -85vmax;
   width: calc(hypot(100vw, 100vh) * 1.1); height: calc(hypot(100vw, 100vh) * 1.1); margin: calc(hypot(100vw, 100vh) * -.55) 0 0 calc(hypot(100vw, 100vh) * -.55);
-  background: var(--dunkel); border-radius: 50% / 50%;
+  background: var(--flaeche); border-radius: 50% / 50%;
   scale: 0;
   animation: intro-blase 2.1s linear both;
 }
@@ -35,7 +35,7 @@
   border-radius: 99px; background: var(--strich); overflow: hidden;
   animation: intro-balken-weg .16s ease-in .5s both;
 }
-.intro__bar span { display: block; height: 100%; border-radius: 99px; background: var(--dunkel); transform-origin: 0 50%; animation: intro-balken .46s cubic-bezier(.65, 0, .3, 1) both; }
+.intro__bar span { display: block; height: 100%; border-radius: 99px; background: var(--tinte); transform-origin: 0 50%; animation: intro-balken .46s cubic-bezier(.65, 0, .3, 1) both; }
 @keyframes intro-balken { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes intro-balken-weg { to { transform: scale(0); } }
 
@@ -44,7 +44,7 @@
 .intro__name {
   display: flex; align-items: baseline; white-space: nowrap;
   font-weight: 800; font-size: clamp(2.4rem, 14vw, 11.5rem); line-height: .95; letter-spacing: -.04em;
-  color: var(--weiss);
+  color: var(--tinte);
 }
 .intro__w1, .intro__w2 { position: relative; z-index: 2; display: inline-block; transform-origin: 50% 85%; animation: intro-plopp .4s both, intro-text-weg .32s ease-in 1.98s forwards; }
 .intro__w1 { margin-right: .24em; animation-delay: .75s, 1.98s; }
@@ -71,14 +71,14 @@
 }
 .intro__o {
   position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
-  fill: var(--gruen);
+  fill: var(--akzent); stroke: var(--tinte); stroke-width: 7; stroke-linejoin: round;
   animation: intro-tauchen 3.6s linear both;
 }
 .intro__schatten { display: none; }   /* ruhiger Look: kein harter Schatten unter dem O */
 /* Platte in der Farbe des Starts, mit dem Loch genau an der Stelle des O-Lochs (gleiches abgerundetes Quadrat wie im Zeichen) */
 .intro__platte {
   position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: -1;
-  fill: var(--dunkel); visibility: hidden;
+  fill: var(--flaeche); visibility: hidden;
   animation: intro-tauchen-platte 3.6s linear both;
 }
 /* Anlauf (kleiner), dann Durchflug: Maßstab wächst nach und nach schneller, dazu eine Drehung */
@@ -93,7 +93,7 @@
 }
 /* Stoßring beim Aufprall */
 .intro__stoss {
-  position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: 50%; border: 3px solid var(--gruen); opacity: 0;
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: 50%; border: 3px solid var(--tinte); opacity: 0;
   animation: intro-stoss .5s ease-out 1.46s both;
 }
 @keyframes intro-stoss { 0% { opacity: .9; scale: .9; } 100% { opacity: 0; scale: 3.4; } }
@@ -112,6 +112,14 @@
   .js .intro ~ main .hero__actions { animation-delay: 2.8s; }
   .js .intro ~ main .hero__stage { animation: intro-ankunft-frau .85s cubic-bezier(.2, 1.35, .4, 1) 2.55s both; }
 }
+/* Schon gesehen (gleiche Sitzung, boot.js setzt .intro-seen): Intro weg, die Seite steht sofort da */
+.intro-seen .intro { display: none !important; }
+.intro-seen .intro ~ .nav .nav__bar,
+.intro-seen .intro ~ main .hero__brand,
+.intro-seen .intro ~ main .hero__claim,
+.intro-seen .intro ~ main .hero__sub,
+.intro-seen .intro ~ main .hero__actions,
+.intro-seen .intro ~ main .hero__stage { animation: none !important; }
 @keyframes intro-ankunft { from { translate: 0 64px; scale: .93; } to { translate: none; scale: none; } }
 @keyframes intro-ankunft-oben { from { translate: 0 -70px; } to { translate: none; } }
 
