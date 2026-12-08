@@ -1,4 +1,4 @@
-/* Kopfleiste: schwebt als weiße Pille über jeder Fläche. Links nur das O. */
+/* Kopfleiste: schwebt als weiße Pille über jeder Fläche (auch über Beige). Links nur das O. */
 .nav { position: fixed; top: 12px; left: 0; right: 0; z-index: 50; padding: 0 var(--pad); pointer-events: none; }
 .nav__bar {
   position: relative; pointer-events: auto;
@@ -30,7 +30,8 @@
 
 @media (max-width: 860px) {
   .nav__bar { padding-left: 12px; }
-  .nav__cta { margin-left: auto; }
+  .nav__menu { margin-left: auto; }   /* im Quelltext steht der Knopf vor der Liste; so folgt der Fokus nach dem Öffnen dem Menü */
+  .nav.is-open .nav__menu { background: var(--hell); }
   .js .nav__menu { display: inline-flex; }
   .nav__links {
     display: none; position: absolute; left: -1px; right: -1px; top: calc(100% + 10px);
