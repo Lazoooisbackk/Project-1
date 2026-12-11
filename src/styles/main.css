@@ -7,3 +7,4 @@
 @import './pages.css';
 @import './effekte.css';
 @import './verlauf.css';   /* Verlauf Rot-Violett mit Milchglas: letzte Datei. Schwarze Fassung: stattdessen './dunkel.css' laden */
+@import './kasten.css';
