@@ -96,9 +96,10 @@ if (startBild && zielBild && !ruhig) {
     window.addEventListener('load', los);
     if ('ResizeObserver' in window) new ResizeObserver(los).observe(document.body);   // rutscht die Seite (Schrift, Bilder), sitzt die Wolke wieder richtig
   };
-  /* erst übernehmen, wenn die Ankunft beim Laden vorbei und das Bild fertig ist: so springt nichts */
-  const ankunft = startBild.getAnimations ? Promise.all(startBild.getAnimations().map((x) => x.finished)) : warte(1000);
-  Promise.resolve(ankunft).catch(() => {})
+  /* erst übernehmen, wenn das Intro (boot.js, .intro-an) und die Ankunft beim Laden vorbei sind und das Bild fertig ist: so springt nichts */
+  const introVorbei = async () => { while (wurzel.classList.contains('intro-an')) await warte(60); };
+  const ankunft = () => (startBild.getAnimations ? Promise.all(startBild.getAnimations().map((x) => x.finished)) : warte(1000));
+  introVorbei().then(ankunft).catch(() => {})
     .then(() => (flug.decode ? flug.decode().catch(() => {}) : null))
     .then(start);
 }
