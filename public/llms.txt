@@ -1,21 +1,21 @@
 # open cody
 
-> Webdesign für Betriebe in Wien und Umgebung. Lazar Guskic baut Onepager und Websites. Neue Seiten programmiert er selbst, mit KI als Werkzeug und ohne Baukasten, zuerst für das Handy.
+> Webdesign für Betriebe in Wien und Umgebung. Lazar Guskic baut Onepager und Websites. Neue Seiten programmiert er selbst, ohne Baukasten, zuerst für das Handy.
 
 ## Angebot
 
 - Onepager: ab 600 €. Start, Leistungen und Kontakt auf einer Seite, ohne Unterseiten.
-- Website: ab 1.200 €. Mehrere Seiten, bis zu sechs Unterseiten (etwa Leistungen, Team, Galerie), mit Anfrage-Formular oder Terminanfrage über WhatsApp.
+- Website: ab 950 €. Mehrere Seiten, bis zu sechs Unterseiten (etwa Leistungen, Team, Galerie), mit Anfrage-Formular oder Terminanfrage über WhatsApp.
 - Betreuung: optional, 50 € im Monat. Hosting, Sicherheit, Updates, Änderungen innerhalb von 2 Werktagen, jeden Monat ein kurzer Check (Seite erreichbar, Tempo).
 - In beiden enthalten: Texte und Bilder werden gemeinsam eingerichtet.
-- Alle Preise in Euro, ohne Umsatzsteuer: der genannte Preis ist der Betrag, den man zahlt. Abrechnung auf Rechnung. Den genauen Preis gibt es im Erstgespräch.
-- Der Entwurf kommt vor der Zahlung, kostenlos und unverbindlich. Schriftlicher Auftrag, 50 % bei Auftrag, Rest bei Übergabe, zwei Korrekturrunden. Die Domain läuft auf den Namen des Betriebs, die Jahresgebühr (meist 10 bis 25 €) zahlt der Betrieb direkt an den Anbieter. Mit Betreuung ist das Hosting im Monatspreis enthalten; ohne Betreuung übergebe ich die Seite an das Hosting des Betriebs (meist 0 bis 20 € im Monat). Die Betreuung ist monatlich kündbar.
+- Keine Fixpreise: Der Preis richtet sich nach Größe des Betriebs und Umfang der Seite und steht vor Arbeitsbeginn im schriftlichen Auftrag. Alle Preise in Euro, ohne Umsatzsteuer (Kleinunternehmer, § 6 Abs. 1 Z 27 UStG): der genannte Preis ist der Betrag, den man zahlt. Abrechnung auf Rechnung.
+- Der Entwurf kommt vor der Zahlung, kostenlos und unverbindlich. Schriftlicher Auftrag, 50 % bei Auftrag, Rest bei Übergabe, zwei Korrekturrunden. Die Domain läuft auf den Namen des Betriebs, die Jahresgebühr (10 bis 15 €) zahlt der Betrieb direkt an den Anbieter. Mit Betreuung ist das Hosting im Monatspreis enthalten; ohne Betreuung übergebe ich die Seite an das Hosting des Betriebs (meist 0 bis 20 € im Monat). Die Betreuung ist monatlich kündbar.
 
 ## Was jede Seite mitbringt
 
 - Anfragen per WhatsApp: ein Knopf öffnet eine fertige Nachricht.
 - Anrufen mit einem Fingertipp: die Telefonnummer ist ein Knopf.
-- Aufbau zuerst für das Handy; neue Seiten mit eigenem Code statt Baukasten, mit KI als Werkzeug und vom Inhaber geprüft.
+- Aufbau zuerst für das Handy; neue Seiten mit eigenem Code statt Baukasten, vom Inhaber entwickelt, geprüft und verantwortet.
 - Titel, Texte und Firmendaten sind so angelegt, dass Google den Betrieb richtig einordnen kann.
 
 ## Ablauf
@@ -26,12 +26,12 @@
 
 ## Arbeiten
 
-- Fleischerei Şahan, Fleischerei am Hannovermarkt, Wien 20: Vorbestellen per WhatsApp mit fertiger Nachricht, Anrufen mit einem Fingertipp, Fotos und Videos vom Stand.
+- Fleischerei: Vorbestellen per WhatsApp mit fertiger Nachricht, Anrufen mit einem Fingertipp, Fotos und Videos vom Stand.
 - OUNJI, Brows & Lashes in Wien 3: Onepager mit Preisliste, Terminanfrage über WhatsApp und Links zu Instagram, mit Webflow gebaut. [ounji.at](https://www.ounji.at/)
 
 ## Kontakt
 
-- Erstgespräch: 15 Minuten am Telefon, kostenlos
+- Gespräch vereinbaren: per WhatsApp oder Telefon
 - Telefon und WhatsApp: +43 676 491 61 44
 - E-Mail: guskic.studio@gmail.com
 - Instagram: [l.guskic](https://www.instagram.com/l.guskic/)

@@ -17,7 +17,7 @@
   var ende = function () { if (fertig) return; fertig = true; h.classList.remove('intro-an'); };
   /* Schluss, sobald das letzte Teil (die Knöpfe) angekommen ist … */
   document.addEventListener('animationend', function (e) {
-    if (e.target && e.target.classList && e.target.classList.contains('hero__actions')) ende();
+    if (e.target && e.target.classList && e.target.classList.contains('hero__claim')) ende();
   });
   /* … und als Sicherung spätestens 3,5 Sekunden nach dem ersten Bild */
   var sicher = function () { setTimeout(ende, 3500); };
