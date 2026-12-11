@@ -4,48 +4,79 @@
   position: relative; pointer-events: auto;
   max-width: var(--max); height: var(--nav-h); margin: 0 auto; padding: 0 7px 0 16px;
   display: flex; align-items: center; gap: 6px;
-  background: var(--weiss); color: var(--dunkel);
-  border: var(--line); border-radius: var(--radius-pill); box-shadow: var(--schatten);
+  color: var(--dunkel); border-radius: var(--radius-pill);
+  /* Glas: durchscheinend, unscharf, mit hellem Glanz oben links und feinem Rand (ohne backdrop-filter: fast deckendes Weiß) */
+  background: linear-gradient(135deg, rgba(255, 255, 255, .94) 0%, rgba(250, 244, 234, .80) 55%, rgba(255, 255, 255, .92) 100%);
+  box-shadow: 0 0 0 1px rgba(23, 17, 15, .09), inset 0 1.5px 1px rgba(255, 255, 255, .95), inset 0 -2px 3px rgba(23, 17, 15, .07), 0 14px 32px -14px rgba(23, 17, 15, .34);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .nav__bar {
+    background: linear-gradient(135deg, rgba(255, 255, 255, .78) 0%, rgba(250, 244, 234, .62) 55%, rgba(255, 255, 255, .76) 100%);
+    -webkit-backdrop-filter: blur(22px) saturate(1.9); backdrop-filter: blur(22px) saturate(1.9);
+  }
+}
+.nav__bar::before {   /* Glanzlicht wie auf Glas */
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(120% 140% at 12% -40%, rgba(255, 255, 255, .85), rgba(255, 255, 255, 0) 55%);
 }
 .nav__home { display: flex; align-items: center; flex: none; min-height: 44px; padding: 0 6px; border-radius: 12px; }
 .nav__home img { width: 32px; height: 32px; }
 .nav__home { gap: 10px; text-decoration: none; }
-.nav__name { font-weight: 800; font-size: 1.125rem; letter-spacing: -.02em; white-space: nowrap; }
+/* „open cody“ links oben: schwarz, dieselbe Schrift wie der große Schriftzug am Start (Bricolage fett, enge Buchstaben) */
+.nav__name { font-weight: 800; font-size: 1.45rem; letter-spacing: -.05em; line-height: 1; color: #000; white-space: nowrap; }
+.nav__home { padding: 0 10px 0 4px; }
+.nav__ig { position: relative; display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; color: var(--dunkel); }
+.nav__ig svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.nav__ig svg .pkt { fill: currentColor; stroke: none; }
 .nav__links { display: flex; align-items: center; gap: 2px; margin-left: auto; }
 .nav__links a {
   display: flex; align-items: center; min-height: 44px; padding: 0 14px;
   border-radius: var(--radius-pill); font-weight: 600; text-decoration: none;
 }
 .nav__cta { margin-left: 6px; }
-.nav__home + .nav__cta { margin-left: auto; }   /* Unterseiten haben keine Menüpunkte: der Knopf steht trotzdem rechts */
+.nav__ig + .nav__cta { margin-left: auto; }   /* Unterseiten haben keine Menüpunkte: der Knopf steht trotzdem rechts */
 .nav__menu {
   display: none; align-items: center; min-height: 44px; padding: 0 16px;
   background: none; border: 0; border-radius: var(--radius-pill); font-weight: 700; cursor: pointer;
 }
 /* Zeiger-Effekte nur dort, wo es einen Zeiger gibt: am Handy bleiben sie sonst nach dem Tippen kleben */
 @media (hover: hover) {
-  .nav__links a:hover { background: var(--hell); }
-  .nav__menu:hover { background: var(--hell); }
+  .nav__links a:hover { background: var(--beige); }
+  .nav__menu:hover { background: var(--beige); }
+  .nav__ig:hover { background: var(--beige); }
 }
 
 @media (max-width: 860px) {
   .nav__bar { padding-left: 12px; }
   .nav__menu { margin-left: auto; }   /* im Quelltext steht der Knopf vor der Liste; so folgt der Fokus nach dem Öffnen dem Menü */
-  .nav.is-open .nav__menu { background: var(--hell); }
+  .nav.is-open .nav__menu { background: var(--beige); }
   .js .nav__menu { display: inline-flex; }
   .nav__links {
     display: none; position: absolute; left: -1px; right: -1px; top: calc(100% + 10px);
     flex-direction: column; align-items: stretch; gap: 0; margin: 0; padding: 8px;
-    background: var(--weiss); border: var(--line); border-radius: var(--radius-lg); box-shadow: var(--schatten);
+    background: rgba(255, 255, 255, .985); border-radius: var(--radius-lg); box-shadow: 0 0 0 1px rgba(23, 17, 15, .09), 0 18px 40px -16px rgba(23, 17, 15, .4);
   }
   .nav__links a { min-height: 52px; padding: 0 16px; font-size: 1.125rem; font-weight: 700; border-radius: 14px; }
   .nav.is-open .nav__links { display: flex; }
 }
-/* schmale Handys: auf den Unterseiten bleibt das O, der Name ist nur noch für Vorleseprogramme da */
-@media (max-width: 380px) {
-  .nav__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* Handys: „open cody“ bleibt sichtbar, es wird nur kleiner und die Knöpfe rücken zusammen, damit alles in die Leiste passt */
+@media (max-width: 440px) {
+  .nav__ig { width: 34px; height: 34px; }
+  .nav__ig svg { width: 20px; height: 20px; }
+  .nav__name { font-size: 1.2rem; }
+  .nav__home { padding: 0 6px 0 2px; }
+  .nav__cta { padding: 8px 14px; font-size: .95rem; }
+  .nav__menu { padding: 0 10px; font-size: .95rem; }
 }
-@media (max-width: 343px) {
-  .nav__cta { padding: 8px 12px; }
-  .nav__menu { padding: 0 10px; }
+@media (max-width: 360px) {
+  .nav__name { font-size: 1.08rem; }
+  .nav__bar { padding-right: 5px; }
+  .nav__cta { padding: 8px 11px; font-size: .9rem; }
+  .nav__menu { padding: 0 6px; font-size: .9rem; }
+}
+@media (max-width: 340px) {
+  .nav__name { font-size: 1rem; }
+  .nav__bar { gap: 2px; padding-left: 10px; }
+  .nav__cta { padding: 8px 9px; font-size: .85rem; }
+  .nav__menu { padding: 0 4px; font-size: .85rem; }
 }

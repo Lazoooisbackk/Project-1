@@ -104,6 +104,66 @@ if (startBild && zielBild && !ruhig) {
     .then(start);
 }
 
+/* ---------- 4) Bewegung beim Scrollen (Fassung 2) ----------
+   Titel erscheinen Wort für Wort, Karten springen nacheinander herein, die Preise zählen hoch, Linien ziehen sich (effekte.css).
+   Erst wenn der IntersectionObserver da ist, bekommt die Seite .rev-an; erst dann ist unten etwas unsichtbar.
+   Ohne Skript, ohne Observer oder bei „weniger Bewegung“ bleibt alles unverändert stehen. */
+if (!ruhig && 'IntersectionObserver' in window) {
+  const wurzel = document.documentElement;
+  /* Titel in Wörter teilen (der Text bleibt derselbe) */
+  document.querySelectorAll('.sec__title').forEach((h) => {
+    const worte = h.textContent.trim().split(/\s+/);
+    h.textContent = '';
+    worte.forEach((wort, i) => {
+      const s = document.createElement('span');
+      s.className = 'w'; s.style.setProperty('--w', i); s.textContent = wort;
+      h.append(s);
+      if (i < worte.length - 1) h.append(' ');
+    });
+  });
+  /* Instagram-Fläche im Kontakt: Namen in Buchstaben teilen, Breite messen, erst dann läuft die Schleife (sections.css, .griff) */
+  const griff = document.querySelector('[data-griff]');
+  if (griff) {
+    const name = griff.querySelector('.griff__name'), zeichen = [...name.textContent];
+    name.textContent = '';
+    zeichen.forEach((z, i) => { const b = document.createElement('i'); b.textContent = z; b.style.setProperty('--n', i); name.append(b); });
+    griff.style.setProperty('--z', zeichen.length - 1);
+    const messen = () => { const w = griff.offsetWidth; if (w) { griff.style.setProperty('--w', `${w}px`); griff.classList.add('is-live'); } };
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(messen);
+    let breite = window.innerWidth;
+    window.addEventListener('resize', () => { if (window.innerWidth !== breite) { breite = window.innerWidth; messen(); } });
+    new IntersectionObserver(([e]) => griff.classList.toggle('is-aus', !e.isIntersecting), { rootMargin: '80px 0px' }).observe(griff);
+  }
+
+  ['.sec__lead', '.vier__frage', '.kontakt__knoepfe', '.kontakt__griff', '.kontakt__wer', '.kontakt__form']
+    .forEach((s) => document.querySelectorAll(s).forEach((el) => el.setAttribute('data-rev', '')));
+  document.querySelectorAll('[data-rev-gruppe], [data-rev-folge]').forEach((g) => [...g.children].forEach((k, i) => k.style.setProperty('--i', i)));
+
+  /* Preise zählen von 0 hoch. Die Breite wird vorher festgehalten, damit nichts verrutscht. */
+  const zaehle = (el) => {
+    const ziel = Number(el.dataset.zahl), endtext = el.textContent;
+    if (!ziel) return;
+    el.style.minWidth = `${el.offsetWidth}px`; el.style.textAlign = 'right';
+    const t0 = performance.now(), dauer = 1100;
+    const schritt = (t) => {
+      const p = Math.min(1, (t - t0) / dauer);
+      if (p < 1) { el.textContent = Math.round(ziel * (1 - Math.pow(1 - p, 4))).toLocaleString('de-DE'); requestAnimationFrame(schritt); }
+      else el.textContent = endtext;
+    };
+    requestAnimationFrame(schritt);
+  };
+
+  const io = new IntersectionObserver((eintraege) => {
+    eintraege.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-in'); io.unobserve(e.target);
+      e.target.querySelectorAll('[data-zahl]').forEach(zaehle);
+    });
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
+  wurzel.classList.add('rev-an');
+  document.querySelectorAll('[data-rev], [data-rev-gruppe], [data-rev-folge], .sec__title').forEach((el) => io.observe(el));
+}
+
 /* ---------- 3) Notiz ---------- */
 const form = document.querySelector('[data-notiz]');
 if (form) {

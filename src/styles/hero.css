@@ -1,4 +1,4 @@
-/* Start: in der Mitte ganz groß der Name („open“ weiß, „cody“ im Rot-Pink der Augen), darüber die Wolke (das Logo), darunter eine Zeile und die Knöpfe.
+/* Start (Fassung 2b): heller Grund (Creme), darüber die Wolke, ganz groß „cody“ in Schwarz, darunter die Zeile in Rot.
    Die Wolke steht am Anfang gerade. Mit Skript fällt sie beim Scrollen im Hintergrund mit (main.js, Abschnitt 2). */
 .hero { position: relative; background: var(--flaeche); color: var(--tinte); overflow: clip; }
 .hero__in {
@@ -11,32 +11,21 @@
 
 /* ---------- die Wolke ---------- */
 .hero__wolke { flex: none; width: min(58vw, 36vh, 380px); width: min(58vw, 36svh, 380px); }
-.wolke { display: block; width: 100%; height: auto; filter: drop-shadow(0 22px 30px color-mix(in srgb, var(--tinte) 32%, transparent)); }
+.wolke { display: block; width: 100%; height: auto; filter: drop-shadow(0 22px 30px color-mix(in srgb, var(--tinte) 34%, transparent)); }
 
 /* ---------- der Name ---------- */
 .hero__title { margin-top: clamp(4px, 1.4vh, 16px); font-weight: 800; }
 .hero__brand {
   display: block; white-space: nowrap;
-  /* Breite des Namens = 4,64 × Schriftgröße (gemessen): so füllt er am Handy genau die Zeile */
-  font-size: min(calc((100vw - 2 * var(--pad)) / 4.64), 27vh, 290px);
-  font-size: min(calc((100vw - 2 * var(--pad)) / 4.64), 27svh, 290px);
-  line-height: .92; letter-spacing: -.055em; word-spacing: -.02em;
-  filter: drop-shadow(0 .03em .05em color-mix(in srgb, var(--tinte) 22%, transparent));   /* hebt das weiße „open“ vom Flieder ab */
+  /* Breite von „cody“ = 2,22 × Schriftgröße (gemessen): so füllt es am Handy die Zeile, am Laptop wird es durch die Höhe begrenzt */
+  font-size: min(calc((100vw - 2 * var(--pad)) / 2.35), 30vh, 340px);
+  font-size: min(calc((100vw - 2 * var(--pad)) / 2.35), 30svh, 340px);
+  line-height: .92; letter-spacing: -.055em;
 }
-.hero__open, .hero__cody { display: inline-block; }   /* als Block lassen sie sich einzeln bewegen */
-/* Der Verlauf von „cody“ wird nur innerhalb seines Kastens gemalt. Der Kasten ist wegen der engen Zeilenhöhe (.92) niedriger als die Buchstaben:
-   ohne diesen Rand nach oben und unten wäre das y unten abgeschnitten. Der Gegen-Abstand hält alles am selben Platz. */
+.hero__cody { display: inline-block; color: var(--tinte); }
+/* Der Kasten von „cody“ ist wegen der engen Zeilenhöhe (.92) niedriger als die Buchstaben. Der Rand nach oben und unten verhindert Abschneiden (y), der Gegen-Abstand hält alles am Platz. */
 .hero__cody { padding-block: .2em; margin-block: -.2em; }
-.hero__open { color: var(--weiss); }
-.hero__cody { color: var(--auge-mitte); }
-@supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .hero__cody {
-    background: linear-gradient(100deg, var(--auge-rot) 8%, var(--auge-pink) 92%);
-    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
-  }
-}
-.hero__claim { display: block; margin-top: clamp(14px, 2.4vh, 26px); font-size: clamp(1.3rem, 2.2vw, 1.9rem); line-height: 1.15; letter-spacing: -.02em; color: var(--tinte); }
-.hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: clamp(20px, 3.4vh, 34px); }
+.hero__claim { display: block; margin-top: clamp(14px, 2.4vh, 26px); font-size: clamp(1.3rem, 2.2vw, 1.9rem); line-height: 1.15; letter-spacing: -.02em; color: var(--akzent); }
 
 /* ---------- Ankunft beim Laden ----------
    Erster Besuch (boot.js setzt .intro-an für gut 2 Sekunden): weiße Fläche ohne Leiste, nur die Wolke, dann „cody“ im Verlauf.
@@ -53,28 +42,30 @@
   .intro-an .hero__in { z-index: 61; }                                                              /* Wolke und Name liegen über dem Weiß */
   .intro-an .hero__wolke .wolke { animation: wolke-kommt .7s cubic-bezier(.2, 1.25, .35, 1) .1s both; }
   .intro-an .hero__cody { animation: name-kommt .6s cubic-bezier(.2, .9, .25, 1) .55s both; }
-  .intro-an .hero__open { animation: blende-ein .8s cubic-bezier(.4, 0, .2, 1) 1.2s both; }         /* Weiß auf Weiß wäre ohnehin unsichtbar; so fehlt auch sein Schatten */
-  .intro-an .hero__claim, .intro-an .hero__actions { animation: name-kommt .6s cubic-bezier(.2, .9, .25, 1) 1.45s both; }
+  .intro-an .hero__claim { animation: name-kommt .6s cubic-bezier(.2, .9, .25, 1) 1.45s both; }
 
   .ohne-intro .hero__wolke .wolke { animation: wolke-kommt .8s cubic-bezier(.2, 1.25, .35, 1) .05s both; }
   .ohne-intro .hero__brand { animation: name-kommt .7s cubic-bezier(.2, .9, .25, 1) .15s both; }
-}
+
+  /* Intro: „open cody“ links oben steht schon auf dem Weiß (die Leiste liegt kurz über der Fläche, ihr Hintergrund und ihre Links erscheinen erst beim Auflösen) */
+  .intro-an .nav { z-index: 62; }
+  .intro-an .nav__bar { animation: leiste-ein .8s cubic-bezier(.4, 0, .2, 1) 1.2s both; }
+  .intro-an .nav__links, .intro-an .nav__menu, .intro-an .nav__cta { animation: blende-ein .8s cubic-bezier(.4, 0, .2, 1) 1.2s both; }}
 @keyframes wolke-kommt { from { opacity: 0; transform: translateY(10%) scale(.5); } to { opacity: 1; transform: none; } }
 @keyframes name-kommt { from { opacity: 0; transform: translateY(.16em); } to { opacity: 1; transform: none; } }
 @keyframes vorhang-weg { to { opacity: 0; } }
 @keyframes blende-ein { from { opacity: 0; } }
+@keyframes leiste-ein { from { background-color: transparent; border-color: transparent; box-shadow: none; } }
 
 /* ---------- die fallende Wolke (nur mit Skript): liegt über den Flächen der Abschnitte (Ebene 1) und unter ihrem Inhalt (Ebene 2) ---------- */
 .flieger {
   position: fixed; left: 0; top: 0; z-index: 1; display: block; max-width: none; height: auto; pointer-events: none;
   transform-origin: 50% 50%; will-change: transform;
-  filter: drop-shadow(0 22px 30px color-mix(in srgb, var(--tinte) 32%, transparent));
+  filter: drop-shadow(0 22px 30px color-mix(in srgb, var(--tinte) 34%, transparent));
 }
 .fall [data-wolke-start] .wolke, .fall [data-wolke-ziel] { visibility: hidden; }   /* ihre Plätze bleiben frei: dort startet und landet die fallende Wolke */
 
 @media (max-width: 640px) {
   .hero__in { min-height: min(100vh, 760px); min-height: min(100svh, 760px); padding-bottom: 36px; }
   .hero__claim { font-size: 1.35rem; }
-  .hero__actions { flex-direction: column; align-self: stretch; gap: 12px; }
-  .hero__actions .btn { width: 100%; min-height: 56px; }
 }

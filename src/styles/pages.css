@@ -18,8 +18,8 @@
 .nichtda__in { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center; gap: clamp(20px, 5vw, 64px); }
 .nichtda__text { padding-bottom: clamp(48px, 10vh, 120px); }
 .nichtda__nr {   /* oranges Schild mit Tinte-Umriss, wie Knöpfe und Sprechblase */
-  display: inline-block; margin-bottom: 18px; padding: .04em .2em .1em; background: var(--akzent); color: var(--tinte);
-  border: 2px solid var(--tinte); border-radius: .2em;
+  display: inline-block; margin-bottom: 18px; padding: .04em .2em .1em; background: var(--akzent); color: var(--weiss);
+  border-radius: .2em;
   font-weight: 800; font-size: clamp(3.4rem, 11vw, 6.5rem); line-height: 1; letter-spacing: -.05em;
 }
 .nichtda h1 { font-weight: 800; font-size: clamp(2.5rem, 7vw, 5rem); line-height: .98; letter-spacing: -.04em; max-width: 12ch; }
