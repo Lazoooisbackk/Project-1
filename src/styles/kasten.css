@@ -92,3 +92,15 @@
 .feld input:focus-visible, .feld textarea:focus-visible { border-radius: 0; outline-color: var(--akzent-text); }
 .feld input:-webkit-autofill { -webkit-text-fill-color: var(--weiss); box-shadow: inset 0 0 0 1000px var(--tinte); caret-color: var(--weiss); }
 .notiz__klein { color: var(--auf-glas-leise); }
+
+/* ---------- Preise: vier Karten, zwei pro Reihe (oben einmalig, unten monatlich) ---------- */
+@media (min-width: 761px) {
+  .preise { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .preis--pflege { grid-column: auto; }
+}
+
+/* ---------- Ablauf: Hinweis unter Schritt 3 im schwarzen, eckigen Kasten ---------- */
+.schritt p.schritt__kasten { max-width: 30ch; margin-top: 16px; padding: 18px 20px; background: var(--tinte); color: var(--weiss); border-radius: 0; }
+@media (max-width: 760px) {
+  .schritt p.schritt__kasten { max-width: none; }
+}
