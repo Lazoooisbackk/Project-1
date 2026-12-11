@@ -4,27 +4,32 @@
 @font-face { font-family: 'Bricolage'; font-weight: 200 800; font-display: swap; src: url('/fonts/bricolage-grotesque-s-cedilla-wght.woff2') format('woff2'); unicode-range: U+015E-015F; }
 @font-face { font-family: 'JetBrains Mono'; font-weight: 700; font-display: swap; src: url('/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
 
-/* 11.12.2026 open cody: alle Farben kommen vom Wolken-Logo. Die Namen --orange und --beige bleiben, die Werte sind jetzt Rot-Pink und Flieder, --tinte ist ein dunkles Pflaume.
-   Alter Stand: Beige ist die Fläche (Start, Arbeiten, Kontakt), Orange die zweite Farbe (Knöpfe, das O, Sprechblase, kleine Akzente),
-   Tinte (ein tiefes Marineblau) ist Schrift, Umriss, dunkle Karten und der Fuß. Hell ist das warme Papier dazwischen, Weiß gibt es nur für Karten.
-   Seit 08.12.2026 getauscht (vorher Orange-Fläche, Beige-Akzent): darum heißen die Rollen --flaeche und --akzent, die Farben selbst --orange und --beige.
-   Seit 08.12.2026 wieder die alten Figuren (sie tragen selbst Orange, Blau und Giftgrün). Alles andere wird aus diesen Farben gemischt. */
+/* open cody, Fassung 2 (11.12.2026): Schwarz, Papier und Rot statt Flieder. Alle Farben stehen hier.
+   --tinte ist ein warmes Schwarz (Schrift, Umriss, dunkle Flächen), --hell das Papier (Seitenhintergrund), --beige die Creme (zweite Fläche),
+   Seit 11.12.2026 abends ist die Akzentfarbe DUNKELBLAU statt Rot. Die Namen --orange, --rot-hell, --rot-dunkel bleiben aus Altlast:
+   --orange ist das Dunkelblau der Wolken-Augen (Knöpfe, Akzente), --rot-hell das hellere Blau auf Schwarz (mehr Kontrast).
+   Alles andere wird aus diesen Farben gemischt. */
 :root {
-  --tinte: #22103A;
-  --orange: #FF4D7A;
-  --beige: #CDBAF5;
-  --hell: #F7F2FE;
+  --tinte: #17110F;
+  --akzent-hell: #8FB0FF;                                                  /* Hellblau für kleine Schrift auf Schwarz (8,9 : 1) */
+  --orange: #16348C;                                                       /* Dunkelblau: Knöpfe, Zeichen, Akzente (weiße Schrift darauf 11 : 1) */
+  --rot-hell: #5B8CFF;                                                     /* Blau auf Schwarz: Preis, Linien und Punkte auf den dunklen Karten (5,9 : 1) */
+  --rot-dunkel: #0E2466;                                                   /* dunkleres Blau beim Darüberfahren */
+  --beige: #F3ECE0;                                                        /* Beige: nur für Details (Karten, Rahmen, Knopf-Hover) */
+  --hell: #FFFFFF;                                                         /* Seitenhintergrund: weiß */
   --weiss: #FFFFFF;
-  --flaeche: var(--beige);                                               /* große Flächen */
-  --akzent: var(--orange);                                               /* Knöpfe, das O, Sprechblase */
+  --nacht: #17110F;                                                        /* Start und Fuß */
+  --nacht-2: #231A18;                                                      /* Kontakt: ein Hauch heller als der Fuß */
+  --flaeche: #FFFFFF;                                                      /* helle Fläche: ebenfalls weiß */
+  --akzent: var(--orange);
   --dunkel: var(--tinte);
-  --auge-rot: #FD232E; --auge-pink: #FD0DA6; --auge-mitte: #FD185B;   /* die kräftigen Farben der Augen: nur für den großen Namen am Start */
-  --verlauf: linear-gradient(100deg, #FF5A5F, #FF52B9);                           /* wie die Augen der Wolke: Rot nach Pink */                                                /* alter Name: Schrift und dunkle Karten */
+  --auge-rot: var(--rot-hell); --auge-pink: var(--rot-hell); --auge-mitte: var(--rot-hell);   /* Name am Start */
+  --verlauf: none;
 
   --leise: color-mix(in srgb, var(--tinte) 72%, var(--weiss));           /* Nebentext auf hell */
   --flaeche-leise: color-mix(in srgb, var(--tinte) 90%, var(--flaeche)); /* Nebentext auf der Fläche */
   --hell-leise: color-mix(in srgb, var(--weiss) 78%, var(--tinte));      /* Nebentext auf Tinte */
-  --dunkel-2: color-mix(in srgb, var(--weiss) 9%, var(--tinte));         /* Fläche auf Tinte */
+  --dunkel-2: color-mix(in srgb, var(--weiss) 10%, var(--tinte));         /* Fläche auf Tinte */
   --strich: color-mix(in srgb, var(--tinte) 15%, transparent);           /* feine Linien auf hell */
   --strich-flaeche: color-mix(in srgb, var(--tinte) 38%, transparent);   /* feine Linien auf der Fläche */
   --strich-hell: color-mix(in srgb, var(--weiss) 22%, transparent);      /* feine Linien auf Tinte */
@@ -32,7 +37,7 @@
   --fehler: #B3261E;                                                      /* nur für Hinweise im Formular */
 
   --line: 1px solid var(--strich);
-  --schatten: 0 1px 2px rgba(10, 16, 30, .06), 0 12px 28px -16px rgba(10, 16, 30, .22);
+  --schatten: 0 1px 2px rgba(23, 17, 15, .06), 0 12px 28px -16px rgba(23, 17, 15, .28);
   --radius-md: 16px;
   --radius-lg: 24px;
   --radius-pill: 999px;

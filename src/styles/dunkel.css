@@ -1,0 +1,68 @@
+/* Schwarzer Grund (11.12.2026, spät): Seite schwarz, Schrift und „cody“ weiß, Akzent Dunkelblau.
+   Diese Datei wird als letzte geladen und dreht nur, was direkt auf dem Seitengrund steht.
+   Die beigen Karten behalten ihre dunkle Schrift. Dunkelblau auf Schwarz ist nicht lesbar (1,6 : 1),
+   darum ist blaue SCHRIFT auf Schwarz das hellere Blau (--rot-hell), blaue FLÄCHEN bleiben dunkelblau.
+   Zurück zur hellen Fassung: die Zeile @import './dunkel.css' in main.css entfernen. */
+body { background: var(--nacht); color: var(--weiss); }
+:focus-visible { outline-color: var(--akzent-hell); }
+.nav :focus-visible { outline-color: var(--akzent-hell); }
+.werk-frei :focus-visible { outline-color: var(--tinte); }
+.karte.preis--haupt :focus-visible, .karte.gut__karte--nacht :focus-visible { outline-color: var(--weiss); }
+
+/* ---------- Abschnitte ---------- */
+.sec { border-top-color: var(--strich-hell); }
+.sec--flaeche, .hero, .nichtda { background: var(--nacht); color: var(--weiss); }
+.sec__lead, .sec--flaeche .sec__lead { color: var(--hell-leise); }
+
+/* ---------- Start ---------- */
+.hero__cody { color: var(--weiss); }
+.hero__claim { color: var(--rot-hell); }
+@media (prefers-reduced-motion: no-preference) { .intro-an .vorhang { background: var(--nacht); } }
+
+/* ---------- Kopfleiste: dunkles Glas, weiße Schrift ---------- */
+.nav__bar {
+  color: var(--weiss);
+  background: rgba(34, 27, 25, .96);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), inset 0 1.5px 1px rgba(255, 255, 255, .22), inset 0 -2px 3px rgba(0, 0, 0, .45), 0 14px 32px -14px rgba(0, 0, 0, .8);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .nav__bar { background: linear-gradient(135deg, rgba(52, 43, 40, .74) 0%, rgba(23, 17, 15, .68) 55%, rgba(52, 43, 40, .72) 100%); }
+}
+.nav__bar::before { background: radial-gradient(120% 140% at 12% -40%, rgba(255, 255, 255, .2), rgba(255, 255, 255, 0) 55%); }
+.nav__name, .nav__ig { color: var(--weiss); }
+.nav__cta { border-color: var(--rot-hell); }
+@media (hover: hover) {
+  .nav__links a:hover, .nav__menu:hover, .nav__ig:hover { background: rgba(255, 255, 255, .13); }
+}
+@media (max-width: 860px) {
+  .nav.is-open .nav__menu { background: rgba(255, 255, 255, .13); }
+  .nav__links { background: rgb(34, 27, 25); box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 18px 40px -16px rgba(0, 0, 0, .9); }
+}
+
+/* ---------- Probleme ---------- */
+.probleme { border-bottom-color: color-mix(in srgb, var(--weiss) 38%, transparent); }
+.problem { border-top-color: color-mix(in srgb, var(--weiss) 38%, transparent); }
+.problem__tag { background: var(--weiss); color: var(--tinte); }
+.problem__i { box-shadow: 0 0 0 1.5px var(--rot-hell); }
+.vier__frage { color: var(--hell-leise); }
+.vier__frage a { color: var(--weiss); }
+
+/* ---------- Arbeiten ---------- */
+.werk-frei { color: var(--tinte); }
+
+/* ---------- Preise: die Hauptkarte ist jetzt dunkelblau, die Zahlungskarte dunkelgrau ---------- */
+.preis--haupt { background: var(--akzent); border-color: var(--akzent); }
+.preis--haupt .preis__zahl { color: var(--weiss); }
+.preis--haupt .preis__fuer { color: color-mix(in srgb, var(--weiss) 86%, var(--akzent)); }
+.preis--haupt .haken li::before { background: var(--weiss); }
+.gut__karte--nacht { background: var(--dunkel-2); border-color: var(--strich-hell); }
+.zahl::before { background: var(--dunkel-2); }
+
+/* ---------- Ablauf ---------- */
+.schritt::before { background: color-mix(in srgb, var(--weiss) 34%, transparent); }
+.schritt__nr { background: var(--weiss); color: var(--tinte); }
+.schritt__ziel { border-color: var(--rot-hell); }
+
+/* ---------- Kontakt, 404 ---------- */
+.kontakt__wer { border-color: color-mix(in srgb, var(--weiss) 34%, transparent); }
+.kontakt__knoepfe .btn--akzent, .nichtda .btn--akzent { border-color: var(--rot-hell); }

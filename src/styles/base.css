@@ -12,19 +12,20 @@ h1, h2, h3, p, ul, ol, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 a { color: inherit; }
 button, input, textarea { font: inherit; color: inherit; }
-::selection { background: var(--akzent); color: var(--tinte); }
+::selection { background: var(--akzent); color: var(--weiss); }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip {
   position: fixed; left: 12px; top: 12px; z-index: 100; padding: 12px 18px;
-  background: var(--akzent); color: var(--tinte); border: 1.5px solid var(--tinte); border-radius: var(--radius-pill);
+  background: var(--akzent); color: var(--weiss); border: 1.5px solid var(--tinte); border-radius: var(--radius-pill);
   font-weight: 700; transform: translateY(-200%);
 }
 .skip:focus { transform: none; }
 
 :focus-visible { outline: 3px solid var(--tinte); outline-offset: 3px; border-radius: 6px; }   /* auf hell und auf der beigen Fläche gleich gut zu sehen */
 /* auf Tinte (Fuß, dunkle Karten) der orange Ring */
-.on-dunkel :focus-visible, .karte--dunkel :focus-visible { outline-color: var(--akzent); }
+.on-dunkel :focus-visible, .karte--dunkel :focus-visible, .gut__karte--nacht :focus-visible, .preis--haupt :focus-visible { outline-color: var(--akzent-hell); }
+.karte :focus-visible, .nav :focus-visible { outline-color: var(--tinte); }
 
 .wrap { width: 100%; max-width: calc(var(--max) + 2 * var(--pad)); margin: 0 auto; padding: 0 var(--pad); }
 
@@ -38,11 +39,15 @@ button, input, textarea { font: inherit; color: inherit; }
   cursor: pointer;
   transition: background-color .15s ease, border-color .15s ease, filter .15s ease;
 }
-.btn--akzent { background: var(--akzent) var(--verlauf); color: var(--tinte); border-color: var(--tinte); }
+.btn--akzent { position: relative; overflow: hidden; isolation: isolate; background: var(--akzent); color: var(--weiss); border-color: var(--tinte); }
+.btn--akzent::before { content: ''; position: absolute; inset: -1px; z-index: -1; background: var(--tinte); transform: translateX(-101%); transition: transform .38s cubic-bezier(.2, .8, .2, 1); }
+.btn--weiss { background: var(--weiss); color: var(--akzent); border: 2px solid var(--akzent); }
 .btn--dunkel { background: var(--dunkel); color: var(--weiss); border-color: var(--dunkel); }
 @media (hover: hover) {
   .btn:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
   .btn--akzent:hover { background: var(--akzent); }
+  .btn--akzent:hover::before { transform: none; }
+  .btn--weiss:hover { background: var(--akzent); color: var(--weiss); }
   .btn--dunkel:hover { background: var(--dunkel-2); border-color: var(--dunkel-2); }
 }
 .btn:active { transform: translateY(1px); }
@@ -52,7 +57,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .link { font-weight: 700; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 @media (hover: hover) {
   .link:hover { text-decoration-thickness: 3px; }
-  .on-dunkel .link:hover { text-decoration-color: var(--akzent); }
+  .on-dunkel .link:hover { text-decoration-color: var(--akzent-hell); }
 }
 /* Häkchen als Zeichnung: das Zeichen ✓ fehlt in beiden Schriften und käme sonst dünn aus der Systemschrift */
 .ok { display: inline-block; width: .82em; height: .82em; margin-left: .32em; vertical-align: -.07em; }
@@ -60,7 +65,7 @@ button, input, textarea { font: inherit; color: inherit; }
 /* ---------- Abschnitte ---------- */
 .sec { padding: var(--sec) 0; border-top: var(--line); }
 .sec > .wrap { position: relative; z-index: 2; }   /* Inhalt liegt über der fallenden Wolke (hero.css, .flieger) */
-.sec--flaeche { background: var(--flaeche); color: var(--tinte); border-top: 0; }
+.sec--flaeche { background: var(--flaeche); color: var(--tinte); }
 .sec__title {
   font-weight: 800; font-size: clamp(2.25rem, 5.4vw, 4.25rem); line-height: .98; letter-spacing: -.04em;
   max-width: 16ch; text-wrap: balance;
@@ -70,10 +75,10 @@ button, input, textarea { font: inherit; color: inherit; }
 .sec__kopf { margin-bottom: clamp(36px, 5vw, 64px); }
 
 .karte {
-  background: var(--weiss); color: var(--dunkel);
+  background: var(--beige); color: var(--dunkel);
   border: var(--line); border-radius: var(--radius-lg); box-shadow: var(--schatten);
 }
-.sec--flaeche .karte { border-color: transparent; }
+.sec--flaeche .karte.preis { border-color: var(--tinte); }
 /* dunkle Karte (Tinte) auf heller Fläche: hebt eine Sache hervor */
 .karte--dunkel { background: var(--dunkel); color: var(--weiss); border-color: var(--dunkel); }
 .mono { font-family: var(--mono); font-weight: 700; }   /* die Mono-Schrift gibt es nur fett: eine Datei weniger */
