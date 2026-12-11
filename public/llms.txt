@@ -6,10 +6,12 @@
 
 - Onepager: ab 600 €. Start, Leistungen und Kontakt auf einer Seite, ohne Unterseiten.
 - Website: ab 950 €. Mehrere Seiten, bis zu sechs Unterseiten (etwa Leistungen, Team, Galerie), mit Anfrage-Formular oder Terminanfrage über WhatsApp.
-- Betreuung: optional, 50 € im Monat. Hosting, Sicherheit, Updates, Änderungen innerhalb von 2 Werktagen, jeden Monat ein kurzer Check (Seite erreichbar, Tempo).
+- Buchungssystem für Termine: ab 250 € Einrichtung, dann 50 € im Monat. Auch für Betriebe, die schon eine Website haben.
+- Fotos und kurze Videos im Betrieb: 50 €, aufgenommen mit der DJI Osmo Pocket 3.
+- Betreuung: optional, 50 € im Monat. Hosting, Updates, Sicherungskopien, Änderungen innerhalb von 3 Werktagen, jeden Monat ein kurzer Check (Seite erreichbar, Tempo).
 - In beiden enthalten: Texte und Bilder werden gemeinsam eingerichtet.
 - Keine Fixpreise: Der Preis richtet sich nach Größe des Betriebs und Umfang der Seite und steht vor Arbeitsbeginn im schriftlichen Auftrag. Alle Preise in Euro, ohne Umsatzsteuer (Kleinunternehmer, § 6 Abs. 1 Z 27 UStG): der genannte Preis ist der Betrag, den man zahlt. Abrechnung auf Rechnung.
-- Der Entwurf kommt vor der Zahlung, kostenlos und unverbindlich. Schriftlicher Auftrag, 50 % bei Auftrag, Rest bei Übergabe, zwei Korrekturrunden. Die Domain läuft auf den Namen des Betriebs, die Jahresgebühr (10 bis 15 €) zahlt der Betrieb direkt an den Anbieter. Mit Betreuung ist das Hosting im Monatspreis enthalten; ohne Betreuung übergebe ich die Seite an das Hosting des Betriebs (meist 0 bis 20 € im Monat). Die Betreuung ist monatlich kündbar.
+- Der Entwurf kommt vor der Zahlung, kostenlos und unverbindlich. Schriftlicher Auftrag, 50 % bei Auftrag, Rest bei Übergabe, eine Korrekturrunde. Die Domain läuft auf den Namen des Betriebs, die Jahresgebühr (10 bis 15 €) zahlt der Betrieb direkt an den Anbieter. Mit Betreuung ist das Hosting im Monatspreis enthalten; ohne Betreuung übergebe ich die Seite an das Hosting des Betriebs (meist 0 bis 20 € im Monat). Die Betreuung ist monatlich kündbar.
 
 ## Was jede Seite mitbringt
 
@@ -21,8 +23,8 @@
 ## Ablauf
 
 1. Nachricht oder Anruf: Der Betrieb erzählt, was er braucht, und erfährt Preis und Dauer.
-2. Entwurf in 2 Werktagen: Die Startseite ist am Handy zu sehen, bevor entschieden wird.
-3. Fertig in 10 Tagen, gezählt ab Auftrag und Anzahlung: Texte, Bilder und Domain werden eingerichtet, der Betrieb gibt frei, nach der Restzahlung geht die Seite online.
+2. Entwurf in spätestens 5 Werktagen: Die Startseite ist am Handy zu sehen, bevor entschieden wird.
+3. Fertig in spätestens 3 Wochen, gezählt ab Auftrag und Anzahlung. Mit schnell geliefertem Material geht es früher: Texte, Bilder und Domain werden eingerichtet, der Betrieb gibt frei, nach der Restzahlung geht die Seite online.
 
 ## Arbeiten
 
@@ -33,7 +35,7 @@
 
 - Gespräch vereinbaren: per WhatsApp oder Telefon
 - Telefon und WhatsApp: +43 676 491 61 44
-- E-Mail: guskic.studio@gmail.com
+- E-Mail: guskiclazar@gmail.com
 - Instagram: [l.guskic](https://www.instagram.com/l.guskic/)
 
 ## Seiten
