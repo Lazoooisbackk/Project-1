@@ -111,6 +111,7 @@
   .js .intro ~ main .hero__sub { animation-delay: 2.7s; }
   .js .intro ~ main .hero__actions { animation-delay: 2.8s; }
   .js .intro ~ main .hero__stage { animation: intro-ankunft-frau .85s cubic-bezier(.2, 1.35, .4, 1) 2.55s both; }
+  .js .intro ~ main .band { animation: intro-ankunft .75s cubic-bezier(.2, 1.2, .4, 1) 2.9s both; }
 }
 /* Schon gesehen (gleiche Sitzung, boot.js setzt .intro-seen): Intro weg, die Seite steht sofort da */
 .intro-seen .intro { display: none !important; }
@@ -119,7 +120,8 @@
 .intro-seen .intro ~ main .hero__claim,
 .intro-seen .intro ~ main .hero__sub,
 .intro-seen .intro ~ main .hero__actions,
-.intro-seen .intro ~ main .hero__stage { animation: none !important; }
+.intro-seen .intro ~ main .hero__stage,
+.intro-seen .intro ~ main .band { animation: none !important; }
 @keyframes intro-ankunft { from { translate: 0 64px; scale: .93; } to { translate: none; scale: none; } }
 @keyframes intro-ankunft-oben { from { translate: 0 -70px; } to { translate: none; } }
 

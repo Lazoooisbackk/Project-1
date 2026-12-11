@@ -1,157 +1,58 @@
-/* Start: oben klein die Marke, groß darunter, was es gibt. Daneben die Frau: auf dem Handy in ihrer Hand entsteht eine Website. */
+/* Start: in der Mitte ganz groß der Name („open“ weiß, „cody“ im Rot-Pink der Augen), darüber die Wolke (das Logo), darunter eine Zeile und die Knöpfe.
+   Die Wolke steht am Anfang gerade. Mit Skript fällt sie beim Scrollen im Hintergrund mit (main.js, Abschnitt 2). */
 .hero { position: relative; background: var(--flaeche); color: var(--tinte); overflow: clip; }
 .hero__in {
+  position: relative; z-index: 2;   /* Inhalt liegt über der fallenden Wolke */
   max-width: calc(var(--max) + 2 * var(--pad)); margin: 0 auto;
-  padding: calc(var(--nav-h) + 12px + clamp(16px, 3vh, 36px)) var(--pad) 0;
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); column-gap: clamp(16px, 3vw, 48px); align-items: center;
-  min-height: min(100svh, 900px);
+  min-height: min(100vh, 940px); min-height: min(100svh, 940px);
+  padding: calc(var(--nav-h) + 12px + clamp(12px, 3vh, 32px)) var(--pad) clamp(40px, 8vh, 88px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
 }
-.hero__copy { position: relative; z-index: 5; padding-bottom: clamp(56px, 10vh, 120px); }
-.hero__title { font-weight: 800; }
+
+/* ---------- die Wolke ---------- */
+.hero__wolke { flex: none; width: min(58vw, 36vh, 380px); width: min(58vw, 36svh, 380px); }
+.wolke { display: block; width: 100%; height: auto; filter: drop-shadow(0 22px 30px color-mix(in srgb, var(--tinte) 32%, transparent)); }
+
+/* ---------- der Name ---------- */
+.hero__title { margin-top: clamp(4px, 1.4vh, 16px); font-weight: 800; }
 .hero__brand {
-  display: flex; align-items: baseline; white-space: nowrap;
-  font-size: clamp(1.5rem, 2.1vw, 1.9rem); line-height: 1; letter-spacing: -.03em;
-  color: var(--tinte);
+  display: block; white-space: nowrap;
+  /* Breite des Namens = 4,64 × Schriftgröße (gemessen): so füllt er am Handy genau die Zeile */
+  font-size: min(calc((100vw - 2 * var(--pad)) / 4.64), 27vh, 290px);
+  font-size: min(calc((100vw - 2 * var(--pad)) / 4.64), 27svh, 290px);
+  line-height: .92; letter-spacing: -.055em; word-spacing: -.02em;
+  filter: drop-shadow(0 .03em .05em color-mix(in srgb, var(--tinte) 22%, transparent));   /* hebt das weiße „open“ vom Flieder ab */
 }
-.hero__o {
-  width: .72em; height: .72em; margin-left: .05em; flex: none; align-self: center; transform: translateY(.07em);
-  fill: var(--akzent); stroke: var(--tinte); stroke-width: 7; stroke-linejoin: round; overflow: visible;   /* Orange auf Beige trägt nur mit dem Tinte-Umriss */
+.hero__open { color: var(--weiss); }
+.hero__cody { color: var(--auge-mitte); }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hero__cody {
+    background: linear-gradient(100deg, var(--auge-rot) 8%, var(--auge-pink) 92%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+  }
 }
-.hero__claim {
-  display: block; margin-top: .55em; max-width: 12ch;
-  font-size: clamp(2.6rem, 4.3vw, 4.75rem); line-height: 1; letter-spacing: -.04em; color: var(--tinte);   /* nicht größer: auf Laptops steht die Sprechblase gleich daneben */
-  text-wrap: balance;
-}
-.hero__sub { margin-top: 24px; max-width: 29ch; font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.42; font-weight: 500; color: var(--flaeche-leise); }
-.hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+.hero__claim { display: block; margin-top: clamp(14px, 2.4vh, 26px); font-size: clamp(1.3rem, 2.2vw, 1.9rem); line-height: 1.15; letter-spacing: -.02em; color: var(--tinte); }
+.hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: clamp(20px, 3.4vh, 34px); }
 
-/* ---------- Bühne: die Frau ---------- */
-.hero__stage { position: relative; z-index: 2; align-self: end; display: flex; justify-content: center; align-items: flex-end; }
-.frau {
-  position: relative; flex: none;
-  width: min(100%, calc((min(100svh, 900px) - var(--nav-h) - 12px) * .78));
-  margin-bottom: -3vh;            /* der große Schuh läuft unten aus dem Bild */
+/* ---------- Ankunft beim Laden (einmal, kurz) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero__wolke .wolke { animation: wolke-kommt .8s cubic-bezier(.2, 1.25, .35, 1) .05s both; }
+  .js .hero__brand { animation: name-kommt .7s cubic-bezier(.2, .9, .25, 1) .15s both; }
 }
-.frau__bild { position: relative; }
-.frau__img { width: 100%; height: auto; }
+@keyframes wolke-kommt { from { opacity: 0; transform: translateY(10%) scale(.5); } to { opacity: 1; transform: none; } }
+@keyframes name-kommt { from { opacity: 0; transform: translateY(.16em); } to { opacity: 1; transform: none; } }
 
-/* Bildschirm ihres Handys: Fläche aus dem Bild gemessen (1792 × 2240, Feld 364/192 bis 774/933).
-   Die Maske ist genau die helle Fläche, darum liegen die Finger von selbst darüber. */
-.phone {
-  position: absolute; left: 20.3125%; top: 8.5714%; width: 22.8795%; height: 33.0804%;
-  -webkit-mask: url('/figuren/frau-screen-mask.png') 0 0 / 100% 100% no-repeat;
-          mask: url('/figuren/frau-screen-mask.png') 0 0 / 100% 100% no-repeat;
-  container-type: size;
+/* ---------- die fallende Wolke (nur mit Skript): liegt über den Flächen der Abschnitte (Ebene 1) und unter ihrem Inhalt (Ebene 2) ---------- */
+.flieger {
+  position: fixed; left: 0; top: 0; z-index: 1; display: block; max-width: none; height: auto; pointer-events: none;
+  transform-origin: 50% 50%; will-change: transform;
+  filter: drop-shadow(0 22px 30px color-mix(in srgb, var(--tinte) 32%, transparent));
 }
-.phone__ui { position: absolute; inset: 0; transform: rotate(2.4deg); transform-origin: 50% 0; }
-/* Sichtbar ist etwa 24–88 % der Breite: links liegen ihre Finger darüber. Ablauf: Code tippt sich, „Online“, die fertige Seite fährt hoch. */
-.ui { position: absolute; inset: 0; padding: 10cqw 12cqw 0 21cqw; }
-.ui--code { background: var(--dunkel); color: var(--weiss); font-size: 13cqw; }   /* Zeilenhöhe wächst mit dem Handy mit, sonst rutscht der Code auf kleinen Bildschirmen nach unten */
-.code__tab {
-  display: inline-flex; align-items: center; gap: 2cqw; margin-bottom: 6cqw; padding: 2cqw 3.4cqw;
-  font: 700 4.4cqw/1 var(--mono); background: var(--dunkel-2); border-radius: 2.4cqw;
-}
-.code__tab i { width: 2.6cqw; height: 2.6cqw; border-radius: 50%; background: var(--akzent); }
-.code { font: 700 5cqw/1.8 var(--mono); }
-/* Ohne Skript steht gleich die fertige Seite da; nur mit Skript beginnt es leer und tippt sich */
-.code li { white-space: nowrap; }
-.js .code li { clip-path: inset(0 100% 0 0); transition: clip-path .38s steps(12, end); }
-.js .code li.is-on { clip-path: inset(0 -10% 0 0); }
-.code .is-in { padding-left: 4cqw; }
-.code .is-in2 { padding-left: 8cqw; }
-.c-t { color: var(--akzent); }
-.c-a { color: var(--hell-leise); }
-.code__cur { display: inline-block; width: 2.6cqw; height: 5.6cqw; margin-left: 1cqw; vertical-align: -.8cqw; background: var(--weiss); animation: blink 1s steps(2, start) infinite; }
-.code__live {
-  display: inline-block; margin-top: 7cqw; padding: 2.6cqw 4.4cqw;
-  background: var(--akzent); color: var(--dunkel); border-radius: var(--radius-pill);
-  font: 800 5.8cqw/1 var(--sans);
-}
-.js .code__live { transform: scale(0); transition: transform .4s cubic-bezier(.2, 1.6, .4, 1); }
-.js .code__live.is-on { transform: none; }
-@keyframes blink { to { visibility: hidden; } }
+.fall [data-wolke-start] .wolke, .fall [data-wolke-ziel] { visibility: hidden; }   /* ihre Plätze bleiben frei: dort startet und landet die fallende Wolke */
 
-.ui--site { background: var(--hell); color: var(--dunkel); }
-.js .ui--site { transform: translateY(104%); transition: transform .65s cubic-bezier(.2, .9, .25, 1); }
-.js .ui--site.is-on { transform: none; }
-.site__bar { display: flex; align-items: center; gap: 2.6cqw; margin-bottom: 5cqw; font: 800 5.4cqw/1 var(--sans); }
-.site__logo { width: 8cqw; height: 8cqw; border-radius: 2.4cqw; background: var(--dunkel); }
-.site__hero {
-  display: grid; align-content: end; gap: 1cqw; height: 42cqw; padding: 4cqw 5cqw;
-  background: var(--dunkel); color: var(--weiss); border-radius: 4cqw;
-}
-.site__hero b { font: 800 9.4cqw/1 var(--sans); letter-spacing: -.03em; }
-.site__hero small { font: 700 4.4cqw/1 var(--mono); }
-.site__btn {
-  display: block; margin: 6cqw 0; padding: 3.4cqw 0; text-align: center;
-  background: var(--akzent); color: var(--dunkel); border-radius: var(--radius-pill);
-  font: 800 5.4cqw/1 var(--sans);
-}
-.site__line { display: block; height: 2.6cqw; margin-bottom: 3cqw; border-radius: 9px; background: var(--dunkel); opacity: .18; }
-.site__line.is-short { width: 62%; }
-
-/* ---------- Sprechblase: sie grüßt und fragt nach dem Problem ---------- */
-/* Grundform (Handy, Tablet quer, kleiner Laptop): oben links über dem Bild, die Spitze zeigt zu ihr */
-.frau { margin-top: 78px; }
-.blase {
-  position: absolute; z-index: 6; left: 0; bottom: calc(100% - 20px); width: max-content; max-width: min(56%, 250px);
-  padding: 13px 17px 15px; background: var(--akzent); color: var(--tinte);
-  border: 1.5px solid var(--tinte); border-radius: 20px;
-  font-size: 1.0625rem; line-height: 1.3; font-weight: 500; text-wrap: balance;
-}
-.blase b { display: block; margin-bottom: 2px; font-weight: 800; font-size: 1.4rem; line-height: 1.1; letter-spacing: -.02em; }
-.blase::after {   /* Spitze: gedrehtes Quadrat, nur die beiden äußeren Kanten bekommen den Umriss */
-  content: ''; position: absolute; right: 26px; bottom: -9px; width: 18px; height: 18px;
-  background: var(--akzent); border-right: 1.5px solid var(--tinte); border-bottom: 1.5px solid var(--tinte); transform: rotate(45deg);
-}
-.js .blase { opacity: 0; transform: translateY(10px) scale(.94); transform-origin: 80% 100%; transition: opacity .25s ease, transform .5s cubic-bezier(.2, 1.5, .4, 1); }
-.js .blase.is-on { opacity: 1; transform: none; }
-
-/* ---------- großer Bildschirm: Blase links neben ihr, leicht gedreht, Spitze zeigt nach rechts ---------- */
-@media (min-width: 1180px) {
-  .frau { margin-top: 0; }
-  .blase { left: auto; right: 94%; bottom: auto; top: 33%; max-width: 215px; transform: rotate(-3deg); }   /* links neben ihrer Hand, nicht auf den Fingern */
-  .blase::after { right: -10px; bottom: auto; top: 44%; border-bottom: 0; border-top: 1.5px solid var(--tinte); border-right: 1.5px solid var(--tinte); }
-  .js .blase { transform: translateX(-24px) rotate(-3deg) scale(.94); transform-origin: 100% 50%; }
-  .js .blase.is-on { transform: rotate(-3deg); }
-}
-
-/* ---------- Tablet hoch: eine Spalte, die Frau darunter rechts ---------- */
-@media (max-width: 899px) {
-  .hero__in { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .hero__copy { padding-bottom: 0; }
-  .hero__brand { font-size: clamp(1.5rem, 4vw, 1.9rem); }
-  .hero__claim { font-size: clamp(2.6rem, 8vw, 4.4rem); max-width: 13ch; }
-  .hero__sub { max-width: 36ch; font-size: 1.25rem; }
-  .hero__stage { justify-content: flex-end; margin-top: 8px; }
-  .frau { width: min(66vw, 520px); margin: 0 2vw -4vw 0; }
-  .blase { left: auto; right: 88%; bottom: 62%; max-width: min(240px, 30vw); }
-  .blase::after { right: -10px; bottom: auto; top: 44%; border-bottom: 0; border-top: 1.5px solid var(--tinte); border-right: 1.5px solid var(--tinte); }
-}
-
-/* ---------- Handy: Marke, was es gibt, Satz, Knopf, dann die Frau. Der WhatsApp-Knopf steht im ersten Bildschirm. ---------- */
 @media (max-width: 640px) {
-  .hero__in { padding-top: calc(var(--nav-h) + 12px + 26px); }
-  .hero__copy { display: contents; }
-  .hero__title { order: 1; }
-  .hero__sub { order: 2; }
-  .hero__actions { order: 3; }
-  .hero__stage { order: 4; }
-  .hero__brand { font-size: 1.4rem; }
-  .hero__claim { margin-top: .5em; font-size: clamp(2.3rem, 11vw, 3.3rem); line-height: 1.02; max-width: none; }
-
-  /* Die Frau steht rechts, links bleibt ein Streifen frei: dort beginnt die Sprechblase */
-  .hero__stage { --frei: calc(20vw - 2 * var(--pad)); margin-top: 0; }
-  .frau { width: 80vw; margin: 22px 0 -5vw auto; }
-  /* die Blase steht hier im Fluss über dem Bild: egal wie viele Zeilen sie hat, der Abstand zum Satz darüber bleibt gleich */
-  .blase { position: relative; left: auto; right: auto; bottom: auto; margin: 0 0 -10px calc(-1 * var(--frei)); max-width: calc(52% + var(--frei)); padding: 11px 14px 13px; font-size: 1rem; }
-  .blase b { font-size: 1.3rem; }
-  /* Spitze unten rechts, nach rechts geneigt: sie zeigt zu ihr */
-  .blase::after { right: 16px; top: auto; bottom: -9px; border-top: 0; border-right: 1.5px solid var(--tinte); border-bottom: 1.5px solid var(--tinte); transform: skewX(28deg) rotate(45deg); }
-
-  /* Satz und Knöpfe direkt unter der Überschrift; die Frau steht darunter */
-  .hero__sub { max-width: none; margin-top: 18px; font-size: 1.1875rem; line-height: 1.4; }
-  .hero__actions { flex-direction: column; gap: 12px; margin-top: 24px; }
+  .hero__in { min-height: min(100vh, 760px); min-height: min(100svh, 760px); padding-bottom: 36px; }
+  .hero__claim { font-size: 1.35rem; }
+  .hero__actions { flex-direction: column; align-self: stretch; gap: 12px; }
   .hero__actions .btn { width: 100%; min-height: 56px; }
-  .hero__stage { margin-top: 12px; }
 }

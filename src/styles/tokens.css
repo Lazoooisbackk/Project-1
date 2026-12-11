@@ -4,19 +4,22 @@
 @font-face { font-family: 'Bricolage'; font-weight: 200 800; font-display: swap; src: url('/fonts/bricolage-grotesque-s-cedilla-wght.woff2') format('woff2'); unicode-range: U+015E-015F; }
 @font-face { font-family: 'JetBrains Mono'; font-weight: 700; font-display: swap; src: url('/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
 
-/* Beige ist die Fläche (Start, Arbeiten, Kontakt), Orange die zweite Farbe (Knöpfe, das O, Sprechblase, kleine Akzente),
+/* 11.12.2026 open cody: alle Farben kommen vom Wolken-Logo. Die Namen --orange und --beige bleiben, die Werte sind jetzt Rot-Pink und Flieder, --tinte ist ein dunkles Pflaume.
+   Alter Stand: Beige ist die Fläche (Start, Arbeiten, Kontakt), Orange die zweite Farbe (Knöpfe, das O, Sprechblase, kleine Akzente),
    Tinte (ein tiefes Marineblau) ist Schrift, Umriss, dunkle Karten und der Fuß. Hell ist das warme Papier dazwischen, Weiß gibt es nur für Karten.
    Seit 08.12.2026 getauscht (vorher Orange-Fläche, Beige-Akzent): darum heißen die Rollen --flaeche und --akzent, die Farben selbst --orange und --beige.
    Seit 08.12.2026 wieder die alten Figuren (sie tragen selbst Orange, Blau und Giftgrün). Alles andere wird aus diesen Farben gemischt. */
 :root {
-  --tinte: #0D1533;
-  --orange: #FF6A2B;
-  --beige: #E8DCC4;
-  --hell: #F6F1E8;
+  --tinte: #22103A;
+  --orange: #FF4D7A;
+  --beige: #CDBAF5;
+  --hell: #F7F2FE;
   --weiss: #FFFFFF;
   --flaeche: var(--beige);                                               /* große Flächen */
   --akzent: var(--orange);                                               /* Knöpfe, das O, Sprechblase */
-  --dunkel: var(--tinte);                                                /* alter Name: Schrift und dunkle Karten */
+  --dunkel: var(--tinte);
+  --auge-rot: #FD232E; --auge-pink: #FD0DA6; --auge-mitte: #FD185B;   /* die kräftigen Farben der Augen: nur für den großen Namen am Start */
+  --verlauf: linear-gradient(100deg, #FF5A5F, #FF52B9);                           /* wie die Augen der Wolke: Rot nach Pink */                                                /* alter Name: Schrift und dunkle Karten */
 
   --leise: color-mix(in srgb, var(--tinte) 72%, var(--weiss));           /* Nebentext auf hell */
   --flaeche-leise: color-mix(in srgb, var(--tinte) 90%, var(--flaeche)); /* Nebentext auf der Fläche */

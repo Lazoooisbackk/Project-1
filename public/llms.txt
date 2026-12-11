@@ -1,32 +1,33 @@
-# guskic studiO
+# open cody
 
-> Webdesign für Betriebe in Wien und Umgebung. Lazar Guskic baut Onepager und Websites mit eigenem Code statt Baukasten, zuerst für das Handy.
+> Webdesign für Betriebe in Wien und Umgebung. Lazar Guskic baut Onepager und Websites. Neue Seiten programmiert er selbst, mit KI als Werkzeug und ohne Baukasten, zuerst für das Handy.
 
 ## Angebot
 
 - Onepager: ab 600 €. Start, Leistungen und Kontakt auf einer Seite, ohne Unterseiten.
-- Website: ab 1.200 €. Mehrere Seiten, bis zu sechs Unterseiten (etwa Leistungen, Team, Galerie), mit Anfrage-Formular oder Terminbuchung.
-- Betreuung: optional, 50 € im Monat. Hosting, Sicherheit, Updates, Änderungen innerhalb von 48 Stunden, jeden Monat ein Bericht.
+- Website: ab 1.200 €. Mehrere Seiten, bis zu sechs Unterseiten (etwa Leistungen, Team, Galerie), mit Anfrage-Formular oder Terminanfrage über WhatsApp.
+- Betreuung: optional, 50 € im Monat. Hosting, Sicherheit, Updates, Änderungen innerhalb von 2 Werktagen, jeden Monat ein kurzer Check (Seite erreichbar, Tempo).
 - In beiden enthalten: Texte und Bilder werden gemeinsam eingerichtet.
-- Selbstständig, Abrechnung auf Rechnung. Den genauen Preis gibt es im Erstgespräch.
+- Alle Preise in Euro, ohne Umsatzsteuer: der genannte Preis ist der Betrag, den man zahlt. Abrechnung auf Rechnung. Den genauen Preis gibt es im Erstgespräch.
+- Der Entwurf kommt vor der Zahlung, kostenlos und unverbindlich. Schriftlicher Auftrag, 50 % bei Auftrag, Rest bei Übergabe, zwei Korrekturrunden. Die Domain läuft auf den Namen des Betriebs, die Jahresgebühr (meist 10 bis 25 €) zahlt der Betrieb direkt an den Anbieter. Mit Betreuung ist das Hosting im Monatspreis enthalten; ohne Betreuung übergebe ich die Seite an das Hosting des Betriebs (meist 0 bis 20 € im Monat). Die Betreuung ist monatlich kündbar.
 
 ## Was jede Seite mitbringt
 
 - Anfragen per WhatsApp: ein Knopf öffnet eine fertige Nachricht.
 - Anrufen mit einem Fingertipp: die Telefonnummer ist ein Knopf.
-- Eigener Code statt Baukasten, zuerst für das Handy gebaut.
-- Titel, Texte und Firmendaten sind so angelegt, dass Google den Betrieb richtig einordnet.
+- Aufbau zuerst für das Handy; neue Seiten mit eigenem Code statt Baukasten, mit KI als Werkzeug und vom Inhaber geprüft.
+- Titel, Texte und Firmendaten sind so angelegt, dass Google den Betrieb richtig einordnen kann.
 
 ## Ablauf
 
 1. Nachricht oder Anruf: Der Betrieb erzählt, was er braucht, und erfährt Preis und Dauer.
-2. Entwurf in 48 Stunden: Die Startseite ist am Handy zu sehen, bevor entschieden wird.
-3. Live in 10 Tagen: Texte, Bilder und Domain werden eingerichtet, der Betrieb gibt frei.
+2. Entwurf in 2 Werktagen: Die Startseite ist am Handy zu sehen, bevor entschieden wird.
+3. Fertig in 10 Tagen, gezählt ab Auftrag und Anzahlung: Texte, Bilder und Domain werden eingerichtet, der Betrieb gibt frei, nach der Restzahlung geht die Seite online.
 
 ## Arbeiten
 
-- Fleischerei Şahan, Fleischerei am Hannovermarkt, Wien 20: Vorbestellen per WhatsApp mit fertiger Nachricht, Anrufen mit einem Fingertipp, eigene Fotos und Videos vom Stand.
-- OUNJI, Brows & Lashes in Wien 3: Onepager mit Preisliste, Terminanfrage über WhatsApp und Anbindung an Instagram. [ounji.at](https://www.ounji.at/)
+- Fleischerei Şahan, Fleischerei am Hannovermarkt, Wien 20: Vorbestellen per WhatsApp mit fertiger Nachricht, Anrufen mit einem Fingertipp, Fotos und Videos vom Stand.
+- OUNJI, Brows & Lashes in Wien 3: Onepager mit Preisliste, Terminanfrage über WhatsApp und Links zu Instagram, mit Webflow gebaut. [ounji.at](https://www.ounji.at/)
 
 ## Kontakt
 

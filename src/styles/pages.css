@@ -12,7 +12,8 @@
 .fuss--klein a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; }
 .fuss--klein a:hover { text-decoration: underline; text-decoration-color: var(--akzent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
-/* 404: die Frau reicht die Hand, daneben steht groß 404 */
+/* 404: die Wolke, daneben steht groß 404 */
+.nichtda__wolke .wolke { transform: rotate(8deg); }
 .nichtda { min-height: 100svh; display: grid; align-items: end; background: var(--flaeche); color: var(--tinte); padding: calc(var(--nav-h) + 12px + clamp(28px, 6vh, 72px)) 0 0; overflow: clip; }
 .nichtda__in { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center; gap: clamp(20px, 5vw, 64px); }
 .nichtda__text { padding-bottom: clamp(48px, 10vh, 120px); }
@@ -24,11 +25,11 @@
 .nichtda h1 { font-weight: 800; font-size: clamp(2.5rem, 7vw, 5rem); line-height: .98; letter-spacing: -.04em; max-width: 12ch; }
 .nichtda p:not(.nichtda__nr) { margin-top: 18px; font-size: 1.5rem; line-height: 1.3; font-weight: 500; max-width: 26ch; }
 .nichtda__knoepfe { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
-.nichtda .frau { align-self: end; justify-self: center; width: min(100%, 460px, 62svh); margin: 0 0 -3vh; }
+.nichtda__wolke { align-self: center; justify-self: center; width: min(100%, 400px, 52svh); margin: 0 0 6vh; }
 @media (max-width: 700px) {
   .nichtda__in { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .nichtda__text { padding-bottom: 0; }
   .nichtda p:not(.nichtda__nr) { font-size: 1.3rem; }
   .nichtda__knoepfe .btn { width: 100%; }
-  .nichtda .frau { justify-self: end; width: min(74vw, 46svh); margin: 20px -2vw -4vw 0; }
+  .nichtda__wolke { justify-self: end; width: min(60vw, 40svh); margin: 20px 2vw 8vw 0; }
 }
