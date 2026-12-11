@@ -190,7 +190,7 @@ const form = document.querySelector('[data-notiz]');
 if (form) {
   const ZIEL = 'https://api.web3forms.com/submit';
   const SCHLUESSEL = '66309881-baef-4ea0-99dd-f8f40d98b2c9';   // öffentlicher Schlüssel von Web3Forms, gehört zu guskic.studio@gmail.com
-  const POST = 'guskic.studio@gmail.com';
+  const POST = 'guskiclazar@gmail.com';
   const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const status = form.querySelector('[data-status]');
   const knopf = form.querySelector('button[type="submit"]');
