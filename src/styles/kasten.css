@@ -1,0 +1,94 @@
+/* ==========================================================================
+   Fassung 2i (11.12.2026): weniger Glas, eckige Kästen. Lädt nach verlauf.css.
+   Glas (rund) bleibt nur: Leiste, Arbeiten, die Zeile „Sie schreiben direkt mit mir“.
+   Fest (eckig): Probleme weiß, Preise und Zahlung schwarz, Kontakt schwarz, Formular weiß mit schwarzen Feldern.
+   ========================================================================== */
+:root { --auf-schwarz-leise: color-mix(in srgb, var(--weiss) 80%, var(--tinte)); --pink-hell: #FF7AC2; }
+
+/* ---------- Start: der Name etwas kleiner ---------- */
+.hero__brand {
+  font-size: min(calc((100vw - 2 * var(--pad)) / 2.8), 25vh, 285px);
+  font-size: min(calc((100vw - 2 * var(--pad)) / 2.8), 25svh, 285px);
+}
+
+/* ---------- Knöpfe eckig (rund bleiben sie nur in der Leiste und auf der Glas-Karte) ---------- */
+.btn { border-radius: 0; }
+.nav .btn, .werk-frei .btn { border-radius: var(--radius-pill); }
+
+/* ---------- Probleme: weißer Kasten, ohne Ziffern ---------- */
+.kasten { padding: clamp(22px, 4vw, 56px); box-shadow: 0 30px 60px -30px rgba(40, 0, 50, .7); }
+.kasten--weiss { background: var(--weiss); color: var(--tinte); }
+.kasten--weiss :focus-visible { outline-color: var(--tinte); }
+.kasten--weiss .sec__lead, .kasten--weiss .vier__frage { color: var(--auf-glas-leise); }
+.kasten--weiss .vier__frage a { color: var(--tinte); }
+.kasten--weiss .probleme { border-bottom-color: var(--tinte); }
+.kasten--weiss .problem { border-top-color: var(--tinte); grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 56px; padding-inline: clamp(0px, 1.4vw, 18px); }
+.kasten--weiss .problem::before { background: var(--tinte); }
+.kasten--weiss .problem::after { content: none; }
+.kasten--weiss .problem__t { grid-column: 1; }
+.kasten--weiss .problem__text { grid-column: 2; }
+.kasten--weiss .problem__i { grid-column: 3; border-radius: 0; background: var(--verlauf); color: var(--weiss); }
+.kasten--weiss .problem__tag { border-radius: 0; background: var(--tinte); color: var(--weiss); }
+@media (hover: hover) {
+  .kasten--weiss .problem:hover { color: var(--weiss); }
+  .kasten--weiss .problem:hover .problem__i { background: var(--weiss); color: var(--tinte); }
+  .kasten--weiss .problem:hover .problem__tag { background: var(--weiss); color: var(--tinte); }
+}
+@media (max-width: 760px) {
+  .kasten--weiss .problem { grid-template-columns: minmax(0, 1fr); }
+  .kasten--weiss .problem__t { grid-column: 1; grid-row: 1; }
+  .kasten--weiss .problem__text { grid-column: 1; grid-row: 2; }
+}
+
+/* ---------- Preise und Zahlung: schwarze Kästen, die Website-Karte bleibt weiß ---------- */
+.karte.preis, .sec--flaeche .karte.preis, .karte.gut__karte, .karte.gut__karte--nacht {
+  background: var(--tinte); color: var(--weiss);
+  border: 1px solid color-mix(in srgb, var(--weiss) 18%, var(--tinte)); border-radius: 0;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  box-shadow: 0 26px 50px -26px rgba(20, 0, 30, .85);
+}
+.karte.preis :focus-visible, .karte.gut__karte :focus-visible, .kontakt__kasten :focus-visible { outline-color: var(--weiss); }
+.preis__fuer, .kassa small, .zahl span { color: var(--auf-schwarz-leise); }
+.preis--pflege .preis__name, .preis--pflege .preis__zahl { color: var(--pink-hell); }
+.karte.preis:not(.preis--haupt) .btn { background: var(--weiss); color: var(--tinte); border-color: var(--weiss); }
+@media (hover: hover) { .karte.preis:not(.preis--haupt) .btn:hover { background: var(--akzent-hell); border-color: var(--akzent-hell); } }
+.kassa > div { border-bottom-color: color-mix(in srgb, var(--weiss) 30%, var(--tinte)); }
+.zahlung::before { background: color-mix(in srgb, var(--weiss) 22%, var(--tinte)); }
+.karte.preis--haupt, .sec--flaeche .karte.preis--haupt { background: var(--weiss); color: var(--tinte); border-color: var(--weiss); box-shadow: 0 30px 54px -22px rgba(40, 0, 50, .8); }
+.karte.preis--haupt :focus-visible { outline-color: var(--tinte); }
+.preis--haupt .preis__fuer { color: var(--auf-glas-leise); }
+
+/* ---------- Ablauf: eine Linie mit eckigen Marken, ohne Ziffern ---------- */
+.schritte { padding-top: 8px; }
+.schritt { padding-top: 46px; }
+.schritt::before { top: 6px; left: 0; }
+.schritt::after { content: ''; position: absolute; top: 0; left: 0; width: 15px; height: 15px; background: var(--weiss); }
+.schritt__ziel { top: 7.5px; border-radius: 0; }
+@media (max-width: 760px) {
+  .schritte { padding-top: 0; }
+  .schritt { padding: 0 0 40px 34px; }
+  .schritt::before { top: 10px; left: 6px; }
+  .schritt::after { top: 6px; }
+  .schritt--ziel { padding-bottom: 76px; }
+  .schritt__ziel { top: auto; }
+}
+
+/* ---------- Kontakt: schwarzer Kasten bis zur Instagram-Fläche, darunter die Zeile auf Glas ---------- */
+.kontakt__kasten { padding: clamp(22px, 3vw, 40px); background: var(--tinte); color: var(--weiss); box-shadow: 0 26px 50px -26px rgba(20, 0, 30, .85); }
+.kontakt__wer {
+  margin-top: 22px; background: rgba(255, 255, 255, .9); color: var(--tinte); border: 1px solid var(--glas-rand);
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, .9), 0 18px 36px -22px rgba(40, 0, 50, .6);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .kontakt__wer {
+    background: linear-gradient(135deg, rgba(255, 255, 255, .78) 0%, rgba(255, 255, 255, .66) 55%, rgba(255, 255, 255, .74) 100%);
+    -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5);
+  }
+}
+
+/* ---------- Formular: weißer Kasten, schwarze Felder mit weißer Schrift ---------- */
+.karte.notiz { background: var(--weiss); color: var(--tinte); border-color: var(--weiss); border-radius: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.feld input, .feld textarea { background: var(--tinte); color: var(--weiss); border-color: var(--tinte); border-radius: 0; caret-color: var(--weiss); }
+.feld input:focus-visible, .feld textarea:focus-visible { border-radius: 0; outline-color: var(--akzent-text); }
+.feld input:-webkit-autofill { -webkit-text-fill-color: var(--weiss); box-shadow: inset 0 0 0 1000px var(--tinte); caret-color: var(--weiss); }
+.notiz__klein { color: var(--auf-glas-leise); }
