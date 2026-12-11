@@ -33,6 +33,12 @@ if (startBild && zielBild && !ruhig) {
   const wurzel = document.documentElement;
   const flug = startBild.cloneNode();
   flug.className = 'flieger'; flug.removeAttribute('fetchpriority'); flug.setAttribute('aria-hidden', 'true');
+  /* Spur: zwei unscharfe Abbilder ziehen der Wolke im freien Flug nach (weiter hinten = blasser und träger) */
+  const spur = [[0.12, 190], [0.07, 380]].map(([o, zeit]) => {
+    const el = startBild.cloneNode();
+    el.className = 'spur'; el.removeAttribute('fetchpriority'); el.setAttribute('aria-hidden', 'true');
+    return { el, o, zeit, x: 0, y: 0, r: 0, k: 1, da: false, sicht: -1 };
+  });
 
   const mix = (a, b, t) => a + (b - a) * t;
   const weich = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -41,7 +47,7 @@ if (startBild && zielBild && !ruhig) {
   let b0 = 0, h0 = 0, bGesetzt = 0;   // Größe der Wolke am Start
   let ist = null;                     // wo sie gerade ist
   let tempo = 0, sAlt = 0, tAlt = 0;  // Scroll-Tempo in px pro Sekunde, geglättet
-  let lauf = 0;
+  let lauf = 0, durchAlt = -1;
 
   /* Wo soll die Wolke bei Scroll-Stand s sein? Alles in Bildschirm-Koordinaten (Mitte der Wolke). */
   const soll = (s) => {
@@ -80,7 +86,21 @@ if (startBild && zielBild && !ruhig) {
       const d = z[n] - ist[n]; ist[n] += d * f;
       rest = Math.max(rest, Math.abs(d * (1 - f)) * (n === 'k' ? 300 : 1));
     }
+    for (const g of spur) {
+      if (!g.da) { g.x = ist.x; g.y = ist.y; g.r = ist.r; g.k = ist.k; g.da = true; }
+      const fg = z.frei > 0.002 ? 1 - Math.exp(-dt / g.zeit) : 1;
+      for (const n of ['x', 'y', 'r', 'k']) { const d = ist[n] - g[n]; g[n] += d * fg; if (n !== 'k') rest = Math.max(rest, Math.abs(d * (1 - fg))); }
+      if (b0 !== bGesetzt) g.el.style.width = `${b0}px`;
+      g.el.style.transform = `translate3d(${(g.x - b0 / 2).toFixed(1)}px,${(g.y - h0 / 2).toFixed(1)}px,0) rotate(${g.r.toFixed(2)}deg) scale(${g.k.toFixed(3)})`;
+      /* nur sichtbar, solange sie hinter der Wolke herzieht: liegt sie genau darunter, ist sie weg (sonst würde es dort zu hell für die Schrift) */
+      const sicht = Math.round(g.o * z.frei * Math.min(1, Math.hypot(ist.x - g.x, ist.y - g.y) / 140) * 100) / 100;
+      if (sicht !== g.sicht) { g.el.style.opacity = String(sicht); g.sicht = sicht; }
+    }
     if (b0 !== bGesetzt) { flug.style.width = `${b0}px`; bGesetzt = b0; }
+    /* Im freien Flug ist die Wolke nur ein Schimmer (22 %): so bleibt weiße Schrift, hinter der sie durchzieht, lesbar (mind. 4,6 : 1).
+       Am Start und beim Landen ist sie voll da. */
+    const durch = Math.round((1 - 0.78 * z.frei) * 100) / 100;
+    if (durch !== durchAlt) { flug.style.opacity = String(durch); durchAlt = durch; }
     flug.style.transform = `translate3d(${(ist.x - b0 / 2).toFixed(1)}px,${(ist.y - h0 / 2).toFixed(1)}px,0) rotate(${ist.r.toFixed(2)}deg) scale(${ist.k.toFixed(3)})`;
     lauf = rest > 0.25 ? requestAnimationFrame(bild) : 0;   /* steht alles still, läuft auch nichts mehr */
   };
@@ -88,6 +108,7 @@ if (startBild && zielBild && !ruhig) {
 
   const start = () => {
     document.body.insertBefore(flug, document.body.firstChild);
+    for (const g of spur) document.body.insertBefore(g.el, flug);   // die Spur liegt unter der Wolke
     tAlt = performance.now() - 16; sAlt = window.scrollY;
     bild(performance.now());
     wurzel.classList.add('fall');

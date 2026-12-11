@@ -6,4 +6,4 @@
 @import './sections.css';
 @import './pages.css';
 @import './effekte.css';
-@import './dunkel.css';   /* schwarzer Grund: letzte Datei, dreht nur die Seitenfarben */
+@import './verlauf.css';   /* Verlauf Rot-Violett mit Milchglas: letzte Datei. Schwarze Fassung: stattdessen './dunkel.css' laden */
