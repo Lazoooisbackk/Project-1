@@ -1,19 +1,29 @@
-/* ========== Leistungen: was nervt (durchgestrichen) und was die Seite daraus macht ========== */
-.abnahme { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.abn { display: flex; flex-direction: column; padding: clamp(22px, 2.6vw, 32px); }
-.abn__nervt { margin-bottom: 12px; color: var(--leise); }
+/* ========== Leistungen: Bento aus vier Karten mit Tinte-Umriss (Orange, Tinte, Weiß, Beige), jede mit ihrem kleinen Bild ========== */
+.abnahme { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; }
+.abn {
+  grid-column: span 6; display: flex; flex-direction: column; gap: 0; padding: clamp(22px, 2.6vw, 34px);
+  border: 1.5px solid var(--tinte); transition: transform .5s cubic-bezier(.2, .8, .3, 1), box-shadow .3s ease, opacity .5s ease;
+}
+.abn--wa { grid-column: span 7; background: var(--akzent); }
+.abn--tel { grid-column: span 5; background: var(--dunkel); color: var(--weiss); }
+.abn--tempo { grid-column: span 5; }
+.abn--google { grid-column: span 7; background: var(--flaeche); }
+.abn__nervt {
+  display: inline-block; margin-bottom: 16px; padding: 5px 13px; border-radius: var(--radius-pill);
+  background: color-mix(in srgb, currentColor 10%, transparent); font-size: .95rem; font-weight: 600;
+}
 .abn__nervt s { text-decoration: line-through; text-decoration-thickness: 2px; }
-.abn__titel { margin-bottom: 8px; font-weight: 800; font-size: clamp(1.45rem, 2.2vw, 1.75rem); line-height: 1.1; letter-spacing: -.025em; }
-.abn__text p:not(.abn__nervt) { max-width: 44ch; }
+.abn__titel { margin-bottom: 10px; font-weight: 800; font-size: clamp(1.6rem, 2.6vw, 2.15rem); line-height: 1.06; letter-spacing: -.03em; }
+.abn__text p:not(.abn__nervt) { max-width: 46ch; }
 
 /* kleine Bilder: so sieht es auf der Seite des Betriebs aus */
 .mock {
-  margin-top: auto; min-height: 164px; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 22px;
-  background: var(--hell); border: var(--line); border-radius: var(--radius-md);
+  margin-top: auto; min-height: 196px; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 22px;
+  background: var(--hell); color: var(--tinte); border: 1.5px solid var(--tinte); border-radius: var(--radius-md);
 }
-.abn__text + .mock { margin-top: 24px; }
-.abn { gap: 0; }
+.abn__text + .mock { margin-top: 26px; }
 .abn .mock { flex: 1 0 auto; }
+.abn--tel .mock { background: var(--dunkel-2); color: var(--weiss); border-color: var(--strich-hell); }
 .mock__knopf {
   align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px;
   background: var(--akzent); color: var(--tinte); border: 1.5px solid var(--tinte); border-radius: var(--radius-pill);
@@ -22,29 +32,65 @@
 .mock__knopf svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
 .mock__nachricht {
   align-self: flex-end; max-width: 30ch; padding: 10px 14px; background: var(--weiss);
-  border: var(--line); border-radius: 14px 14px 3px 14px; font-size: .92rem; line-height: 1.4;
+  border: 1.5px solid var(--tinte); border-radius: 14px 14px 3px 14px; font-size: .92rem; line-height: 1.4;
 }
-.mock--tel, .mock--handy { flex-direction: row; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; }
-.mock__knopf--gross { align-self: center; padding: 16px 34px; font-size: 1.3rem; }
+.mock__antwort {
+  align-self: flex-start; padding: 8px 14px; background: var(--tinte); color: var(--hell);
+  border-radius: 14px 14px 14px 3px; font-size: .92rem; line-height: 1.3; font-weight: 600;
+}
+.mock--tel, .mock--handy { align-items: center; justify-content: center; gap: 16px; }
+.mock__ruf { position: relative; display: inline-flex; border-radius: var(--radius-pill); }
+.mock__ruf::before, .mock__ruf::after { content: ''; position: absolute; inset: 0; border: 2px solid var(--akzent); border-radius: inherit; opacity: 0; pointer-events: none; }
+.mock__knopf--gross { align-self: center; padding: 16px 36px; font-size: 1.3rem; }
 .mock__knopf--gross svg { width: 24px; height: 24px; }
 .mock__notiz { font-size: .82rem; font-weight: 700; }
-.mock__geraet {
-  width: 78px; height: 124px; padding: 9px 8px; display: grid; align-content: start; gap: 6px;
-  background: var(--weiss); border: var(--line); border-radius: 12px;
-}
-.mock__geraet i { display: block; height: 6px; background: var(--dunkel); opacity: .16; }
-.mock__geraet i:nth-child(1) { height: 40px; background: var(--dunkel); opacity: 1; border-radius: 5px; }
-.mock__geraet i:nth-child(3) { width: 64%; }
-.mock__geraet i:nth-child(4) { height: 16px; margin-top: 4px; background: var(--akzent); box-shadow: inset 0 0 0 1px var(--tinte); opacity: 1; border-radius: var(--radius-pill); }
+.abn--tel .mock__notiz { margin-top: 12px; color: var(--hell-leise); }
+
+/* Messer: ein Ring, der sich zur 100 schließt (Lighthouse-Wert dieser Seite) */
+.mock__messer { position: relative; display: grid; place-items: center; width: clamp(132px, 13vw, 168px); aspect-ratio: 1; }
+.mock__messer svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); fill: none; stroke-width: 11; }
+.messer__spur { stroke: var(--strich); }
+.messer__wert { stroke: var(--akzent); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 0; transition: stroke-dashoffset 1.3s cubic-bezier(.3, .7, .2, 1) .3s; }
+.mock__messer b { font: 800 clamp(2.5rem, 4vw, 3.3rem)/1 var(--sans); letter-spacing: -.045em; }
+
+/* Suchtreffer */
 .mock--suche { justify-content: center; }
-.mock__feld { align-self: flex-start; padding: 7px 16px; background: var(--weiss); border: var(--line); border-radius: var(--radius-pill); font-size: .82rem; }
-.mock__treffer { display: grid; gap: 8px; padding: 14px 16px; background: var(--weiss); border: var(--line); border-radius: 12px; }
-.mock__treffer b { font-size: 1.05rem; line-height: 1.2; }
+.mock__feld { align-self: flex-start; padding: 7px 16px; background: var(--weiss); border: 1.5px solid var(--tinte); border-radius: var(--radius-pill); font-size: .82rem; }
+.mock__treffer { display: grid; gap: 8px; padding: 16px 18px; background: var(--weiss); border: 1.5px solid var(--tinte); border-radius: 12px; transition: opacity .45s ease .3s, transform .45s cubic-bezier(.2, 1.3, .4, 1) .3s; }
+.treffer__quelle { display: flex; align-items: center; gap: 8px; font-size: .78rem; color: var(--leise); }
+.treffer__quelle i { width: 18px; height: 18px; flex: none; border: 1.5px solid var(--tinte); border-radius: 5px; background: var(--akzent); }
+.mock__treffer b { width: fit-content; font-size: 1.1rem; line-height: 1.2; text-decoration: underline; text-decoration-color: var(--akzent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .mock__zeile { display: block; height: 6px; background: var(--dunkel); opacity: .14; }
 .mock__zeile.is-kurz { width: 58%; }
-.mock__chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
-.mock__chips i { padding: 3px 10px; border: var(--line); border-radius: var(--radius-pill); font: 700 .72rem/1.3 var(--mono); }
-.mock__chips i:first-child { background: var(--akzent); border-color: var(--tinte); }
+
+/* Bewegung (nur wo Skript und IntersectionObserver da sind; .reveal setzt main.js): die Karte schiebt sich ein, dann kommen ihre Teile.
+   Ohne Skript oder bei „weniger Bewegung“ steht alles gleich da. */
+.reveal .abn:not(.is-in) { opacity: 0; transform: translateY(30px); }
+.mock__nachricht, .mock__antwort { transition: opacity .35s ease, transform .45s cubic-bezier(.2, 1.4, .4, 1); }
+.reveal .abn:not(.is-in) .mock__nachricht, .reveal .abn:not(.is-in) .mock__antwort { opacity: 0; transform: translateY(10px) scale(.95); }
+.mock__nachricht { transition-delay: .45s; }
+.mock__antwort { transition-delay: 1.05s; }
+.reveal .abn:not(.is-in) .messer__wert { stroke-dashoffset: 100; }
+.reveal .abn:not(.is-in) .mock__treffer { opacity: 0; transform: translateY(12px); }
+.abn.is-in .mock__ruf::before { animation: ruf 1.7s ease-out .6s 2; }
+.abn.is-in .mock__ruf::after { animation: ruf 1.7s ease-out 1.15s 2; }
+@keyframes ruf { 0% { opacity: .85; transform: scale(1); } 100% { opacity: 0; transform: scale(1.45, 1.9); } }
+@media (hover: hover) {
+  .abn.is-in:hover, html:not(.reveal) .abn:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(10, 16, 30, .06), 0 24px 40px -20px rgba(10, 16, 30, .38); }
+}
+
+/* Band über der Kante des Starts: liegt vor ihrem Schuh (das Bild endet dort) */
+.band {
+  position: relative; z-index: 7; width: 104%; margin: -38px 0 -20px -2%; transform: rotate(-1.4deg);
+  background: var(--tinte); color: var(--hell); border-block: 1.5px solid var(--tinte);
+}
+.band__liste {
+  display: flex; align-items: center; justify-content: center; padding: 20px var(--pad); overflow: hidden; white-space: nowrap;
+  font: 800 clamp(.95rem, 1.4vw, 1.2rem)/1 var(--sans); letter-spacing: -.01em;
+}
+.band__liste li { display: flex; align-items: center; }
+.band__liste li + li { margin-left: clamp(18px, 3vw, 40px); }
+.band__liste li + li::before { content: ''; width: 10px; height: 10px; margin-right: clamp(18px, 3vw, 40px); border-radius: 3px; background: var(--akzent); flex: none; }
 
 /* letzte Karte: die offene Frage, auf Tinte */
 .abn--frage {
@@ -95,6 +141,10 @@
 .preis--haupt .haken li::before { background: var(--akzent); }
 .preis .btn { margin-top: auto; }
 .preise__note { margin-top: 30px; max-width: 72ch; color: var(--leise); }
+.gut { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 40px; }
+.gut__karte { padding: clamp(22px, 2.4vw, 30px); border: 1.5px solid var(--tinte); }
+.gut__titel { font-weight: 800; font-size: clamp(1.35rem, 2vw, 1.6rem); line-height: 1.15; letter-spacing: -.02em; }
+.gut .haken { margin: 14px 0 0; }
 
 /* ========== Ablauf: eine Linie führt durch die drei Schritte bis „Online“ ========== */
 .schritte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 36px; padding-top: 44px; }
@@ -122,12 +172,13 @@
 .kontakt__text { grid-area: text; align-self: center; padding-bottom: clamp(44px, 6vw, 76px); }
 .kontakt__mann {
   grid-area: mann; position: relative; z-index: 2; justify-self: center; pointer-events: none;
-  width: min(100%, 450px); height: auto; margin: -36px 0 -28px;   /* der Schuh steht auf der Karte */
+  width: min(100%, 340px); height: auto; margin: 0 0 28px; transform: rotate(7deg);
+  filter: drop-shadow(0 18px 24px color-mix(in srgb, var(--tinte) 30%, transparent));
 }
 .kontakt__lead { margin-top: 18px; font-size: 1.5rem; line-height: 1.3; font-weight: 600; color: var(--flaeche-leise); }
 .kontakt__knoepfe { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
 .kontakt__wer {
-  margin-top: 36px; max-width: 31ch; padding: 14px 18px;
+  margin-top: 36px; max-width: 40ch; padding: 14px 18px;
   border: 1.5px solid var(--strich-flaeche); border-radius: var(--radius-md);
   font-weight: 500;
 }
@@ -174,9 +225,9 @@ html:not(.js) .kontakt__ohnejs { display: block; }
 }
 
 /* ========== Fuß: Tinte, orange Überschriften ========== */
-.fuss { background: var(--dunkel); color: var(--weiss); border-top: 1px solid var(--strich-hell); padding: 72px 0 28px; }
+.fuss { position: relative; z-index: 2; background: var(--dunkel); color: var(--weiss); border-top: 1px solid var(--strich-hell); padding: 72px 0 28px; }
 .fuss__in { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.3fr; gap: 40px; }
-.fuss__logo { width: 52px; height: 52px; }
+.fuss__logo { width: 56px; height: auto; }
 .fuss__name { margin-top: 16px; font-weight: 800; font-size: 1.7rem; line-height: 1.1; letter-spacing: -.03em; }
 .fuss__marke p:last-child { margin-top: 6px; max-width: 24ch; color: var(--hell-leise); }
 .fuss__spalte { display: grid; align-content: start; justify-items: start; }
@@ -195,8 +246,21 @@ html:not(.js) .kontakt__ohnejs { display: block; }
 @media (max-width: 980px) {
   .fuss__in { grid-template-columns: 1fr 1fr; }
 }
+@media (max-width: 900px) and (min-width: 761px) {
+  .abn--wa, .abn--tel, .abn--tempo, .abn--google { grid-column: span 6; }
+}
 @media (max-width: 760px) {
-  .abnahme, .werke, .preise { grid-template-columns: minmax(0, 1fr); }
+  .werke, .preise, .gut { grid-template-columns: minmax(0, 1fr); }
+  .abnahme { grid-template-columns: minmax(0, 1fr); }
+  .abn, .abn--wa, .abn--tel, .abn--tempo, .abn--google { grid-column: 1 / -1; }
+  .band__liste li:nth-child(n+3) { display: none; }
+  .band__liste li:nth-child(2)::before { margin-right: 18px; }
+  .band { margin-top: -34px; }
+}
+@media (max-width: 400px) {
+  .band__liste li:nth-child(n+2) { display: none; }
+}
+@media (max-width: 760px) {
   .abn--frage { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .werk__bild { padding: 20px 20px 0; }
   .werk__text { padding: 20px 20px 24px; }
@@ -214,9 +278,20 @@ html:not(.js) .kontakt__ohnejs { display: block; }
   /* Kontakt: eine Spalte, der Mann steht rechts auf der Karte */
   .kontakt { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'text' 'mann' 'form'; }
   .kontakt__text { padding-bottom: 0; }
-  .kontakt__mann { justify-self: end; width: min(80vw, 380px); margin: 8px -3vw -24px 0; }
+  .kontakt__mann { justify-self: end; width: min(56vw, 260px); margin: 8px 2vw 20px 0; }
   .notiz { padding-top: 38px; }   /* Luft unter seinem Schuh */
   .fuss { padding-top: 56px; }
   .fuss__in { gap: 32px 24px; }
   .fuss__marke, .fuss__spalte--kontakt { grid-column: 1 / -1; }
 }
+
+/* ---------- Vier Dinge: einfache Karten statt der großen Kacheln (11.12.2026) ---------- */
+.vier{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:900px){.vier{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}}
+.vier__k{background:var(--weiss);border-radius:var(--radius-lg);padding:clamp(18px,2.4vw,28px);box-shadow:var(--schatten)}
+.vier__i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--akzent) var(--verlauf);color:var(--tinte);margin-bottom:clamp(14px,2vw,22px)}
+.vier__i svg{width:24px;height:24px;fill:currentColor}
+.vier__t{margin:0 0 6px;font-family:var(--sans);font-weight:800;letter-spacing:-.02em;font-size:clamp(18px,1.9vw,24px);line-height:1.15}
+.vier__p{margin:0;color:var(--leise);font-size:clamp(15px,1.3vw,17px);line-height:1.4}
+.vier__frage{margin:20px 0 0;color:var(--leise)}
+.vier__frage a{color:var(--tinte);font-weight:700;text-underline-offset:3px}
