@@ -39,7 +39,7 @@ export const content = {
   booking: {
     mode: 'whatsapp',
     phone: '436764916144',
-    mail: 'guskiclazar@gmail.com',
+    mail: 'guskic.studio@gmail.com',
     days: 12,                       // so viele Tage stehen zur Wahl
     slots: {
       1: ['16:30', '17:00', '17:30', '18:00', '18:30'],
@@ -65,7 +65,7 @@ export const content = {
          Klappt das einmal nicht, öffnet sich als Ersatz das E-Mail-Programm mit dem fertigen Text. */
       endpoint: 'https://api.web3forms.com/submit',
       accessKey: '66309881-baef-4ea0-99dd-f8f40d98b2c9',   // öffentlicher Schlüssel von Web3Forms, gehört zu guskic.studio@gmail.com
-      mailto: 'guskiclazar@gmail.com',
+      mailto: 'guskic.studio@gmail.com',
       subject: 'Projektanfrage über die Website',
       thanks: 'Danke, Ihre Nachricht ist angekommen.',
       types: {
