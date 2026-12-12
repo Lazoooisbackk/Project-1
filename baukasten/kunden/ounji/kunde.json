@@ -1,0 +1,20 @@
+{
+  "_hinweis": "ENTWURF: Platzhalterdaten. Telefon, Adresse, Zeiten und Leistungen sind NICHT vom Kunden bestätigt. Vor dem Zeigen mit echten Daten ersetzen.",
+  "vorlage": "salon",
+  "name": "OUNJI",
+  "claim": "Brows & Lashes",
+  "farbe": "#B80F24",
+  "jahr": "2026",
+  "telefon": "+43 000 000 00 00",
+  "telefon_link": "+430000000000",
+  "whatsapp": "430000000000",
+  "adresse": "Straße Nr., PLZ Ort (eintragen)",
+  "oeffnungszeiten": "Zeiten eintragen",
+  "instagram": "",
+  "impressum_url": "",
+  "datenschutz_url": "",
+  "leistungen": [
+    { "name": "Brows", "text": "Kurzbeschreibung eintragen" },
+    { "name": "Lashes", "text": "Kurzbeschreibung eintragen" }
+  ]
+}

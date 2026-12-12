@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="{{farbe}}">
+<title>{{name}} – {{claim}}</title>
+<meta name="description" content="{{name}}: {{claim}}. {{adresse}}.">
+<link rel="stylesheet" href="style.css">
+<style>:root{--farbe:{{farbe}}}</style>
+</head>
+<body>
+<header class="kopf">
+  <span class="kopf__name">{{name}}</span>
+  <a class="knopf knopf--klein" href="https://api.whatsapp.com/send?phone={{whatsapp}}">WhatsApp</a>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>{{name}}</h1>
+    <p class="hero__claim">{{claim}}</p>
+    <div class="hero__knoepfe">
+      <a class="knopf" href="https://api.whatsapp.com/send?phone={{whatsapp}}">Termin per WhatsApp</a>
+      <a class="knopf knopf--hell" href="tel:{{telefon_link}}">{{telefon}}</a>
+    </div>
+  </section>
+
+  <section class="block" id="leistungen">
+    <h2>Leistungen</h2>
+    <ul class="leistungen">
+      {{#each leistungen}}
+      <li class="leistung">
+        <h3>{{name}}</h3>
+        {{#if text}}<p>{{text}}</p>{{/if}}
+        {{#if preis}}<p class="leistung__preis">{{preis}}</p>{{/if}}
+      </li>
+      {{/each}}
+    </ul>
+  </section>
+
+  <section class="block" id="kontakt">
+    <h2>Besuch &amp; Kontakt</h2>
+    <dl class="infos">
+      <div><dt>Adresse</dt><dd>{{adresse}}</dd></div>
+      <div><dt>Öffnungszeiten</dt><dd>{{oeffnungszeiten}}</dd></div>
+      <div><dt>Telefon</dt><dd><a href="tel:{{telefon_link}}">{{telefon}}</a></dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="fuss">
+  <span>© {{jahr}} {{name}}</span>
+  {{#if instagram}}<a href="{{instagram}}">Instagram</a>{{/if}}
+  {{#if impressum_url}}<a href="{{impressum_url}}">Impressum</a>{{/if}}
+  {{#if datenschutz_url}}<a href="{{datenschutz_url}}">Datenschutz</a>{{/if}}
+</footer>
+</body>
+</html>

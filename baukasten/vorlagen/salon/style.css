@@ -1,0 +1,25 @@
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1a1a1a;background:#fff}
+a{color:inherit}
+.kopf{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:.75rem 1.25rem;background:#fff;border-bottom:1px solid #eee}
+.kopf__name{font-weight:700;letter-spacing:.02em}
+.hero{padding:4.5rem 1.25rem 3.5rem;background:var(--farbe);color:#fff;text-align:center}
+.hero h1{margin:0;font-size:clamp(2.6rem,12vw,5rem);line-height:1}
+.hero__claim{margin:.75rem 0 2rem;font-size:1.15rem;opacity:.92}
+.hero__knoepfe{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
+.knopf{display:inline-block;padding:.85rem 1.4rem;border-radius:999px;background:#fff;color:var(--farbe);font-weight:600;text-decoration:none}
+.knopf--hell{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.knopf--klein{padding:.45rem .95rem;background:var(--farbe);color:#fff;font-size:.9rem}
+.block{max-width:46rem;margin:0 auto;padding:3.5rem 1.25rem 0}
+.block h2{margin:0 0 1.25rem;font-size:1.6rem}
+.leistungen{display:grid;gap:1rem;margin:0;padding:0;list-style:none}
+.leistung{padding:1.1rem 1.25rem;border:1px solid #e8e8e8;border-radius:14px}
+.leistung h3{margin:0 0 .25rem;font-size:1.1rem}
+.leistung p{margin:0}
+.leistung__preis{margin-top:.5rem;font-weight:600;color:var(--farbe)}
+.infos{display:grid;gap:1rem;margin:0}
+.infos dt{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;opacity:.6}
+.infos dd{margin:0}
+.fuss{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-top:4rem;padding:2rem 1.25rem;border-top:1px solid #eee;font-size:.9rem}
+@media (min-width:700px){.leistungen{grid-template-columns:1fr 1fr}.infos{grid-template-columns:repeat(3,1fr)}}
