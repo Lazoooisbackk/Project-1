@@ -190,7 +190,7 @@ const form = document.querySelector('[data-notiz]');
 if (form) {
   const ZIEL = 'https://api.web3forms.com/submit';
   const SCHLUESSEL = '66309881-baef-4ea0-99dd-f8f40d98b2c9';   // öffentlicher Schlüssel von Web3Forms, gehört zu guskic.studio@gmail.com
-  const POST = 'guskiclazar@gmail.com';
+  const POST = 'guskic.studio@gmail.com';
   const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const status = form.querySelector('[data-status]');
   const knopf = form.querySelector('button[type="submit"]');
@@ -244,7 +244,18 @@ if (form) {
       danke.className = 'notiz__danke'; danke.setAttribute('role', 'status'); danke.tabIndex = -1;
       const b = document.createElement('b'); b.textContent = 'Danke, Ihre Notiz ist angekommen.';
       const p = document.createElement('p'); p.textContent = 'Ich antworte Ihnen so schnell wie möglich per E-Mail.';
-      danke.append(b, p);
+      const nochmal = document.createElement('button');
+      nochmal.type = 'button'; nochmal.className = 'btn btn--akzent'; nochmal.textContent = 'Noch eine Notiz schreiben';
+      const felder = [...form.children];            // das Formular aufheben, damit es ohne Neuladen zurückkommt
+      nochmal.addEventListener('click', () => {
+        text.value = ''; falle.value = '';          // die E-Mail-Adresse bleibt stehen
+        knopf.disabled = false; knopf.textContent = 'Notiz senden'; status.textContent = '';
+        form.classList.remove('ist-danke');
+        form.replaceChildren(...felder);
+        text.focus();
+      });
+      danke.append(b, p, nochmal);
+      form.classList.add('ist-danke');
       form.replaceChildren(danke);
       danke.focus();
     } else {

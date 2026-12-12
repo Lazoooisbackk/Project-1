@@ -104,3 +104,47 @@
 @media (max-width: 760px) {
   .schritt p.schritt__kasten { max-width: none; }
 }
+
+/* ---------- Buchungssystem: Hinweis „In Kürze“ oben rechts, leuchtend rot ---------- */
+.preis__bald { position: absolute; top: clamp(18px, 2.2vw, 28px); right: clamp(18px, 2.2vw, 28px); padding: 6px 12px; background: #FF1F3D; color: var(--tinte); font-weight: 700; font-size: .95rem; line-height: 1.2; letter-spacing: .01em; }
+@media (max-width: 380px) {
+  .preis__bald { position: static; order: -1; align-self: flex-start; }
+}
+
+/* Notiz: Knopf für eine weitere Notiz unter dem Dank */
+.notiz .notiz__danke .btn { grid-area: auto; justify-self: start; margin-top: 12px; }
+.notiz.ist-danke { display: block; }   /* kein leeres Raster unter dem Dank */
+
+/* ---------- Anrufzeiten ---------- */
+.kontakt__zeiten { margin-top: 16px; font-size: .95rem; color: var(--auf-schwarz-leise); }
+.fuss__zeiten { font-size: .86rem; opacity: .8; }
+
+/* ---------- Probleme: Zählung im Stil des Logos, Linien im Verlauf, Punktraster, Symbol auch am Handy ---------- */
+.kasten--weiss { position: relative; }
+.kasten--weiss::before {
+  content: ''; position: absolute; top: 0; right: 0; width: min(46%, 520px); height: clamp(110px, 16vw, 220px); pointer-events: none;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--akzent-text) 34%, transparent) 1.2px, transparent 1.7px); background-size: 16px 16px;
+  -webkit-mask-image: linear-gradient(225deg, #000, transparent 62%); mask-image: linear-gradient(225deg, #000, transparent 62%);
+}
+.kasten--weiss .sec__kopf { position: relative; }
+.kasten--weiss .probleme { counter-reset: problem; border-bottom: 0; background: var(--verlauf) left bottom / 100% 2px no-repeat; }
+.kasten--weiss .problem {
+  counter-increment: problem; border-top: 0; padding-top: clamp(38px, 3.8vw, 48px);
+  background: var(--verlauf) left top / 100% 2px no-repeat;
+}
+.kasten--weiss .problem::after {
+  content: "<0" counter(problem) ">"; content: "<0" counter(problem) ">" / "";
+  position: absolute; grid-area: auto; padding: 0; top: clamp(13px, 1.3vw, 17px); left: clamp(0px, 1.4vw, 18px);   /* grid-area: auto, sonst zählt die Rasterzelle als Bezug */
+  font: 700 .78rem var(--mono); letter-spacing: .08em; opacity: 1; color: var(--akzent-text); transition: color .3s ease;
+}
+@media (hover: hover) { .kasten--weiss .problem:hover::after { color: var(--weiss); } }
+@media (prefers-reduced-motion: no-preference) {
+  .rev-an .kasten--weiss .problem { transition: color .3s ease, background-size .9s cubic-bezier(.2, .8, .2, 1) calc(var(--i, 0) * 120ms + 150ms); }
+  .rev-an .kasten--weiss .probleme:not(.is-in) .problem { background-size: 0% 2px; }
+}
+@media (max-width: 760px) {
+  .kasten--weiss .problem { grid-template-columns: minmax(0, 1fr) 44px; column-gap: 12px; }
+  .kasten--weiss .problem__text { grid-column: 1 / -1; }
+  .kasten--weiss .problem__i { display: grid; grid-column: 2; grid-row: 1; width: 44px; height: 44px; align-self: start; }
+  .kasten--weiss .problem__i svg { width: 22px; height: 22px; }
+}

@@ -27,7 +27,7 @@
 <meta name="twitter:description" content="Websites für Betriebe in Wien und Umgebung. Entwurf in 5 Werktagen, fertig in 3 Wochen, Erstgespräch kostenlos.">
 <meta name="twitter:image" content="https://guskicstudio.vercel.app/og-start.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://guskicstudio.vercel.app/#studio","name":"open cody","url":"https://guskicstudio.vercel.app/","image":"https://guskicstudio.vercel.app/og-start.jpg","logo":"https://guskicstudio.vercel.app/favicon.png","description":"Webdesign für Betriebe in Wien und Umgebung: Onepager und Websites, neue Seiten mit eigenem Code, zuerst für das Handy gebaut.","telephone":"+43 676 491 61 44","email":"guskiclazar@gmail.com","priceRange":"ab 600 €","founder":{"@type":"Person","name":"Lazar Guskic"},"address":{"@type":"PostalAddress","addressCountry":"AT"},"areaServed":[{"@type":"City","name":"Wien"},{"@type":"State","name":"Niederösterreich"}],"knowsAbout":["Webdesign","Onepager","Websites für lokale Betriebe"],"makesOffer":[{"@type":"Offer","name":"Onepager","description":"Start, Leistungen und Kontakt auf einer Seite","priceSpecification":{"@type":"PriceSpecification","minPrice":600,"priceCurrency":"EUR"}},{"@type":"Offer","name":"Website","description":"Mehrere Seiten, bis zu sechs Unterseiten","priceSpecification":{"@type":"PriceSpecification","minPrice":950,"priceCurrency":"EUR"}}],"sameAs":["https://www.instagram.com/l.guskic/"]}
+{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://guskicstudio.vercel.app/#studio","name":"open cody","url":"https://guskicstudio.vercel.app/","image":"https://guskicstudio.vercel.app/og-start.jpg","logo":"https://guskicstudio.vercel.app/favicon.png","description":"Webdesign für Betriebe in Wien und Umgebung: Onepager und Websites, neue Seiten mit eigenem Code, zuerst für das Handy gebaut.","telephone":"+43 676 491 61 44","contactPoint":{"@type":"ContactPoint","telephone":"+43 676 491 61 44","contactType":"customer service","availableLanguage":["de"],"hoursAvailable":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Thursday","Friday"],"opens":"16:30","closes":"19:00"}},"email":"guskic.studio@gmail.com","priceRange":"ab 600 €","founder":{"@type":"Person","name":"Lazar Guskic"},"address":{"@type":"PostalAddress","addressCountry":"AT"},"areaServed":[{"@type":"City","name":"Wien"},{"@type":"State","name":"Niederösterreich"}],"knowsAbout":["Webdesign","Onepager","Websites für lokale Betriebe"],"makesOffer":[{"@type":"Offer","name":"Onepager","description":"Start, Leistungen und Kontakt auf einer Seite","priceSpecification":{"@type":"PriceSpecification","minPrice":600,"priceCurrency":"EUR"}},{"@type":"Offer","name":"Website","description":"Mehrere Seiten, bis zu sechs Unterseiten","priceSpecification":{"@type":"PriceSpecification","minPrice":950,"priceCurrency":"EUR"}}],"sameAs":["https://www.instagram.com/l.guskic/"]}
 </script>
 <script src="/boot.js"></script>
 <script type="module" src="/src/main.js"></script>
@@ -105,23 +105,23 @@
       <ul class="werke" data-rev-gruppe>
         <li class="karte werk">
           <div class="werk__bild" aria-hidden="true">
-            <span class="werk__desk"><img src="/works/sahan-desk.webp" width="960" height="600" alt="" loading="lazy"></span>
-            <span class="werk__handy"><img src="/works/sahan-handy.webp" width="360" height="700" alt="" loading="lazy"></span>
-          </div>
-          <div class="werk__text">
-            <h3 class="werk__name">Fleischerei</h3>
-            <a class="link" href="https://fleischerei-sahan.vercel.app/" target="_blank" rel="noopener">Seite ansehen<span class="sr-only">: Fleischerei (öffnet in einem neuen Tab)</span></a>
-          </div>
-        </li>
-
-        <li class="karte werk">
-          <div class="werk__bild" aria-hidden="true">
             <span class="werk__desk"><img src="/works/ounji-desk.webp" width="960" height="600" alt="" loading="lazy"></span>
             <span class="werk__handy"><img src="/works/ounji-handy.webp" width="360" height="700" alt="" loading="lazy"></span>
           </div>
           <div class="werk__text">
             <h3 class="werk__name">OUNJI <span class="werk__art">Brows &amp; Lashes</span></h3>
             <a class="link" href="https://www.ounji.at/" target="_blank" rel="noopener">Seite ansehen<span class="sr-only">: OUNJI (öffnet in einem neuen Tab)</span></a>
+          </div>
+        </li>
+
+        <li class="karte werk">
+          <div class="werk__bild" aria-hidden="true">
+            <span class="werk__desk"><img src="/works/sahan-desk.webp" width="960" height="600" alt="" loading="lazy"></span>
+            <span class="werk__handy"><img src="/works/sahan-handy.webp" width="360" height="700" alt="" loading="lazy"></span>
+          </div>
+          <div class="werk__text">
+            <h3 class="werk__name">Fleischerei</h3>
+            <a class="link" href="https://fleischerei-sahan.vercel.app/" target="_blank" rel="noopener">Seite ansehen<span class="sr-only">: Fleischerei (öffnet in einem neuen Tab)</span></a>
           </div>
         </li>
 
@@ -166,6 +166,7 @@
 
         <li class="karte preis preis--pflege preis--buchung">
           <h3 class="preis__name">Buchungssystem</h3>
+          <span class="preis__bald">In Kürze</span>
           <p class="preis__zahl preis__zahl--klein">ab <span data-zahl="250">250</span>&nbsp;€, dann <span data-zahl="50">50</span>&nbsp;€ im Monat</p>
           <p class="preis__fuer">Für Betriebe, die schon eine gute Website haben: Ihre Kunden buchen Termine online.</p>
           <ul class="haken">
@@ -208,12 +209,11 @@
         <section class="karte gut__karte" aria-labelledby="gut-2">
           <h3 class="gut__titel" id="gut-2">Was sonst noch dazukommt</h3>
           <dl class="kassa">
-            <div><dt>Domain</dt><dd><b>10 bis 15&nbsp;€</b><small>im Jahr, direkt an den Anbieter. Sie läuft auf Ihren Namen.</small></dd></div>
-            <div><dt>Hosting mit Betreuung</dt><dd><b>inklusive</b></dd></div>
-            <div><dt>Hosting ohne Betreuung</dt><dd><b>meist 0 bis 20&nbsp;€</b><small>im Monat. Ich übergebe die Seite samt Zugangsdaten an Ihr Hosting.</small></dd></div>
-            <div><dt>Fotos und kurze Videos bei Ihnen im Betrieb</dt><dd><b>50&nbsp;€</b><small>Ich komme vorbei und nehme mit der DJI Osmo Pocket 3 auf.</small></dd></div>
-            <div><dt>Weitere Korrekturrunde oder spätere Änderung</dt><dd><b>60&nbsp;€</b><small>pro Stunde, vorher abgesprochen</small></dd></div>
-            <div><dt>Umsatzsteuer</dt><dd><b>keine</b><small>Alle Preise sind Endpreise, Sie erhalten eine Rechnung. Kleinunternehmer gemäß § 6 Abs. 1 Z 27 UStG.</small></dd></div>
+            <div><dt>Domain</dt><dd><b>10 bis 15&nbsp;€ im Jahr</b><small>Läuft auf Ihren Namen.</small></dd></div>
+            <div><dt>Hosting mit Betreuung</dt><dd><b>inklusive</b><small>Ohne Betreuung meist 0 bis 20&nbsp;€ im Monat.</small></dd></div>
+            <div><dt>Fotos und kurze Videos</dt><dd><b>50&nbsp;€</b><small>Bei Ihnen im Betrieb, mit der DJI Osmo Pocket 3.</small></dd></div>
+            <div><dt>Weitere Änderungen</dt><dd><b>60&nbsp;€ pro Stunde</b><small>Vorher abgesprochen.</small></dd></div>
+            <div><dt>Umsatzsteuer</dt><dd><b>keine</b><small>Endpreise mit Rechnung. Kleinunternehmer gemäß § 6 Abs. 1 Z 27 UStG.</small></dd></div>
           </dl>
         </section>
       </div>
@@ -254,6 +254,7 @@
           <a class="btn btn--akzent" href="https://api.whatsapp.com/send?phone=436764916144&amp;text=Gr%C3%BC%C3%9F%20Gott%2C%20Lazar!%20Ich%20m%C3%B6chte%20ein%20kostenloses%20Erstgespr%C3%A4ch.%20Mein%20Betrieb%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Auf WhatsApp schreiben</a>
           <a class="btn" href="tel:+436764916144"><svg aria-hidden="true" focusable="false"><use href="#i-tel"/></svg>Anrufen: +43 676 491 61 44</a>
         </div>
+        <p class="kontakt__zeiten">Anrufe: Mo, Di, Do und Fr von 16:30 bis 19&nbsp;Uhr. Sonst bitte per WhatsApp.</p>
         <div class="kontakt__griff">
           <a class="griff" href="https://www.instagram.com/l.guskic/" target="_blank" rel="noopener" data-griff>
             <svg class="griff__icon" viewBox="0 0 24 24" fill="none" stroke="url(#griff-ig)" stroke-width="2" aria-hidden="true" focusable="false">
@@ -288,7 +289,7 @@
           <p class="notiz__klein">Nur für meine Antwort. Mehr in der <a class="link" href="datenschutz.html">Datenschutzerklärung</a>.</p>
           <p class="notiz__status" role="status" aria-live="polite" data-status></p>
         </form>
-        <p class="kontakt__ohnejs">Oder per E-Mail: <a class="link" href="mailto:guskiclazar@gmail.com">guskiclazar@gmail.com</a></p>
+        <p class="kontakt__ohnejs">Oder per E-Mail: <a class="link" href="mailto:guskic.studio@gmail.com">guskic.studio@gmail.com</a></p>
       </div>
     </div>
   </section>
@@ -318,7 +319,8 @@
       <h2 class="fuss__h mono">Kontakt</h2>
       <a href="https://api.whatsapp.com/send?phone=436764916144&amp;text=Gr%C3%BC%C3%9F%20Gott%2C%20Lazar!%20Ich%20m%C3%B6chte%20ein%20kostenloses%20Erstgespr%C3%A4ch.%20Mein%20Betrieb%3A%20" target="_blank" rel="noopener">WhatsApp</a>
       <a href="tel:+436764916144">+43 676 491 61 44</a>
-      <a href="mailto:guskiclazar@gmail.com">guskiclazar@gmail.com</a>
+      <span class="fuss__zeiten">Anrufe: Mo, Di, Do, Fr · 16:30 bis 19&nbsp;Uhr</span>
+      <a href="mailto:guskic.studio@gmail.com">guskic.studio@gmail.com</a>
       <a href="https://www.instagram.com/l.guskic/" target="_blank" rel="noopener">Instagram (l.guskic)<span class="sr-only">, öffnet in einem neuen Tab</span></a>
     </div>
   </div>

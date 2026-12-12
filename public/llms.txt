@@ -6,7 +6,7 @@
 
 - Onepager: ab 600 €. Start, Leistungen und Kontakt auf einer Seite, ohne Unterseiten.
 - Website: ab 950 €. Mehrere Seiten, bis zu sechs Unterseiten (etwa Leistungen, Team, Galerie), mit Anfrage-Formular oder Terminanfrage über WhatsApp.
-- Buchungssystem für Termine: ab 250 € Einrichtung, dann 50 € im Monat. Auch für Betriebe, die schon eine Website haben.
+- Buchungssystem für Termine (in Kürze verfügbar, Anfragen sind schon möglich): ab 250 € Einrichtung, dann 50 € im Monat. Auch für Betriebe, die schon eine Website haben.
 - Fotos und kurze Videos im Betrieb: 50 €, aufgenommen mit der DJI Osmo Pocket 3.
 - Betreuung: optional, 50 € im Monat. Hosting, Updates, Sicherungskopien, Änderungen innerhalb von 3 Werktagen, jeden Monat ein kurzer Check (Seite erreichbar, Tempo).
 - In beiden enthalten: Texte und Bilder werden gemeinsam eingerichtet.
@@ -28,14 +28,15 @@
 
 ## Arbeiten
 
-- Fleischerei: Vorbestellen per WhatsApp mit fertiger Nachricht, Anrufen mit einem Fingertipp, Fotos und Videos vom Stand.
 - OUNJI, Brows & Lashes in Wien 3: Onepager mit Preisliste, Terminanfrage über WhatsApp und Links zu Instagram, mit Webflow gebaut. [ounji.at](https://www.ounji.at/)
+- Fleischerei: Vorbestellen per WhatsApp mit fertiger Nachricht, Anrufen mit einem Fingertipp, Fotos und Videos vom Stand.
 
 ## Kontakt
 
 - Gespräch vereinbaren: per WhatsApp oder Telefon
 - Telefon und WhatsApp: +43 676 491 61 44
-- E-Mail: guskiclazar@gmail.com
+- Anrufzeiten: Montag, Dienstag, Donnerstag und Freitag von 16:30 bis 19 Uhr. WhatsApp und Notiz jederzeit.
+- E-Mail: guskic.studio@gmail.com
 - Instagram: [l.guskic](https://www.instagram.com/l.guskic/)
 
 ## Seiten
