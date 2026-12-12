@@ -1,4 +1,4 @@
-Contact: mailto:guskiclazar@gmail.com
+Contact: mailto:guskic.studio@gmail.com
 Expires: 2027-12-01T00:00:00.000Z
 Preferred-Languages: de, en
 Canonical: https://guskicstudio.vercel.app/.well-known/security.txt
