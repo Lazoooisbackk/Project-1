@@ -188,17 +188,26 @@ if (!ruhig && 'IntersectionObserver' in window) {
 /* ---------- 3) Notiz ----------
    Die Seite sendet selbst nichts, es ist kein Dienst dazwischen. Der Knopf ist ein mailto-Link: Er öffnet das E-Mail-Programm
    des Besuchers, Adresse, Betreff und der getippte Text stehen schon drin. Darunter steht die Adresse zum Kopieren,
-   falls sich kein Programm öffnet. Der Betreff bleibt „Notiz zur Website“: Im Postfach gibt es dafür einen Filter („nie als Spam“). */
+   falls sich kein Programm öffnet.
+   Kommt der Besucher nach dem Klick zurück (nach mindestens 1,5 Sekunden weg von der Seite), leert die Seite das Feld und
+   sagt „Danke für Ihre Notiz“. Ob wirklich gesendet wurde, weiß die Seite nicht: darum steht dort „Wenn Sie auf Senden gedrückt haben“
+   und ein Knopf, der den Text zurückholt.
+   Der Betreff „Notiz: Kundenwunsch“ muss zum Filter im Postfach guskic.studio passen („nie als Spam“). */
 const notiz = document.querySelector('[data-notiz]');
 if (notiz) {
   const POST = 'guskic.studio@gmail.com';
-  const BETREFF = 'Notiz zur Website';
+  const BETREFF = 'Notiz: Kundenwunsch';
+  const WEG_MINDEST = 1500;                      // Millisekunden, so lange muss man weg gewesen sein
   const text = notiz.querySelector('#n-text');
   const senden = notiz.querySelector('[data-senden]');
   const voll = notiz.querySelector('[data-voll]');
   const kopieren = notiz.querySelector('[data-kopieren]');
   const adresse = notiz.querySelector('[data-adresse]');
   const status = notiz.querySelector('[data-status]');
+  const danach = notiz.querySelector('[data-danach]');
+  const danke = notiz.querySelector('[data-danke]');
+  const neu = notiz.querySelector('[data-neu]');
+  const zurueckholen = notiz.querySelector('[data-zurueck]');
 
   /* Ein halbes Emoji am Textende (abgeschnitten durch die Längengrenze) würde den Link ungültig machen: nur dieses halbe Zeichen weglassen */
   const heil = (s) => { let aus = ''; for (const z of s) { const c = z.charCodeAt(0); if (z.length === 1 && c >= 0xD800 && c <= 0xDFFF) continue; aus += z; } return aus; };
@@ -206,13 +215,40 @@ if (notiz) {
     const t = heil(text.value).trim().replace(/\r?\n/g, '\r\n');
     senden.href = `mailto:${POST}?subject=${encodeURIComponent(BETREFF)}${t ? `&body=${encodeURIComponent(t)}` : ''}`;
   };
-  text.addEventListener('input', () => {
-    verlinke();
-    voll.textContent = text.value.length >= text.maxLength ? 'Mehr passt hier nicht hinein. Den Rest schreiben Sie bitte direkt in die E-Mail.' : '';
-  });
-  senden.addEventListener('click', verlinke);     // der Link stimmt auch, wenn der Browser den Text ohne Tippen eingesetzt hat
-  window.addEventListener('pageshow', verlinke);
+  const meldeVoll = () => { voll.textContent = text.value.length >= text.maxLength ? 'Mehr passt hier nicht hinein. Den Rest schreiben Sie bitte direkt in die E-Mail.' : ''; };
+  text.addEventListener('input', () => { verlinke(); meldeVoll(); });
   verlinke();
+
+  /* Nach dem Senden-Knopf: wann ist der Besucher weg, wann wieder da */
+  let geklickt = false, wegSeit = 0, gemerkt = '';
+  senden.addEventListener('click', () => { verlinke(); geklickt = true; wegSeit = 0; });   // der Link stimmt auch, wenn der Browser den Text ohne Tippen eingesetzt hat
+  const geh = () => { if (geklickt && !wegSeit) wegSeit = Date.now(); };
+  const zeigeDanach = () => {
+    geklickt = false;
+    gemerkt = text.value;
+    text.value = ''; verlinke(); meldeVoll();
+    status.textContent = '';
+    notiz.classList.add('ist-danach'); danach.hidden = false;
+    danke.focus();
+  };
+  const komm = () => {
+    if (!geklickt || !wegSeit) return;
+    const lang = Date.now() - wegSeit;
+    wegSeit = 0;
+    if (lang >= WEG_MINDEST) zeigeDanach();      // war man nur kurz weg (Abbrechen), bleibt alles, wie es war
+  };
+  const zumText = (inhalt) => {
+    notiz.classList.remove('ist-danach'); danach.hidden = true;
+    text.value = inhalt; verlinke(); meldeVoll();
+    text.focus();
+  };
+  neu.addEventListener('click', () => { gemerkt = ''; zumText(''); });
+  zurueckholen.addEventListener('click', () => zumText(gemerkt));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) geh(); else komm(); });
+  window.addEventListener('pagehide', geh);
+  window.addEventListener('blur', geh);
+  window.addEventListener('focus', komm);
+  window.addEventListener('pageshow', () => { verlinke(); komm(); });
 
   kopieren.addEventListener('click', async () => {
     let ok = false;
@@ -226,6 +262,6 @@ if (notiz) {
       if (ok) auswahl.removeAllRanges();          // klappt auch das nicht, bleibt die Adresse markiert
     }
     status.textContent = '';
-    requestAnimationFrame(() => { status.textContent = ok ? 'Adresse kopiert.' : 'Die Adresse ist markiert. Bitte jetzt kopieren.'; });
+    requestAnimationFrame(() => { status.textContent = ok ? 'E-Mail-Adresse kopiert.' : 'Die E-Mail-Adresse ist markiert. Bitte jetzt kopieren.'; });
   });
 }
