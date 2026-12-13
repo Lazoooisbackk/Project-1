@@ -185,85 +185,47 @@ if (!ruhig && 'IntersectionObserver' in window) {
   document.querySelectorAll('[data-rev], [data-rev-gruppe], [data-rev-folge], .sec__title').forEach((el) => io.observe(el));
 }
 
-/* ---------- 3) Notiz ---------- */
-const form = document.querySelector('[data-notiz]');
-if (form) {
-  const ZIEL = 'https://api.web3forms.com/submit';
-  const SCHLUESSEL = '66309881-baef-4ea0-99dd-f8f40d98b2c9';   // öffentlicher Schlüssel von Web3Forms, gehört zu guskic.studio@gmail.com
+/* ---------- 3) Notiz ----------
+   Die Seite sendet selbst nichts, es ist kein Dienst dazwischen. Der Knopf ist ein mailto-Link: Er öffnet das E-Mail-Programm
+   des Besuchers, Adresse, Betreff und der getippte Text stehen schon drin. Darunter steht die Adresse zum Kopieren,
+   falls sich kein Programm öffnet. Der Betreff bleibt „Notiz zur Website“: Im Postfach gibt es dafür einen Filter („nie als Spam“). */
+const notiz = document.querySelector('[data-notiz]');
+if (notiz) {
   const POST = 'guskic.studio@gmail.com';
-  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  const status = form.querySelector('[data-status]');
-  const knopf = form.querySelector('button[type="submit"]');
-  const text = form.querySelector('#n-text');
-  const mail = form.querySelector('#n-mail');
-  const falle = form.querySelector('#n-web');
+  const BETREFF = 'Notiz zur Website';
+  const text = notiz.querySelector('#n-text');
+  const senden = notiz.querySelector('[data-senden]');
+  const voll = notiz.querySelector('[data-voll]');
+  const kopieren = notiz.querySelector('[data-kopieren]');
+  const adresse = notiz.querySelector('[data-adresse]');
+  const status = notiz.querySelector('[data-status]');
 
-  const falsch = (feld, hinweis) => {
-    const box = feld.closest('.feld');
-    richtig(feld);
-    const p = document.createElement('p');
-    p.className = 'feld__hinweis'; p.id = `${feld.id}-hinweis`; p.textContent = hinweis;
-    box.classList.add('is-falsch'); box.appendChild(p);
-    feld.setAttribute('aria-invalid', 'true'); feld.setAttribute('aria-describedby', p.id);
+  /* Ein halbes Emoji am Textende (abgeschnitten durch die Längengrenze) würde den Link ungültig machen: nur dieses halbe Zeichen weglassen */
+  const heil = (s) => { let aus = ''; for (const z of s) { const c = z.charCodeAt(0); if (z.length === 1 && c >= 0xD800 && c <= 0xDFFF) continue; aus += z; } return aus; };
+  const verlinke = () => {
+    const t = heil(text.value).trim().replace(/\r?\n/g, '\r\n');
+    senden.href = `mailto:${POST}?subject=${encodeURIComponent(BETREFF)}${t ? `&body=${encodeURIComponent(t)}` : ''}`;
   };
-  const richtig = (feld) => {
-    const box = feld.closest('.feld');
-    box.classList.remove('is-falsch');
-    feld.removeAttribute('aria-invalid'); feld.removeAttribute('aria-describedby');
-    const alt = box.querySelector('.feld__hinweis'); if (alt) alt.remove();
-  };
-  [text, mail].forEach((f) => f.addEventListener('input', () => richtig(f)));
+  text.addEventListener('input', () => {
+    verlinke();
+    voll.textContent = text.value.length >= text.maxLength ? 'Mehr passt hier nicht hinein. Den Rest schreiben Sie bitte direkt in die E-Mail.' : '';
+  });
+  senden.addEventListener('click', verlinke);     // der Link stimmt auch, wenn der Browser den Text ohne Tippen eingesetzt hat
+  window.addEventListener('pageshow', verlinke);
+  verlinke();
 
-  const mailto = () => `mailto:${POST}?subject=${encodeURIComponent('Notiz zur Website')}&body=${encodeURIComponent(`${text.value.trim()}\n\nE-Mail: ${mail.value.trim()}`)}`;
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (falle.value) return;                       // Falle für Automaten
-    let erstes = null;
-    if (text.value.trim().length < 3) { falsch(text, 'Schreiben Sie bitte kurz, worum es geht.'); erstes = erstes || text; }
-    if (!EMAIL.test(mail.value.trim())) { falsch(mail, 'Bitte eine E-Mail-Adresse eintragen, zum Beispiel name@betrieb.at.'); erstes = erstes || mail; }
-    if (erstes) { erstes.focus(); return; }
-
-    knopf.disabled = true; knopf.textContent = 'Wird gesendet …'; status.textContent = '';
-    const stop = new AbortController();
-    const uhr = setTimeout(() => stop.abort(), 12000);
+  kopieren.addEventListener('click', async () => {
     let ok = false;
-    try {
-      const res = await fetch(ZIEL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ access_key: SCHLUESSEL, subject: 'Notiz zur Website', from_name: 'open cody Website', botcheck: '', Notiz: text.value.trim(), email: mail.value.trim() }),
-        signal: stop.signal,
-      });
-      const antwort = await res.json().catch(() => ({}));
-      ok = res.ok && antwort.success === true;
-    } catch { ok = false; } finally { clearTimeout(uhr); }
-
-    if (ok) {
-      const danke = document.createElement('div');
-      danke.className = 'notiz__danke'; danke.setAttribute('role', 'status'); danke.tabIndex = -1;
-      const b = document.createElement('b'); b.textContent = 'Danke, Ihre Notiz ist angekommen.';
-      const p = document.createElement('p'); p.textContent = 'Ich antworte Ihnen so schnell wie möglich per E-Mail.';
-      const nochmal = document.createElement('button');
-      nochmal.type = 'button'; nochmal.className = 'btn btn--akzent'; nochmal.textContent = 'Noch eine Notiz schreiben';
-      const felder = [...form.children];            // das Formular aufheben, damit es ohne Neuladen zurückkommt
-      nochmal.addEventListener('click', () => {
-        text.value = ''; falle.value = '';          // die E-Mail-Adresse bleibt stehen
-        knopf.disabled = false; knopf.textContent = 'Notiz senden'; status.textContent = '';
-        form.classList.remove('ist-danke');
-        form.replaceChildren(...felder);
-        text.focus();
-      });
-      danke.append(b, p, nochmal);
-      form.classList.add('ist-danke');
-      form.replaceChildren(danke);
-      danke.focus();
-    } else {
-      knopf.disabled = false; knopf.textContent = 'Notiz senden';
-      status.textContent = 'Das Senden hat nicht geklappt. ';
-      const a = document.createElement('a');
-      a.className = 'link'; a.href = mailto(); a.textContent = 'Als E-Mail schicken';
-      status.appendChild(a);
+    try { await navigator.clipboard.writeText(POST); ok = true; } catch { ok = false; }
+    if (!ok) {                                    // ältere Browser und manche In-App-Browser: Adresse markieren und so kopieren
+      const auswahl = window.getSelection();
+      const bereich = document.createRange();
+      bereich.selectNodeContents(adresse);
+      auswahl.removeAllRanges(); auswahl.addRange(bereich);
+      try { ok = document.execCommand('copy'); } catch { ok = false; }
+      if (ok) auswahl.removeAllRanges();          // klappt auch das nicht, bleibt die Adresse markiert
     }
+    status.textContent = '';
+    requestAnimationFrame(() => { status.textContent = ok ? 'Adresse kopiert.' : 'Die Adresse ist markiert. Bitte jetzt kopieren.'; });
   });
 }
