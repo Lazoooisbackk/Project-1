@@ -41,6 +41,6 @@
 
 ## Seiten
 
-- [Startseite](https://guskicstudio.vercel.app/): Angebot, Preise, Ablauf, Arbeiten und Kontakt
-- [Impressum](https://guskicstudio.vercel.app/impressum): Anbieter und Offenlegung
-- [Datenschutz](https://guskicstudio.vercel.app/datenschutz): Umgang mit Daten
+- [Startseite](https://opencody.at/): Angebot, Preise, Ablauf, Arbeiten und Kontakt
+- [Impressum](https://opencody.at/impressum): Anbieter und Offenlegung
+- [Datenschutz](https://opencody.at/datenschutz): Umgang mit Daten
