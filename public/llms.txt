@@ -1,0 +1,46 @@
+# open cody
+
+> Webdesign für Betriebe in Wien und Umgebung. Lazar Guskic baut Onepager und Websites. Neue Seiten programmiert er selbst, ohne Baukasten, zuerst für das Handy.
+
+## Angebot
+
+- Onepager: ab 600 €. Start, Leistungen und Kontakt auf einer Seite, ohne Unterseiten.
+- Website: ab 950 €. Mehrere Seiten, bis zu sechs Unterseiten (etwa Leistungen, Team, Galerie), mit Anfrage-Formular oder Terminanfrage über WhatsApp.
+- Buchungssystem für Termine (in Kürze verfügbar, Anfragen sind schon möglich): ab 250 € Einrichtung, dann 50 € im Monat. Auch für Betriebe, die schon eine Website haben.
+- Fotos und kurze Videos im Betrieb: 50 €, aufgenommen mit der DJI Osmo Pocket 3.
+- Betreuung: optional, 50 € im Monat. Hosting, Updates, Sicherungskopien, Änderungen innerhalb von 3 Werktagen, jeden Monat ein kurzer Check (Seite erreichbar, Tempo).
+- In beiden enthalten: Texte und Bilder werden gemeinsam eingerichtet.
+- Keine Fixpreise: Der Preis richtet sich nach Größe des Betriebs und Umfang der Seite und steht vor Arbeitsbeginn im schriftlichen Auftrag. Alle Preise in Euro, ohne Umsatzsteuer (Kleinunternehmer, § 6 Abs. 1 Z 27 UStG): der genannte Preis ist der Betrag, den man zahlt. Abrechnung auf Rechnung.
+- Der Entwurf kommt vor der Zahlung, kostenlos und unverbindlich. Schriftlicher Auftrag, 50 % bei Auftrag, Rest bei Übergabe, eine Korrekturrunde. Die Domain läuft auf den Namen des Betriebs, die Jahresgebühr (10 bis 15 €) zahlt der Betrieb direkt an den Anbieter. Mit Betreuung ist das Hosting im Monatspreis enthalten; ohne Betreuung übergebe ich die Seite an das Hosting des Betriebs (meist 0 bis 20 € im Monat). Die Betreuung ist monatlich kündbar.
+
+## Was jede Seite mitbringt
+
+- Anfragen per WhatsApp: ein Knopf öffnet eine fertige Nachricht.
+- Anrufen mit einem Fingertipp: die Telefonnummer ist ein Knopf.
+- Aufbau zuerst für das Handy; neue Seiten mit eigenem Code statt Baukasten, vom Inhaber entwickelt, geprüft und verantwortet.
+- Titel, Texte und Firmendaten sind so angelegt, dass Google den Betrieb richtig einordnen kann.
+
+## Ablauf
+
+1. Nachricht oder Anruf: Der Betrieb erzählt, was er braucht, und erfährt Preis und Dauer.
+2. Entwurf in spätestens 5 Werktagen: Die Startseite ist am Handy zu sehen, bevor entschieden wird.
+3. Fertig in spätestens 3 Wochen, gezählt ab Auftrag und Anzahlung. Mit schnell geliefertem Material geht es früher: Texte, Bilder und Domain werden eingerichtet, der Betrieb gibt frei, nach der Restzahlung geht die Seite online.
+
+## Arbeiten
+
+- OUNJI, Brows & Lashes in Wien 3: Onepager mit Preisliste, Terminanfrage über WhatsApp und Links zu Instagram, mit Webflow gebaut. [ounji.at](https://www.ounji.at/)
+- Fleischerei: Vorbestellen per WhatsApp mit fertiger Nachricht, Anrufen mit einem Fingertipp, Fotos und Videos vom Stand.
+
+## Kontakt
+
+- Gespräch vereinbaren: per WhatsApp oder Telefon
+- Telefon und WhatsApp: +43 676 491 61 44
+- Anrufzeiten: Montag bis Freitag von 16:30 bis 19 Uhr, Samstag von 14 bis 18 Uhr. WhatsApp und Notiz jederzeit.
+- E-Mail: guskic.studio@gmail.com
+- Instagram: [l.guskic](https://www.instagram.com/l.guskic/)
+
+## Seiten
+
+- [Startseite](https://guskicstudio.vercel.app/): Angebot, Preise, Ablauf, Arbeiten und Kontakt
+- [Impressum](https://guskicstudio.vercel.app/impressum): Anbieter und Offenlegung
+- [Datenschutz](https://guskicstudio.vercel.app/datenschutz): Umgang mit Daten
