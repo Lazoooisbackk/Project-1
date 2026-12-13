@@ -271,24 +271,24 @@
       <img class="kontakt__mann" data-wolke-ziel src="/figuren/cody-520.webp" srcset="/figuren/cody-520.webp 520w, /figuren/cody-900.webp 900w" sizes="(max-width: 760px) 60vw, 380px" width="793" height="737" alt="" loading="lazy">
 
       <div class="kontakt__form">
-        <form class="karte notiz" data-notiz novalidate>
+        <!-- Notiz: Die Seite sendet selbst nichts. Der Knopf öffnet das E-Mail-Programm des Besuchers (mailto), der Text steht schon drin. -->
+        <div class="karte notiz" data-notiz>
           <h3 class="notiz__titel">Oder schriftlich</h3>
           <div class="feld feld--text">
             <label for="n-text">Was braucht Ihr Betrieb?</label>
-            <textarea id="n-text" name="Notiz" rows="4" required maxlength="2000"></textarea>
+            <textarea id="n-text" rows="4" maxlength="1000" autocomplete="off"></textarea>
+            <p class="notiz__voll" role="status" data-voll></p>
           </div>
-          <div class="feld feld--mail">
-            <label for="n-mail">Ihre E-Mail-Adresse</label>
-            <input id="n-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" required maxlength="200">
+          <a class="btn btn--akzent" href="mailto:guskic.studio@gmail.com?subject=Notiz%20zur%20Website" data-senden>Als E-Mail senden</a>
+          <p class="notiz__hinweis">Ihr E-Mail-Programm öffnet sich, Ihr Text steht schon drin. Dort drücken Sie auf „Senden“.</p>
+          <div class="notiz__direkt">
+            <p>Öffnet sich nichts? Dann schreiben Sie an:</p>
+            <p class="notiz__adresse" data-adresse>guskic.studio@gmail.com</p>
+            <button class="btn btn--klein" type="button" data-kopieren>Adresse kopieren</button>
+            <p class="notiz__status" role="status" data-status></p>
           </div>
-          <div class="feld feld--leer" aria-hidden="true">
-            <label for="n-web">Dieses Feld bitte leer lassen</label>
-            <input id="n-web" name="botcheck" type="text" tabindex="-1" autocomplete="off">
-          </div>
-          <button class="btn btn--akzent" type="submit">Notiz senden</button>
-          <p class="notiz__klein">Nur für meine Antwort. Mehr in der <a class="link" href="datenschutz.html">Datenschutzerklärung</a>.</p>
-          <p class="notiz__status" role="status" aria-live="polite" data-status></p>
-        </form>
+          <p class="notiz__klein">Die E-Mail geht direkt von Ihnen an mich, ohne Dienst dazwischen. Mehr in der <a class="link" href="datenschutz.html">Datenschutzerklärung</a>.</p>
+        </div>
         <p class="kontakt__ohnejs">Oder per E-Mail: <a class="link" href="mailto:guskic.studio@gmail.com">guskic.studio@gmail.com</a></p>
       </div>
     </div>
