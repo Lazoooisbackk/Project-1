@@ -1,0 +1,54 @@
+/* Bewegung, Fassung 2 (11.12.2026). Alles hier ist Zugabe: ohne Skript oder bei „weniger Bewegung“ steht jede Seite fertig da.
+   Es wird nur transform und opacity bewegt, damit nichts verrutscht (CLS 0) und das Scrollen leicht bleibt.
+   .rev-an setzt main.js erst, wenn der IntersectionObserver da ist; erst dann sind die Teile unten am Anfang unsichtbar. */
+
+/* ---------- Fortschritt: ein blauer Strich ganz oben (nur wo CSS ihn an das Scrollen koppeln kann) ---------- */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html::after {
+      content: ''; position: fixed; left: 0; top: 0; z-index: 70; width: 100%; height: 4px; pointer-events: none;
+      background: var(--rot-hell); transform-origin: 0 50%; transform: scaleX(0);
+      animation: fortschritt linear both; animation-timeline: scroll(root block);
+    }
+  }
+}
+@keyframes fortschritt { to { transform: scaleX(1); } }
+
+/* ---------- Beim Scrollen: Titel Wort für Wort, Karten springen nacheinander herein ---------- */
+.w { display: inline-block; transform-origin: 0 100%; }
+.preis, .werk, .gut__karte { transition: transform .45s cubic-bezier(.2, 1.1, .3, 1), box-shadow .3s ease; }
+@media (hover: hover) {
+  .preis:hover, .werk:hover { transform: translateY(-6px); box-shadow: 0 2px 4px rgba(23, 17, 15, .08), 0 26px 40px -22px rgba(23, 17, 15, .45); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rev-an [data-rev]:not(.is-in), .rev-an [data-rev-gruppe]:not(.is-in) > * { opacity: 0; }
+  .rev-an [data-rev].is-in { animation: hoch-ein .85s cubic-bezier(.2, .9, .25, 1) backwards; }
+  .rev-an [data-rev-gruppe].is-in > * { animation: pop-ein .8s cubic-bezier(.2, 1.15, .3, 1) calc(var(--i, 0) * 100ms) backwards; }
+  .rev-an .sec__title:not(.is-in) .w { opacity: 0; }
+  .rev-an .sec__title.is-in .w { animation: wort-ein .85s cubic-bezier(.2, 1.1, .3, 1) calc(var(--w, 0) * 75ms) backwards; }
+
+  /* Ablauf: die Linie zieht sich von Schritt zu Schritt, die Nummern springen auf, am Ende „Online“ */
+  .schritte, .zahlung { --von: scaleX(0); }
+  .rev-an .schritte:not(.is-in) .schritt::before { transform: var(--von); }
+  .rev-an .schritte:not(.is-in) .schritt__nr, .rev-an .schritte:not(.is-in) .schritt__ziel { opacity: 0; }
+  .schritt::before { transform-origin: 0 0; }
+  .schritte.is-in .schritt::before { animation: linie .9s cubic-bezier(.4, 0, .2, 1) calc(var(--i) * .6s + .3s) backwards; }
+  .schritte.is-in .schritt__nr { animation: nr-ein .7s cubic-bezier(.2, 1.6, .4, 1) calc(var(--i) * .6s) backwards; }
+  .schritte.is-in .schritt__ziel { animation: nr-ein .7s cubic-bezier(.2, 1.6, .4, 1) 2.1s backwards; }
+
+  /* So wird bezahlt: die rote Linie füllt sich, die Stationen springen auf */
+  .rev-an .zahlung:not(.is-in)::after { transform: var(--von); }
+  .rev-an .zahlung:not(.is-in) .zahl::before { opacity: 0; transform: scale(.3); }
+  .rev-an .zahlung:not(.is-in) .zahl > * { opacity: 0; }
+  .zahlung::after { transform-origin: 0 0; }
+  .zahlung.is-in::after { animation: linie 1.8s cubic-bezier(.4, 0, .2, 1) .25s backwards; }
+  .zahlung.is-in .zahl::before { animation: nr-ein .6s cubic-bezier(.2, 1.6, .4, 1) calc(var(--i) * .5s + .2s) backwards; }
+  .zahlung.is-in .zahl > * { animation: hoch-ein .7s cubic-bezier(.2, .9, .25, 1) calc(var(--i) * .5s + .25s) backwards; }
+}
+@keyframes hoch-ein { from { opacity: 0; transform: translateY(26px); } }
+@keyframes pop-ein { from { opacity: 0; transform: translateY(40px) scale(.93) rotate(var(--r, 0deg)); } }
+@keyframes wort-ein { from { opacity: 0; transform: translateY(.6em) rotate(6deg); } }
+@keyframes linie { from { transform: var(--von); } }
+@keyframes nr-ein { from { opacity: 0; transform: scale(.25); } }
+@media (max-width: 760px) { .schritte, .zahlung { --von: scaleY(0); } }
+@media print { .rev-an [data-rev], .rev-an [data-rev-gruppe] > *, .rev-an .sec__title .w { opacity: 1 !important; animation: none !important; } }

@@ -1,0 +1,119 @@
+/* Rot-Violett (11.12.2026, Nacht): die ganze Seite liegt auf einem Verlauf Rot → Magenta → Violett (Farben aus den Augen der Wolke).
+   Schrift und Zeichen direkt auf dem Verlauf sind weiß. Karten sind Milchglas: weiß, durchscheinend, unscharf, mit dunkler Schrift.
+   Diese Datei wird als letzte geladen. Zurück zur schwarzen Fassung: in main.css './dunkel.css' statt './verlauf.css' laden.
+   Kontrast: Weiß auf jeder Stelle des Verlaufs mindestens 6,7 : 1. Tinte auf dem Milchglas mindestens 9 : 1. */
+:root {
+  --v-rot: #B80F24; --v-magenta: #A8127A; --v-violett: #6D28D9;
+  --seite: linear-gradient(125deg, var(--v-rot) 0%, var(--v-magenta) 48%, var(--v-violett) 100%);
+  --verlauf: linear-gradient(115deg, #D4122A 0%, #C0178C 52%, #7C3AED 100%);     /* kleine Flächen: Punkte, Linien */
+  --akzent-text: #A3126F;                                                         /* Magenta als große Schrift auf Milchglas (mind. 3,8 : 1) */
+  --orange: var(--tinte); --rot-hell: #FFFFFF; --rot-dunkel: #000000;             /* „Akzent“ ist jetzt Tinte auf Glas und Weiß auf dem Verlauf */
+  --akzent-hell: #FFD3EC;
+  --glas: rgba(255, 255, 255, .7); --glas-rand: rgba(255, 255, 255, .75);
+  --auf-glas-leise: color-mix(in srgb, var(--tinte) 86%, var(--weiss));
+  --weiss-leise: color-mix(in srgb, var(--weiss) 90%, var(--v-magenta));
+  --linie-weiss: color-mix(in srgb, var(--weiss) 45%, transparent);
+}
+html { background: #8E1466; }
+body { background: transparent; color: var(--weiss); }
+/* Der Verlauf steht fest hinter allem (html::before). Darüber wandern zwei Lagen weicher Lichter gegeneinander: so schillert die Fläche
+   langsam zwischen Rot, Pink und Violett. Bewegt wird nur transform. Alle Lichtfarben sind so dunkel, dass Weiß darauf mind. 4,6 : 1 hat. */
+html::before, body::before, body::after { content: ''; position: fixed; z-index: -1; pointer-events: none; }
+html::before { left: 0; top: 0; width: 100vw; height: 100vh; height: 100lvh; background: var(--seite); }
+body::before, body::after { left: -30vmax; top: -30vmax; width: calc(100vw + 60vmax); height: calc(100vh + 60vmax); }
+body::before {
+  background:
+    radial-gradient(34% 30% at 24% 30%, rgba(147, 51, 234, .85), rgba(147, 51, 234, 0) 70%),
+    radial-gradient(30% 28% at 76% 66%, rgba(159, 18, 57, .8), rgba(159, 18, 57, 0) 70%),
+    radial-gradient(26% 24% at 60% 20%, rgba(192, 38, 211, .6), rgba(192, 38, 211, 0) 70%);
+}
+body::after {
+  background:
+    radial-gradient(30% 28% at 72% 30%, rgba(76, 29, 149, .7), rgba(76, 29, 149, 0) 70%),
+    radial-gradient(32% 30% at 28% 72%, rgba(192, 38, 211, .55), rgba(192, 38, 211, 0) 70%),
+    radial-gradient(24% 22% at 50% 50%, rgba(212, 18, 42, .5), rgba(212, 18, 42, 0) 70%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  body::before { animation: lichter-a 19s ease-in-out infinite alternate; will-change: transform; }
+  body::after { animation: lichter-b 27s ease-in-out infinite alternate; will-change: transform; }
+}
+@keyframes lichter-a { from { transform: translate3d(-11vmax, -6vmax, 0) rotate(-8deg) scale(1); } to { transform: translate3d(12vmax, 8vmax, 0) rotate(16deg) scale(1.18); } }
+@keyframes lichter-b { from { transform: translate3d(10vmax, 7vmax, 0) rotate(12deg) scale(1.15); } to { transform: translate3d(-12vmax, -8vmax, 0) rotate(-14deg) scale(1); } }
+
+:focus-visible { outline-color: var(--weiss); }
+.karte :focus-visible, .nav :focus-visible, .werk-frei :focus-visible { outline-color: var(--tinte); }
+.on-dunkel :focus-visible { outline-color: var(--akzent-hell); }
+
+/* ---------- Abschnitte, Start ---------- */
+.sec { border-top-color: color-mix(in srgb, var(--weiss) 26%, transparent); }
+.sec--flaeche, .hero, .nichtda { background: transparent; color: var(--weiss); }
+.sec__lead, .sec--flaeche .sec__lead { color: var(--weiss-leise); }
+.hero__cody, .hero__claim { color: var(--weiss); }
+.wolke, .flieger, .kontakt__mann { filter: drop-shadow(0 22px 34px rgba(40, 0, 50, .45)); }
+@media (prefers-reduced-motion: no-preference) { .intro-an .vorhang { background: var(--seite); } }
+@supports (animation-timeline: scroll()) { html::after { background: var(--weiss); } }
+
+/* ---------- Milchglas: Karten, Preise, Zahlung, Kassenzettel, Formular ---------- */
+.karte, .werk-frei, .sec--flaeche .karte.preis, .karte.gut__karte, .karte.gut__karte--nacht, .karte.preis--haupt {
+  background: rgba(255, 255, 255, .9); color: var(--tinte);
+  border: 1px solid var(--glas-rand);
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, .9), inset 0 -2px 4px rgba(23, 17, 15, .05), 0 22px 44px -24px rgba(40, 0, 50, .65);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .karte, .werk-frei, .sec--flaeche .karte.preis, .karte.gut__karte, .karte.gut__karte--nacht {
+    background: linear-gradient(135deg, rgba(255, 255, 255, .78) 0%, rgba(255, 255, 255, .66) 55%, rgba(255, 255, 255, .74) 100%);
+    -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5);
+  }
+}
+/* die Hauptkarte (Website) ist fast deckend weiß und hebt sich so ab */
+.karte.preis--haupt, .sec--flaeche .karte.preis--haupt { background: rgba(255, 255, 255, .95); border-color: var(--weiss); box-shadow: inset 0 1.5px 1px #fff, 0 30px 54px -22px rgba(40, 0, 50, .8); }
+.preis--haupt .preis__zahl, .preis--pflege .preis__name, .preis--pflege .preis__zahl { color: var(--akzent-text); }
+.preis__fuer, .preis--haupt .preis__fuer, .kassa small, .notiz__klein, .zahl span { color: var(--auf-glas-leise); }
+.haken li::before, .preis--haupt .haken li::before, .gut__karte--nacht .haken li::before { background: var(--verlauf); }
+.preis--haupt .btn--weiss { background: var(--tinte); color: var(--weiss); border-color: var(--tinte); }
+@media (hover: hover) { .preis--haupt .btn--weiss:hover { background: var(--akzent-text); border-color: var(--akzent-text); color: var(--weiss); } }
+.preis__wolke { filter: drop-shadow(0 8px 12px rgba(40, 0, 50, .35)); }
+.werk__bild { background: rgba(255, 255, 255, .5); border-bottom-color: color-mix(in srgb, var(--tinte) 12%, transparent); }
+.zahlung::before { background: color-mix(in srgb, var(--tinte) 14%, transparent); }
+.zahlung::after { background: var(--verlauf); }
+.zahl::before { background: var(--weiss); border-color: #D4122A; }
+.zahl:nth-child(2)::before { border-color: #CB1560; }
+.zahl:nth-child(3)::before { border-color: #B01FA6; }
+.zahl:last-child::before { background: #7C3AED; border-color: #7C3AED; }
+
+/* ---------- direkt auf dem Verlauf: Weiß ist der Akzent ---------- */
+.probleme { border-bottom-color: var(--linie-weiss); }
+.problem { border-top-color: var(--linie-weiss); }
+.problem::before { background: var(--weiss); }
+.problem::after { opacity: .85; }
+.problem__p { opacity: .92; }
+.problem__i { background: var(--weiss); color: var(--akzent-text); }
+.problem__tag { background: var(--weiss); color: var(--tinte); }
+@media (hover: hover) {
+  .problem:hover { color: var(--tinte); }
+  .problem:hover .problem__i { background: var(--tinte); color: var(--weiss); }
+  .problem:hover .problem__tag { background: var(--tinte); color: var(--weiss); }
+}
+.vier__frage { color: var(--weiss-leise); }
+.vier__frage a { color: var(--weiss); }
+.schritt::before { background: var(--linie-weiss); }
+.schritt__nr { background: var(--weiss); color: var(--tinte); }
+.schritt__ziel { background: var(--weiss); color: var(--tinte); border-color: var(--weiss); }
+.kontakt__wer { border-color: var(--linie-weiss); }
+.kontakt__knoepfe .btn--akzent, .nichtda .btn--akzent { background: var(--weiss); color: var(--tinte); border-color: var(--weiss); }
+@media (hover: hover) {
+  .kontakt__knoepfe .btn--akzent:hover, .nichtda .btn--akzent:hover { background: var(--tinte); color: var(--weiss); border-color: var(--weiss); }
+}
+.nichtda__nr { background: var(--weiss); color: var(--tinte); }
+
+/* ---------- Instagram-Fläche: violett, weiße Schrift (beginnt als weißes Quadrat) ---------- */
+.griff { --beige: #6D28D9; --tinte: #FFFFFF; color: #FFFFFF; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .55); }
+.griff__icon { stroke: #FFFFFF; }
+.griff__icon circle:last-of-type { fill: #FFFFFF; }
+@media (hover: hover) { .griff:hover { background: #7C3AED; } }
+
+/* ---------- die Spur hinter der fallenden Wolke (main.js) ---------- */
+.spur {
+  position: fixed; left: 0; top: 0; z-index: 1; display: block; max-width: none; height: auto; pointer-events: none; opacity: 0;
+  transform-origin: 50% 50%; will-change: transform, opacity; filter: blur(9px) saturate(1.5);
+}
