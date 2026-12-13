@@ -1,6 +1,6 @@
 # open cody
 
-Website von Lazar Guskic (Webdesign für kleine Betriebe in Wien), live unter https://guskicstudio.vercel.app
+Website von Lazar Guskic (Webdesign für kleine Betriebe in Wien), live unter https://opencody.at (Domain bei INWX, gehostet bei Vercel; die alte Adresse guskicstudio.vercel.app leitet weiter)
 
 Alle Texte, Bilder und der Code sind eigene Arbeit. Die Seite ist bewusst klein gehalten: reines HTML, CSS und etwa 9 KB JavaScript, ohne Tracking und ohne Cookies.
 
