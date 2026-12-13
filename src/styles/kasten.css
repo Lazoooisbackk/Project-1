@@ -111,9 +111,6 @@
   .preis__bald { position: static; order: -1; align-self: flex-start; }
 }
 
-/* Notiz: Knopf für eine weitere Notiz unter dem Dank */
-.notiz .notiz__danke .btn { grid-area: auto; justify-self: start; margin-top: 12px; }
-.notiz.ist-danke { display: block; }   /* kein leeres Raster unter dem Dank */
 
 /* ---------- Anrufzeiten ---------- */
 .kontakt__zeiten { display: inline-block; max-width: 100%; margin-top: 18px; padding: 12px 18px; border-radius: 18px; background: #6D28D9; color: #FFFFFF; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .55); font-size: .98rem; line-height: 1.45; }   /* Lila wie der Instagram-Knopf, runde Ecken */

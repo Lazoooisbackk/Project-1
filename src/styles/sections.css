@@ -114,7 +114,6 @@
 }
 .kontakt__form { grid-area: form; position: relative; }
 .notiz { display: grid; gap: 16px; padding: clamp(22px, 2.6vw, 30px); }
-.notiz__danke { grid-column: 1 / -1; }
 .notiz__titel { font-weight: 800; font-size: 1.6rem; line-height: 1.1; letter-spacing: -.025em; }
 .feld label { display: block; margin-bottom: 6px; font-weight: 700; }
 .feld input, .feld textarea {
@@ -123,35 +122,45 @@
 }
 .feld textarea { resize: vertical; min-height: 116px; }
 .feld input:focus-visible, .feld textarea:focus-visible { outline: 3px solid var(--dunkel); outline-offset: 2px; border-radius: 12px; }
-.feld.is-falsch input, .feld.is-falsch textarea { border-color: var(--fehler); box-shadow: inset 0 0 0 1px var(--fehler); }
-.feld__hinweis { position: relative; margin-top: 8px; padding-left: 20px; font-size: .95rem; font-weight: 700; }
-.feld__hinweis::before { content: ''; position: absolute; left: 0; top: .38em; width: 10px; height: 10px; border-radius: 50%; background: var(--fehler); }
-.feld--leer { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .notiz .btn { justify-self: start; }
+.notiz__voll { margin-top: 8px; font-size: .95rem; font-weight: 700; }
+.notiz__voll:empty { display: none; }
+.notiz__hinweis { font-weight: 500; }
+/* Adresse zum Kopieren, falls sich kein E-Mail-Programm öffnet */
+.notiz__direkt { display: grid; gap: 8px; justify-items: start; padding-top: 16px; border-top: 1.5px solid var(--strich); }
+.notiz__adresse { font-weight: 800; font-size: clamp(1rem, 4.9vw, 1.2rem); line-height: 1.25; letter-spacing: -.015em; overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
 .notiz__klein { font-size: .92rem; color: var(--leise); }
 .notiz__status { font-weight: 700; }
 .notiz__status:empty { display: none; }
-.notiz__danke { display: grid; gap: 8px; padding: 6px 0; }
-.notiz__danke b { font-weight: 800; font-size: 1.6rem; line-height: 1.1; letter-spacing: -.025em; }
+/* Danach: kommt man vom E-Mail-Programm zurück, zeigt die Karte nur noch den Dank */
+.notiz__danach { display: grid; gap: 12px; justify-items: start; }
+.notiz__danach[hidden] { display: none; }
+.notiz__danke { font-weight: 800; font-size: 1.35rem; line-height: 1.15; letter-spacing: -.02em; }
+.notiz__danke:focus { outline: none; }
+.notiz.ist-danach > .feld, .notiz.ist-danach > .btn, .notiz.ist-danach > .notiz__hinweis, .notiz.ist-danach > .notiz__direkt { display: none; }
 .kontakt__ohnejs { display: none; font-size: 1.5rem; font-weight: 600; }
 html:not(.js) .notiz { display: none; }
 html:not(.js) .kontakt__ohnejs { display: block; }
 
-/* breite Karte: links der Text, rechts Adresse und Knopf */
+/* breite Karte: links schreiben und senden, rechts hinter einer Linie die Adresse zum Kopieren */
 @media (min-width: 900px) {
   .notiz {
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); column-gap: clamp(24px, 3vw, 40px); align-items: start;
-    grid-template-areas: 'titel titel' 'text mail' 'text knopf' 'text klein' 'status status';
-    grid-template-rows: auto auto auto 1fr auto;
+    grid-template-areas: 'titel titel' 'text direkt' 'knopf direkt' 'hinweis direkt' 'klein klein';
     padding: 30px 34px 32px;
   }
   .notiz__titel { grid-area: titel; }
-  .feld--text { grid-area: text; display: flex; flex-direction: column; align-self: stretch; }
-  .feld--text textarea { flex: 1 1 auto; min-height: 150px; }
-  .feld--mail { grid-area: mail; }
-  .notiz .btn { grid-area: knopf; }
+  .feld--text { grid-area: text; }
+  .feld--text textarea { min-height: 170px; }
+  .notiz > .btn { grid-area: knopf; }
+  .notiz__hinweis { grid-area: hinweis; }
+  .notiz__direkt {
+    grid-area: direkt; align-self: stretch; align-content: start;
+    padding: 0 0 0 clamp(24px, 3vw, 40px); border-top: 0; border-left: 1.5px solid var(--strich);
+  }
   .notiz__klein { grid-area: klein; }
-  .notiz__status { grid-area: status; }
+  .notiz__danach { grid-area: danach; }
+  .notiz.ist-danach { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'titel' 'danach' 'klein'; }
 }
 
 /* ========== Fuß: Schwarz, rote Überschriften ========== */

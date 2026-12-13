@@ -23,7 +23,7 @@ Ein Push auf `main` baut die Seite auf Vercel (Hosting).
 | --- | --- |
 | `index.html` | Startseite mit allen sichtbaren Texten |
 | `impressum.html`, `datenschutz.html`, `404.html` | Unterseiten |
-| `src/main.js` | alle Bewegungen und das Kontaktformular |
+| `src/main.js` | alle Bewegungen und die Notiz im Abschnitt Kontakt |
 | `src/styles/` | Design: `main.css` lädt die anderen Dateien in fester Reihenfolge; `dunkel.css` ist eine schwarze Alternative und wird nicht geladen |
 | `public/` | Bilder, Schriften, `boot.js`, `robots.txt`, `sitemap.xml`, `llms.txt`, `.well-known/security.txt` |
 | `vercel.json` | Sicherheits-Header (CSP, HSTS), Weiterleitungen, Cache-Regeln |
@@ -31,5 +31,5 @@ Ein Push auf `main` baut die Seite auf Vercel (Hosting).
 
 ## Hinweise
 
-- Das Kontaktformular sendet über Web3Forms an eine Gmail-Adresse. Der Zugangsschlüssel im Code ist dafür öffentlich vorgesehen.
+- Die Notiz im Abschnitt Kontakt sendet über keinen Dienst: Der Knopf „Als E-Mail senden“ öffnet das E-Mail-Programm des Besuchers (mailto-Link), darunter steht die Adresse zum Kopieren.
 - Ändert sich ein Bild unter `public/figuren/` oder `public/works/`, bekommt die Datei einen neuen Namen, weil Browser sie sieben Tage zwischenspeichern.
