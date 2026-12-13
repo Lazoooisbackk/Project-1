@@ -279,13 +279,20 @@
             <textarea id="n-text" rows="4" maxlength="1000" autocomplete="off"></textarea>
             <p class="notiz__voll" role="status" data-voll></p>
           </div>
-          <a class="btn btn--akzent" href="mailto:guskic.studio@gmail.com?subject=Notiz%20zur%20Website" data-senden>Als E-Mail senden</a>
+          <a class="btn btn--akzent" href="mailto:guskic.studio@gmail.com?subject=Notiz%3A%20Kundenwunsch" data-senden>Als E-Mail senden</a>
           <p class="notiz__hinweis">Ihr E-Mail-Programm öffnet sich, Ihr Text steht schon drin. Dort drücken Sie auf „Senden“.</p>
           <div class="notiz__direkt">
-            <p>Öffnet sich nichts? Dann schreiben Sie an:</p>
+            <p>Öffnet sich nichts? Dann schreiben Sie mir selbst eine E-Mail an diese Adresse:</p>
             <p class="notiz__adresse" data-adresse>guskic.studio@gmail.com</p>
-            <button class="btn btn--klein" type="button" data-kopieren>Adresse kopieren</button>
+            <button class="btn btn--klein" type="button" data-kopieren>E-Mail-Adresse kopieren</button>
             <p class="notiz__status" role="status" data-status></p>
+          </div>
+          <!-- Erscheint, wenn der Besucher nach dem Öffnen des E-Mail-Programms zur Seite zurückkommt. Die Seite kann nicht wissen, ob wirklich gesendet wurde: darum steht hier „Danke“ und kein „gesendet“. -->
+          <div class="notiz__danach" data-danach hidden>
+            <p class="notiz__danke" data-danke tabindex="-1">Danke für Ihre Notiz.</p>
+            <p>Wenn Sie in Ihrem E-Mail-Programm auf „Senden“ gedrückt haben, ist sie unterwegs zu mir.</p>
+            <button class="btn btn--akzent" type="button" data-neu>Noch eine Notiz schreiben</button>
+            <button class="btn btn--klein" type="button" data-zurueck>Nicht gesendet? Text zurückholen</button>
           </div>
           <p class="notiz__klein">Die E-Mail geht direkt von Ihnen an mich, ohne Dienst dazwischen. Mehr in der <a class="link" href="datenschutz.html">Datenschutzerklärung</a>.</p>
         </div>
