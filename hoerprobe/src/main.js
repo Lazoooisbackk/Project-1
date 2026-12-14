@@ -7,8 +7,8 @@ import { TEIL_INFO } from './teile.js';
 
 if (config.demo) document.querySelectorAll('[data-demo]').forEach((e) => { e.hidden = false; });
 
-// Eingebettet (iframe auf der Website der Werkstatt): ohne Kopf, Höhe an die Seite melden
-const eingebettet = window.self !== window.top || new URLSearchParams(location.search).has('einbettung');
+// Eingebettet über einbetten.js (?einbettung): ohne Kopf, Höhe an die Seite melden
+const eingebettet = new URLSearchParams(location.search).has('einbettung');
 if (eingebettet) {
   document.documentElement.classList.add('eingebettet');
   let zuletzt = 0;
