@@ -1,0 +1,25 @@
+{
+  "name": "hoerprobe",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Hörprobe – Geräusch-Check für Kfz-Werkstätten",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js",
+    "pruefen": "node scripts/pruefen.mjs",
+    "beispiele": "node scripts/beispiele.mjs",
+    "vercel": "node scripts/vercel.mjs"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^7.1.7"
+  }
+}
