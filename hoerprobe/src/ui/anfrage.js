@@ -74,7 +74,7 @@ export function erstelleAnfrage(knoten) {
         el('dt', { text: 'Einschätzung' }), el('dd', { text: zusammenfassung(e) }),
         el('dt', { text: 'Wann' }), el('dd', { text: a.wann }),
         el('dt', { text: 'Klang' }), el('dd', { text: a.klang }),
-        el('dt', { text: 'Aufnahme' }), el('dd', {}, `${zeit(aktuell.daten.dauer)} min, `, speichern),
+        el('dt', { text: 'Aufnahme' }), el('dd', {}, el('span', { text: `${zeit(aktuell.daten.dauer)} min` }), el('br'), speichern),
         preis ? [el('dt', { text: 'Richtwert' }), el('dd', { text: preis + (config.demo ? ' (Beispielpreis)' : '') })] : null),
       Array.isArray(config.anfrage && config.anfrage.ablauf) && config.anfrage.ablauf.length
         ? [el('h3', { class: 'karte__titel karte__titel--klein', text: 'So geht es weiter' }),

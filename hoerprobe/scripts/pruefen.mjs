@@ -2,7 +2,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import roh from '../hoerprobe.config.js';
-import { kontrast, schriftAuf, nurZiffern } from '../src/config.js';
+import { kontrast, schriftAuf, nurZiffern, THEMEN } from '../src/config.js';
 import { vercelText } from './vercel.mjs';
 
 const TEILE = ['gleichlaufgelenk', 'radlager', 'bremsbelag', 'bremsscheibe', 'keilriemen', 'koppelstange'];
@@ -38,13 +38,18 @@ export function pruefe(cfg) {
   if (b.website && !istHttps(b.website)) fehler.push('betrieb.website muss mit https:// beginnen.');
 
   const akzent = cfg.farben && cfg.farben.akzent;
+  const themaName = (cfg.farben && cfg.farben.thema) || 'dunkel';
+  const thema = THEMEN[themaName];
+  if (!thema) fehler.push(`farben.thema muss 'dunkel' oder 'hell' sein, nicht „${themaName}“.`);
   if (!/^#[\da-f]{6}$/i.test(akzent || '')) fehler.push('farben.akzent muss eine Farbe wie #FF5A1F sein.');
-  else {
+  else if (thema) {
     const schrift = kontrast(akzent, schriftAuf(akzent));
     if (schrift < 4.5) fehler.push(`farben.akzent: Schrift auf Knöpfen ist schlecht lesbar (Kontrast ${schrift.toFixed(1)}:1, nötig 4,5:1).`);
-    const aufDunkel = kontrast(akzent, '#0D0B0A');
-    if (aufDunkel < 3) fehler.push(`farben.akzent ist auf dem dunklen Hintergrund kaum sichtbar (Kontrast ${aufDunkel.toFixed(1)}:1, nötig 3:1).`);
-    else if (aufDunkel < 4.5) hinweise.push(`farben.akzent: kleine Schrift in Akzentfarbe ist auf Dunkel knapp lesbar (${aufDunkel.toFixed(1)}:1). Eine hellere Variante wäre besser.`);
+    // Schrift in Akzentfarbe wird beim Bauen automatisch lesbar gemacht; hier geht es um Flächen und Rahmen
+    const flaeche = kontrast(akzent, thema.grund);
+    const text = `farben.akzent hebt sich kaum vom ${themaName === 'hell' ? 'hellen' : 'dunklen'} Hintergrund ab (Kontrast ${flaeche.toFixed(1)}:1)`;
+    if (flaeche < 2) fehler.push(`${text}.`);
+    else if (flaeche < 3) hinweise.push(`${text}. Rahmen und Markierungen wirken blass; eine kräftigere Variante wäre besser.`);
   }
 
   const a = cfg.anfrage || {};

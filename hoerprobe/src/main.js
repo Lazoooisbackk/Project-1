@@ -1,11 +1,10 @@
-import { config, farbenAnwenden } from './config.js';
+import { config } from './config.js';
 import { el, ruhig } from './ui/dom.js';
 import { erstelleWiedergabe } from './ui/wiedergabe.js';
 import { erstelleCheck } from './ui/chat.js';
 import { erstelleAnfrage } from './ui/anfrage.js';
 import { TEIL_INFO } from './teile.js';
 
-farbenAnwenden();
 if (config.demo) document.querySelectorAll('[data-demo]').forEach((e) => { e.hidden = false; });
 
 // Eingebettet (iframe auf der Website der Werkstatt): ohne Kopf, Höhe an die Seite melden

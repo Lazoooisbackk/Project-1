@@ -23,6 +23,8 @@ export default {
   farben: {
     // Knöpfe und das markierte Bauteil. Die Schriftfarbe darauf (hell oder dunkel) wird automatisch gewählt.
     akzent: '#FF5A1F',
+    // 'dunkel' oder 'hell'. Hell passt meist besser, wenn der Check in eine helle Website eingebettet wird.
+    thema: 'dunkel',
   },
 
   anfrage: {

@@ -41,8 +41,27 @@ export function schriftAuf(hex) {
   return kontrast(hex, '#FFFFFF') >= kontrast(hex, '#140C08') ? '#FFFFFF' : '#140C08';
 }
 
-export function farbenAnwenden(root = document.documentElement) {
-  const akzent = (roh.farben && roh.farben.akzent) || '#FF5A1F';
-  root.style.setProperty('--akzent', akzent);
-  root.style.setProperty('--akzent-text', schriftAuf(akzent));
+// Akzentfarbe als Schrift: so weit abdunkeln oder aufhellen, bis sie auf dem Hintergrund lesbar ist
+export function lesbar(farbe, hintergrund, ziel = 4.5) {
+  const rgb = (h) => h.replace('#', '').match(/../g).map((x) => parseInt(x, 16));
+  const hex = (c) => '#' + c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('').toUpperCase();
+  const richtung = kontrast(hintergrund, '#000000') > kontrast(hintergrund, '#FFFFFF') ? [0, 0, 0] : [255, 255, 255];
+  const a = rgb(farbe);
+  for (let t = 0; t <= 1.0001; t += 0.05) {
+    const c = hex(a.map((v, i) => v + (richtung[i] - v) * t));
+    if (kontrast(c, hintergrund) >= ziel) return c;
+  }
+  return hex(richtung);
+}
+
+export const THEMEN = {
+  dunkel: { klasse: 'thema-dunkel', grund: '#0D0B0A', karte: '#1D1A18' },
+  hell: { klasse: 'thema-hell', grund: '#F6F4F1', karte: '#F6F4F1' },
+};
+
+// CSS-Variablen für Akzent und Schrift, wird beim Bauen an main.css angehängt
+export function farbCss(cfg = roh) {
+  const akzent = (cfg.farben && cfg.farben.akzent) || '#FF5A1F';
+  const thema = THEMEN[(cfg.farben && cfg.farben.thema) || 'dunkel'] || THEMEN.dunkel;
+  return `:root, .${thema.klasse} { --akzent: ${akzent}; --akzent-text: ${schriftAuf(akzent)}; --akzent-schrift: ${lesbar(akzent, thema.karte)}; }\n`;
 }

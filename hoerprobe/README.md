@@ -32,7 +32,8 @@ Alles, was sich je Werkstatt ändert, steht in `hoerprobe.config.js`:
 |---|---|
 | `demo` | `true`: Beispiel-Geräusche, Hinweis „Demo“, Beispielpreise, `noindex`. Für die Werkstatt auf `false`. |
 | `betrieb` | Name, Ort, Adresse, Telefon, E-Mail, WhatsApp, Öffnungszeiten, Website, Impressum, Datenschutz |
-| `farben.akzent` | Akzentfarbe. Die Schrift darauf (hell/dunkel) wird automatisch gewählt. |
+| `farben.akzent` | Akzentfarbe. Die Schrift darauf (hell/dunkel) wird automatisch gewählt, Text in Akzentfarbe wird bei Bedarf abgedunkelt bzw. aufgehellt. |
+| `farben.thema` | `'dunkel'` oder `'hell'`. Für helle Websites der Werkstatt meist `'hell'`. |
 | `anfrage.endpunkt` | leer: Anfrage über E-Mail-Programm oder WhatsApp des Kunden. `'/api/anfrage'`: über den Server, mit Aufnahme im Anhang. |
 | `anfrage.ablauf` | Was nach der Anfrage passiert, in Sätzen der Werkstatt |
 | `preise` | Richtpreise je Bauteil in Euro inkl. MwSt. `[von, bis]` oder `null` |
