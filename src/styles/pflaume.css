@@ -1,0 +1,50 @@
+/* Fassung 3 (16.12.2026): gedämpfter Pflaumen-Verlauf, weißes Linien-Logo, Logo fliegt mit Echo-Spur. Aus seiner Cloud-Sitzung „wolke“.
+   Zurück: diese Zeile in main.css löschen reicht nur für den Flug; die Farben stehen in verlauf.css und kasten.css (Stand davor: Ordner v2). */
+html::before { background: #4A1740 url(/figuren/verlauf.jpg) center / cover no-repeat; }
+body::before { background: radial-gradient(34% 30% at 24% 30%, rgba(105, 36, 122, .38), transparent 70%), radial-gradient(30% 28% at 76% 66%, rgba(92, 20, 50, .38), transparent 70%); }
+body::after { background: radial-gradient(30% 28% at 72% 30%, rgba(48, 22, 88, .38), transparent 70%), radial-gradient(32% 30% at 28% 72%, rgba(112, 32, 110, .32), transparent 70%); }
+.wolke, .flieger, .kontakt__mann, .preis__wolke { filter: none; }
+.preis__wolke { padding: 8px; background: #4A1740; border-radius: 12px; box-sizing: border-box; object-fit: contain; }
+.flieger { aspect-ratio: 624 / 580; }
+.echo { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; opacity: 0; }
+.echo--0 { opacity: 1; --s: 1; }
+.echo--1 { --s: 0.965; }
+.echo--2 { --s: 0.930; }
+.echo--3 { --s: 0.895; }
+.echo--4 { --s: 0.860; }
+.echo--5 { --s: 0.825; }
+@media (prefers-reduced-motion: no-preference) {
+  .echo { animation: cody-flug 4s linear infinite; }
+  .echo--1 { opacity: 0.55; animation-delay: -3.8s; }
+  .echo--2 { opacity: 0.421; animation-delay: -3.6s; }
+  .echo--3 { opacity: 0.298; animation-delay: -3.4s; }
+  .echo--4 { opacity: 0.183; animation-delay: -3.2s; }
+  .echo--5 { opacity: 0.08; animation-delay: -3.0s; }
+}
+@keyframes cody-flug {
+  0.000% { transform: translate(0.00%, 0.00%) rotate(-12.00deg) scale(var(--s)); }
+  4.167% { transform: translate(6.22%, 6.03%) rotate(-11.59deg) scale(var(--s)); }
+  8.333% { transform: translate(12.02%, 10.45%) rotate(-10.39deg) scale(var(--s)); }
+  12.500% { transform: translate(17.00%, 12.07%) rotate(-8.49deg) scale(var(--s)); }
+  16.667% { transform: translate(20.82%, 10.45%) rotate(-6.00deg) scale(var(--s)); }
+  20.833% { transform: translate(23.22%, 6.03%) rotate(-3.11deg) scale(var(--s)); }
+  25.000% { transform: translate(24.04%, 0.00%) rotate(-0.00deg) scale(var(--s)); }
+  29.167% { transform: translate(23.22%, -6.04%) rotate(3.11deg) scale(var(--s)); }
+  33.333% { transform: translate(20.82%, -10.45%) rotate(6.00deg) scale(var(--s)); }
+  37.500% { transform: translate(17.00%, -12.07%) rotate(8.49deg) scale(var(--s)); }
+  41.667% { transform: translate(12.02%, -10.45%) rotate(10.39deg) scale(var(--s)); }
+  45.833% { transform: translate(6.22%, -6.04%) rotate(11.59deg) scale(var(--s)); }
+  50.000% { transform: translate(0.00%, -0.00%) rotate(12.00deg) scale(var(--s)); }
+  54.167% { transform: translate(-6.22%, 6.03%) rotate(11.59deg) scale(var(--s)); }
+  58.333% { transform: translate(-12.02%, 10.45%) rotate(10.39deg) scale(var(--s)); }
+  62.500% { transform: translate(-17.00%, 12.07%) rotate(8.49deg) scale(var(--s)); }
+  66.667% { transform: translate(-20.82%, 10.45%) rotate(6.00deg) scale(var(--s)); }
+  70.833% { transform: translate(-23.22%, 6.03%) rotate(3.11deg) scale(var(--s)); }
+  75.000% { transform: translate(-24.04%, 0.00%) rotate(0.00deg) scale(var(--s)); }
+  79.167% { transform: translate(-23.22%, -6.03%) rotate(-3.11deg) scale(var(--s)); }
+  83.333% { transform: translate(-20.82%, -10.45%) rotate(-6.00deg) scale(var(--s)); }
+  87.500% { transform: translate(-17.00%, -12.07%) rotate(-8.49deg) scale(var(--s)); }
+  91.667% { transform: translate(-12.02%, -10.45%) rotate(-10.39deg) scale(var(--s)); }
+  95.833% { transform: translate(-6.22%, -6.03%) rotate(-11.59deg) scale(var(--s)); }
+  100.000% { transform: translate(-0.00%, -0.00%) rotate(-12.00deg) scale(var(--s)); }
+}

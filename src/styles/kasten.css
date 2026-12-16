@@ -113,7 +113,7 @@
 
 
 /* ---------- Anrufzeiten ---------- */
-.kontakt__zeiten { display: inline-block; max-width: 100%; margin-top: 18px; padding: 12px 18px; border-radius: 18px; background: #6D28D9; color: #FFFFFF; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .55); font-size: .98rem; line-height: 1.45; }   /* Lila wie der Instagram-Knopf, runde Ecken */
+.kontakt__zeiten { display: inline-block; max-width: 100%; margin-top: 18px; padding: 12px 18px; border-radius: 18px; background: #5E2165; color: #FFFFFF; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .55); font-size: .98rem; line-height: 1.45; }   /* Lila wie der Instagram-Knopf, runde Ecken */
 .kontakt__zeiten b { font-weight: 800; }
 .fuss__zeiten { font-size: .86rem; opacity: .8; }
 
@@ -151,7 +151,7 @@
 .kasten--weiss .problem.problem--stern {
   --raus: 14px; overflow: hidden; color: #FFFFFF;
   margin-inline: calc(-1 * var(--raus)); padding-inline: calc(clamp(0px, 1.4vw, 18px) + var(--raus));
-  background: linear-gradient(115deg, #5B21B6 0%, #6D28D9 48%, #A21CAF 100%); background-size: 100% 100%;
+  background: linear-gradient(115deg, #46184F 0%, #5E2165 48%, #732062 100%); background-size: 100% 100%;
   box-shadow: 0 18px 34px -20px rgba(91, 33, 182, .9);
 }
 .rev-an .kasten--weiss .probleme:not(.is-in) .problem.problem--stern { background-size: 100% 100%; }
@@ -162,11 +162,11 @@
 }
 .kasten--weiss .problem.problem--stern::after { left: calc(clamp(0px, 1.4vw, 18px) + var(--raus)); color: #FFFFFF; }
 .kasten--weiss .problem.problem--stern .problem__p { opacity: 1; }
-.kasten--weiss .problem.problem--stern .problem__i { background: #FFFFFF; color: #5B21B6; }
+.kasten--weiss .problem.problem--stern .problem__i { background: #FFFFFF; color: #46184F; }
 .kasten--weiss .problem.problem--stern .problem__tag { background: #FFFFFF; color: var(--tinte); }
 @media (hover: hover) {
   .kasten--weiss .problem.problem--stern:hover::before { transform: translateX(-100%); }
-  .kasten--weiss .problem.problem--stern:hover .problem__i { background: #FFFFFF; color: #5B21B6; }
+  .kasten--weiss .problem.problem--stern:hover .problem__i { background: #FFFFFF; color: #46184F; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .kasten--weiss .problem.problem--stern::before { opacity: 1; animation: schimmer 3.6s cubic-bezier(.4, 0, .2, 1) infinite; }

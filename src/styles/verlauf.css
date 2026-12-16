@@ -3,10 +3,10 @@
    Diese Datei wird als letzte geladen. Zurück zur schwarzen Fassung: in main.css './dunkel.css' statt './verlauf.css' laden.
    Kontrast: Weiß auf jeder Stelle des Verlaufs mindestens 6,7 : 1. Tinte auf dem Milchglas mindestens 9 : 1. */
 :root {
-  --v-rot: #B80F24; --v-magenta: #A8127A; --v-violett: #6D28D9;
+  --v-rot: #4F1836; --v-magenta: #4A173E; --v-violett: #5E2165;
   --seite: linear-gradient(125deg, var(--v-rot) 0%, var(--v-magenta) 48%, var(--v-violett) 100%);
-  --verlauf: linear-gradient(115deg, #D4122A 0%, #C0178C 52%, #7C3AED 100%);     /* kleine Flächen: Punkte, Linien */
-  --akzent-text: #A3126F;                                                         /* Magenta als große Schrift auf Milchglas (mind. 3,8 : 1) */
+  --verlauf: linear-gradient(115deg, #7D1F45 0%, #6E2066 52%, #6F2A78 100%);     /* kleine Flächen: Punkte, Linien */
+  --akzent-text: #64195A;                                                         /* Magenta als große Schrift auf Milchglas (mind. 3,8 : 1) */
   --orange: var(--tinte); --rot-hell: #FFFFFF; --rot-dunkel: #000000;             /* „Akzent“ ist jetzt Tinte auf Glas und Weiß auf dem Verlauf */
   --akzent-hell: #FFD3EC;
   --glas: rgba(255, 255, 255, .7); --glas-rand: rgba(255, 255, 255, .75);
@@ -14,7 +14,7 @@
   --weiss-leise: color-mix(in srgb, var(--weiss) 90%, var(--v-magenta));
   --linie-weiss: color-mix(in srgb, var(--weiss) 45%, transparent);
 }
-html { background: #8E1466; }
+html { background: #4A1740; }
 body { background: transparent; color: var(--weiss); }
 /* Der Verlauf steht fest hinter allem (html::before). Darüber wandern zwei Lagen weicher Lichter gegeneinander: so schillert die Fläche
    langsam zwischen Rot, Pink und Violett. Bewegt wird nur transform. Alle Lichtfarben sind so dunkel, dass Weiß darauf mind. 4,6 : 1 hat. */
@@ -76,10 +76,10 @@ body::after {
 .werk__bild { background: rgba(255, 255, 255, .5); border-bottom-color: color-mix(in srgb, var(--tinte) 12%, transparent); }
 .zahlung::before { background: color-mix(in srgb, var(--tinte) 14%, transparent); }
 .zahlung::after { background: var(--verlauf); }
-.zahl::before { background: var(--weiss); border-color: #D4122A; }
-.zahl:nth-child(2)::before { border-color: #CB1560; }
-.zahl:nth-child(3)::before { border-color: #B01FA6; }
-.zahl:last-child::before { background: #7C3AED; border-color: #7C3AED; }
+.zahl::before { background: var(--weiss); border-color: #7D1F45; }
+.zahl:nth-child(2)::before { border-color: #77204F; }
+.zahl:nth-child(3)::before { border-color: #6B2274; }
+.zahl:last-child::before { background: #6F2A78; border-color: #6F2A78; }
 
 /* ---------- direkt auf dem Verlauf: Weiß ist der Akzent ---------- */
 .probleme { border-bottom-color: var(--linie-weiss); }
@@ -107,10 +107,10 @@ body::after {
 .nichtda__nr { background: var(--weiss); color: var(--tinte); }
 
 /* ---------- Instagram-Fläche: violett, weiße Schrift (beginnt als weißes Quadrat) ---------- */
-.griff { --beige: #6D28D9; --tinte: #FFFFFF; color: #FFFFFF; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .55); }
+.griff { --beige: #5E2165; --tinte: #FFFFFF; color: #FFFFFF; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .55); }
 .griff__icon { stroke: #FFFFFF; }
 .griff__icon circle:last-of-type { fill: #FFFFFF; }
-@media (hover: hover) { .griff:hover { background: #7C3AED; } }
+@media (hover: hover) { .griff:hover { background: #6F2A78; } }
 
 /* ---------- die Spur hinter der fallenden Wolke (main.js) ---------- */
 .spur {

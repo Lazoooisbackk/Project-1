@@ -31,10 +31,17 @@ const startBild = document.querySelector('[data-wolke-start] img');
 const zielBild = document.querySelector('[data-wolke-ziel]');
 if (startBild && zielBild && !ruhig) {
   const wurzel = document.documentElement;
-  const flug = startBild.cloneNode();
-  flug.className = 'flieger'; flug.removeAttribute('fetchpriority'); flug.setAttribute('aria-hidden', 'true');
+  const flug = document.createElement('div');
+  flug.className = 'flieger'; flug.setAttribute('aria-hidden', 'true');
+  /* fünf blasse Echos ziehen dem Logo nach (Bewegung: src/styles/pflaume.css), das Logo selbst liegt oben */
+  for (let i = 5; i >= 0; i--) {
+    const el = document.createElement('img');
+    el.src = i ? '/figuren/cody-echo.svg' : '/figuren/cody-linie.svg';
+    el.alt = ''; el.className = `echo echo--${i}`;
+    flug.append(el);
+  }
   /* Spur: zwei unscharfe Abbilder ziehen der Wolke im freien Flug nach (weiter hinten = blasser und träger) */
-  const spur = [[0.12, 190], [0.07, 380]].map(([o, zeit]) => {
+  const spur = [].map(([o, zeit]) => {
     const el = startBild.cloneNode();
     el.className = 'spur'; el.removeAttribute('fetchpriority'); el.setAttribute('aria-hidden', 'true');
     return { el, o, zeit, x: 0, y: 0, r: 0, k: 1, da: false, sicht: -1 };
