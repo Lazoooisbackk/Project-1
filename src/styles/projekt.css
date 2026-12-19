@@ -1,0 +1,149 @@
+/* ---------- Projekt-Abschnitt „Meine Arbeit“ – Vorschau 19.12.2026 (nur vorschau-arbeiten.html) ----------
+   Prinzip von Forty-Three (großes Projekt + kleine Info), eigen umgesetzt:
+   Beim Scrollen wird der Grund von Pflaume zu OUNJI-Creme, das Browser-Fenster richtet sich auf, ihre Website läuft darin durch,
+   ihr Instagram schiebt sich rechts herein, groß im Hintergrund „OUNJI“ in ihrem Lila. Gesteuert über --p (0 bis 1) aus src/projekt.js.
+   Ohne Skript oder bei „weniger Bewegung“: Endzustand, nichts klebt fest.
+   Lazars Wünsche 19.12.: Hintergrund-Wort voll in OUNJI-Lila, echtes Instagram-Logo, Info ohne Kasten, keine Adresse in der Fensterleiste. */
+
+.proj { --creme: #F6F4DA; --ounji: #816C93; --links: clamp(230px, 22vw, 340px); --p: 1; position: relative; }
+.js .proj[data-proj-an] { height: 320svh; }
+
+.proj__buehne { position: relative; min-height: 100svh; overflow: clip; display: grid; place-items: center; padding: calc(var(--nav-h) + 40px) var(--pad) 48px; }
+.js .proj[data-proj-an] .proj__buehne { position: sticky; top: 0; height: 100svh; padding: calc(var(--nav-h) + 28px) var(--pad) 28px; }
+
+/* Grund: von durchsichtig (Pflaume der Seite scheint durch) zu OUNJI-Creme */
+.proj__grund { position: absolute; inset: 0; z-index: 0; background: var(--creme); opacity: calc(min(1, var(--p) / .32)); }
+
+/* großes Wort im Hintergrund in OUNJI-Lila; die Box ist genau so breit wie das Wort (für das Foto darin) */
+.proj__riesig { position: absolute; z-index: 1; left: 50%; top: 52%; width: max-content; margin: 0; white-space: nowrap; pointer-events: none;
+  font: 600 clamp(150px, 33vw, 560px)/.8 var(--sans); letter-spacing: -.06em; color: var(--ounji);
+  /* erst steht OUNJI ganz da (Lazars Wunsch 19.12.); wenn Info und Kiesel links kommen, wandert es nach rechts aus der Text-Spalte */
+  --w: min(1, max(0, (var(--p) - .3) / .3));
+  --f: min(1, max(0, (var(--p) - .14) / .16));   /* Foto entwickelt sich in den Buchstaben */
+  transform: translate(-50%, -50%) translateX(calc(var(--w) * 20vw)); opacity: calc(min(1, max(0, (var(--p) - .12) / .25))); }
+/* Variante A (Lazars Wunsch 19.12.): echtes Foto von Andjelina scheint durch die Buchstaben.
+   ounji-riesig.webp ist genau auf die Buchstaben zugeschnitten (O: Gesicht mit Braue, U+N: Hand mit Ring, J+I: Ohrring und Haar);
+   Weiß im Foto ist durch OUNJI-Lila ersetzt, damit die Buchstaben ihre Form behalten. Beim Scrollen wird aus vollem Lila das Foto. */
+@supports ((background-clip: text) or (-webkit-background-clip: text)) and (color: color-mix(in srgb, red 50%, blue)) {
+  .proj__riesig { color: transparent;
+    background: linear-gradient(color-mix(in srgb, var(--ounji) calc((1 - var(--f)) * 100%), transparent), color-mix(in srgb, var(--ounji) calc((1 - var(--f)) * 100%), transparent)),
+                url(/works/ounji-riesig.webp) 0 0 / 100% 100% no-repeat, var(--ounji);
+    -webkit-background-clip: text; background-clip: text; }
+}
+
+/* Variante B (nur mit „?b“ in der Adresse): das echte Schwarz-Weiß-Foto vom Shooting füllt den ganzen Grund, in OUNJI-Creme und -Pflaume getönt.
+   Links ist nur die glatte Studiowand des Originals verlängert (keine KI). Das große Wort liegt wie gedruckt darüber (multiply), das Foto scheint durch. */
+.hg-b .proj__grund { background: var(--creme) url(/works/ounji-hintergrund-b.webp) right top / cover no-repeat; }
+.hg-b .proj__riesig { color: var(--ounji); background: none; -webkit-background-clip: border-box; background-clip: border-box; mix-blend-mode: multiply; }
+/* wenn die Insta-Karte kommt und ihr Gesicht verdeckt, tritt das Foto sanft zurück (Creme-Schleier bis 55 %), damit der Endzustand ruhig bleibt */
+.hg-b .proj__grund::after { content: ""; position: absolute; inset: 0; background: var(--creme); opacity: calc(min(1, max(0, (var(--p) - .5) / .3)) * .55); }
+
+/* Variante C (nur mit „?c“): OUNJIs eigenes Instagram-Foto (Hände mit der Geschenkbox, 04.11.2026) als ganzer Grund.
+   Die Box liegt links neben dem Fenster; alles im Original-Foto sind exakt die Original-Pixel, nur Vorhang und Arm rechts davon hat Higgsfield ergänzt.
+   Auf dem warmen, dunkleren Foto werden Titel und „Klick mich.“ cremefarben; das große Wort liegt als heller Druck darüber. */
+.hg-c .proj__grund { background: #5a2e16 url(/works/ounji-hintergrund-c.webp) left center / cover no-repeat; }
+.hg-c .proj__titel, .hg-c .proj__karte { --tinte: var(--creme); }
+.hg-c .proj__klick { --ounji: #D9CBE6; }
+.hg-c .proj__titel, .hg-c .proj__klick-text { text-shadow: 0 1px 18px rgba(40, 16, 4, .45); }
+.hg-c .proj__riesig { color: var(--creme); background: none; -webkit-background-clip: border-box; background-clip: border-box; mix-blend-mode: soft-light; }
+/* Am Ende (Kiesel, Fenster und Karte liegen drauf) dunkelt das Foto leicht ab, damit der Vordergrund klar steht. */
+.hg-c .proj__grund::after { content: ""; position: absolute; inset: 0; background: #1f0f07; opacity: calc(min(1, max(0, (var(--p) - .5) / .3)) * .32); }
+
+.proj__titel { position: absolute; z-index: 4; left: var(--pad); top: calc(var(--nav-h) + 28px); margin: 0;
+  font: 600 clamp(30px, 3.4vw, 52px)/1 var(--sans); letter-spacing: -.045em;
+  color: color-mix(in srgb, var(--tinte) calc(min(1, var(--p) / .3) * 100%), #fff); }
+
+/* Browser-Fenster mit ihrer Website, rechts von der Text-Spalte; nie höher als der Bildschirm erlaubt */
+.proj__fenster { position: relative; z-index: 2; justify-self: start; margin-left: var(--links);
+  width: min(50vw, 820px, calc((100svh - var(--nav-h) - 150px) * 1.6)); aspect-ratio: 16 / 10;
+  display: grid; grid-template-rows: auto 1fr; background: #fff; border-radius: 14px; overflow: hidden;
+  box-shadow: 0 2px 4px rgba(23, 17, 15, .08), 0 40px 90px -30px rgba(40, 20, 60, .55);
+  transform: perspective(1600px) translateY(calc((1 - min(1, var(--p) / .42)) * 14%)) rotateX(calc((1 - min(1, var(--p) / .42)) * 24deg)) scale(calc(.8 + min(1, var(--p) / .42) * .2));
+  transform-origin: 50% 100%; }
+.proj__leiste { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 14px; background: #EFEDE3; border-bottom: 1px solid rgba(23, 17, 15, .08); }
+/* Drei Knöpfe wie beim Mac (Lazars Wunsch 20.12.): rot, gelb, grün mit feinem dunklerem Rand */
+.proj__leiste i { width: 12px; height: 12px; border-radius: 50%; background: #FF5F57; box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .14); }
+.proj__leiste i:nth-child(2) { background: #FEBC2E; }
+.proj__leiste i:nth-child(3) { background: #28C840; }
+.proj__blick { position: relative; overflow: hidden; background: var(--creme); }
+.proj__seite { display: block; width: 100%; height: auto; will-change: transform; }
+
+/* Instagram-Karte (bis der echte Profil-Screenshot da ist: ihr Porträt) */
+.proj__insta { position: absolute; z-index: 3; right: max(var(--pad), 8vw); top: 50%; width: clamp(190px, 18vw, 270px); margin: 0;
+  display: block; color: inherit; text-decoration: none; border-radius: 20px; overflow: hidden; background: #fff;
+  box-shadow: 0 30px 70px -24px rgba(40, 20, 60, .55);
+  transform: translateY(-38%) translateX(calc((1 - min(1, max(0, (var(--p) - .28) / .3))) * 60vw)) rotate(calc(9deg - min(1, max(0, (var(--p) - .28) / .3)) * 12deg));
+  transition: box-shadow .3s; }
+.proj__insta img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.proj__insta:hover img { transform: scale(1.03); }
+.proj__insta-zeile { display: flex; align-items: center; gap: 10px; padding: 12px 14px; font: 600 14px/1.2 var(--sans); color: var(--tinte); }
+.proj__ig { width: 24px; height: 24px; flex: none; }
+.proj__insta-zeile span { margin-left: auto; font-size: 18px; transition: transform .25s; }
+.proj__insta:hover .proj__insta-zeile span { transform: translate(2px, -2px); }
+
+/* „Klick mich.“ unten links (20.12.): führt zu ounji.at. Ruhezustand dünn (400), unter dem Mauszeiger fett (800), gehoben und lila.
+   Jeder Buchstabe hat eine feste Breite (in projekt.js gemessen bei 800), darum wackeln die Nachbarn nicht, wenn einer fetter wird. */
+.proj__karte { position: absolute; z-index: 4; left: var(--pad); bottom: clamp(20px, 5svh, 48px); max-width: min(300px, calc(var(--links) - 20px));
+  display: inline-flex; align-items: flex-start; gap: 6px; min-height: 44px; padding: 10px 0 4px; color: var(--tinte); text-decoration: none;
+  opacity: calc(min(1, max(0, (var(--p) - .58) / .14))); transform: translateY(calc((1 - min(1, max(0, (var(--p) - .58) / .14))) * 24px)); }   /* erst, wenn OUNJI aus der Spalte ist */
+.proj__klick-text { font: 400 clamp(30px, 3vw, 46px)/1 var(--sans); letter-spacing: -.035em; white-space: nowrap; }
+.proj__klick-text .bs { --l: 0; display: inline-block; text-align: center; font-weight: calc(400 + var(--l) * 400);
+  color: color-mix(in srgb, var(--ounji) calc(var(--l) * 100%), var(--tinte));
+  transform: translateY(calc(var(--l) * -.2em)) rotate(calc(var(--l) * -5deg)); transform-origin: 50% 90%; }
+.proj__klick-pfeil { font-size: clamp(18px, 1.6vw, 24px); line-height: 1; color: var(--ounji); opacity: 0; transform: translate(-8px, 8px); transition: opacity .3s, transform .3s cubic-bezier(.2, .8, .2, 1); }
+.proj__klick:hover .proj__klick-pfeil, .proj__klick:focus-visible .proj__klick-pfeil { opacity: 1; transform: none; }
+.proj__klick:focus-visible { outline: 2px solid var(--ounji); outline-offset: 6px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .proj__klick-text { font-weight: 700; }
+  .proj__klick:hover .proj__klick-text { color: var(--ounji); }
+}
+
+/* Tablet hochkant: Fenster mittig und breit, Info darunter */
+@media (min-width: 761px) and (orientation: portrait) {
+  .proj__fenster { justify-self: center; margin-left: 0; width: min(86vw, 900px); }
+  .proj__riesig { transform: translate(-50%, -50%); }
+}
+
+/* Handy */
+@media (max-width: 760px) {
+  .js .proj[data-proj-an] { height: 260svh; }
+  .proj__buehne, .js .proj[data-proj-an] .proj__buehne { place-items: start center; padding-top: calc(var(--nav-h) + 96px); }
+  .proj__fenster { justify-self: stretch; margin-left: 0; width: 100%; aspect-ratio: 4 / 5; max-height: calc(100svh - var(--nav-h) - 300px); border-radius: 12px; }
+  .proj__leiste { height: 26px; gap: 6px; padding: 0 11px; }
+  .proj__leiste i { width: 10px; height: 10px; }
+  .proj__riesig { top: 40%; transform: translate(-50%, -50%); }
+  .proj__insta { right: var(--pad); top: auto; bottom: clamp(176px, 24svh, 220px); width: 38vw; border-radius: 16px;
+    transform: translateX(calc((1 - min(1, max(0, (var(--p) - .28) / .3))) * 70vw)) rotate(calc(9deg - min(1, max(0, (var(--p) - .28) / .3)) * 13deg)); }
+  .proj__insta-zeile { padding: 9px 10px; font-size: 12px; gap: 6px; }
+  .proj__ig { width: 18px; height: 18px; }
+  .proj__karte { max-width: calc(100% - 2 * var(--pad) - min(26vw, 112px) - 18px); bottom: 18px; }   /* lässt rechts Platz für den Kiesel */
+  .proj__klick-text { font-size: clamp(26px, 8vw, 34px); }
+}
+/* Form in der linken Spalte (Lazars Wunsch 19.12.): die Wolke aus dem Logo, ohne Gesicht, im OUNJI-Lila.
+   Sie wächst beim Scrollen herein und dreht sich dabei leicht; nur transform, keine Dauer-Schleife. */
+/* Kiesel (19.12.): echtes Brauen-Foto in einer Kieselform. Form, Schärfe und Lupe kommen aus projekt.js; das CSS setzt nur Platz und Einblenden. Nichts dreht sich. */
+/* Größer (Lazars Wunsch 20.12.), gleiche Form: füllt die linke Spalte zwischen Titel und Projekt-Karte.
+   Breite: Spalte minus 28 px Abstand zum Fenster; Höhe: Bildschirm minus Titel, Karte und 2 × 26 px Luft. */
+/* 20.12. (2): breiter statt höher und ein Stück nach links in den Rand (halbe Randbreite), damit die ganze Braue Platz hat. */
+.proj__kiesel { position: absolute; z-index: 2; left: calc(var(--pad) * .5); top: calc(47.5% + 46px);   /* Mitte zwischen Titel und „Klick mich.“ */ display: block; pointer-events: none;
+  width: min(calc(var(--links) - 24px + var(--pad) * .5), 400px, (100svh - 332px - clamp(20px, 5svh, 48px)) * 1.116); height: auto; aspect-ratio: 480 / 430; overflow: visible;
+  --k: min(1, max(0, (var(--p) - .5) / .08));    /* erst, wenn OUNJI nach rechts weg ist */
+  opacity: calc(var(--k) * (1 - var(--zu, 0)));   /* --zu setzt projekt.js beim Ausgang */
+  transform: translateY(-50%) translateY(calc((1 - var(--k)) * 28px)); }
+@media (min-width: 761px) and (orientation: portrait) {
+  .proj__kiesel { left: auto; right: var(--pad); top: auto; bottom: clamp(20px, 5svh, 48px);
+    width: min(31vw, 270px, (50svh - 54px - 26.875vw - clamp(20px, 5svh, 48px)) * 1.116);   /* nur der Platz unter dem Fenster (Fenster-Unterkante = 50svh + halbe Kopfleiste + 26,875vw), 24 px Luft */ transform: translateY(calc((1 - var(--k)) * 28px)); }
+}
+@media (max-width: 760px) {
+  .proj__kiesel { left: auto; right: var(--pad); top: auto; bottom: 22px; width: min(26vw, 112px); transform: translateY(calc((1 - var(--k)) * 20px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proj { --p: 1 !important; }
+  .js .proj[data-proj-an] { height: auto; }
+  .js .proj[data-proj-an] .proj__buehne { position: relative; height: auto; min-height: 100svh; }
+}
+
+/* fliegende cody-Wolke (src/main.js) blendet über dem Projekt weich aus */
+.flieger { transition: filter .35s ease; }
+html.im-projekt .flieger { filter: opacity(0); }
