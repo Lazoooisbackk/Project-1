@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de-AT" data-intro>
+<html lang="de-AT" class="hg-c">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,7 +7,10 @@
 <link rel="icon" href="/favicon.png" type="image/png" sizes="256x256">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/src/styles/main.css">
+<link rel="stylesheet" href="/src/styles/projekt.css">
+<link rel="stylesheet" href="/src/styles/hero-himmel.css">
 <title>Webdesign Wien für lokale Betriebe – open cody</title>
 <!-- Die Preise stehen auch hier, in den Daten für Google weiter unten und in public/llms.txt. Ändert sich ein Preis, überall mitziehen. -->
 <meta name="description" content="Websites für Betriebe in Wien und Umgebung: Onepager ab 600 €, Entwurf in 5 Werktagen, fertig in 3 Wochen. Neue Seiten mit eigenem Code, Erstgespräch kostenlos.">
@@ -30,7 +33,10 @@
 {"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://opencody.at/#studio","name":"open cody","url":"https://opencody.at/","image":"https://opencody.at/og-start.jpg","logo":"https://opencody.at/favicon.png","description":"Webdesign für Betriebe in Wien und Umgebung: Onepager und Websites, neue Seiten mit eigenem Code, zuerst für das Handy gebaut.","telephone":"+43 676 491 61 44","contactPoint":{"@type":"ContactPoint","telephone":"+43 676 491 61 44","contactType":"customer service","availableLanguage":["de"],"hoursAvailable":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"16:30","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"14:00","closes":"18:00"}]},"email":"guskic.studio@gmail.com","priceRange":"ab 600 €","founder":{"@type":"Person","name":"Lazar Guskic"},"address":{"@type":"PostalAddress","addressCountry":"AT"},"areaServed":[{"@type":"City","name":"Wien"},{"@type":"State","name":"Niederösterreich"}],"knowsAbout":["Webdesign","Onepager","Websites für lokale Betriebe"],"makesOffer":[{"@type":"Offer","name":"Onepager","description":"Start, Leistungen und Kontakt auf einer Seite","priceSpecification":{"@type":"PriceSpecification","minPrice":600,"priceCurrency":"EUR"}},{"@type":"Offer","name":"Website","description":"Mehrere Seiten, bis zu sechs Unterseiten","priceSpecification":{"@type":"PriceSpecification","minPrice":950,"priceCurrency":"EUR"}}],"sameAs":["https://www.instagram.com/l.guskic/"]}
 </script>
 <script src="/boot.js"></script>
+<!-- „Meine Arbeit“: Variante C = OUNJIs Foto mit der Geschenkbox als Hintergrund (class="hg-c" oben am <html>, Lazars Wahl 19.12.2026).
+     Ohne die Klasse zeigt projekt.css Variante A (Foto in den OUNJI-Buchstaben), mit class="hg-b" Variante B. -->
 <script type="module" src="/src/main.js"></script>
+<script type="module" src="/src/projekt.js"></script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -63,14 +69,19 @@
 <main id="inhalt">
 
   <!-- ========== Start ========== -->
-  <section class="hero" id="top" aria-labelledby="hero-title">
+  <!-- Start „über den Wolken“ (seit 19.12.2026 ; src/styles/hero-himmel.css). Foto: Higgsfield, Wolkendecke zur blauen Stunde, DC Tower in Blender gebaut und mit Higgsfield fotoecht gemacht. -->
+  <section class="hero hero--himmel" id="top" aria-labelledby="hero-title">
+    <div class="himmel" aria-hidden="true">
+      <picture>
+        <source media="(max-aspect-ratio: 4/5)" srcset="/hero/himmel-hoch.webp" type="image/webp">
+        <img class="himmel__bild" src="/hero/himmel.webp" srcset="/hero/himmel-1920.webp 1920w, /hero/himmel.webp 3200w" sizes="100vw" width="3200" height="1800" alt="" fetchpriority="high">
+      </picture>
+      <div class="himmel__weich"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
     <div class="hero__in">
-      <!-- Das Logo: nur Schmuck. Mit Skript fällt es beim Scrollen im Hintergrund mit (src/main.js, Abschnitt 2) -->
-      <div class="hero__wolke" data-wolke-start>
-        <img class="wolke" src="/figuren/cody-linie.svg" width="624" height="580" alt="" fetchpriority="high">
-      </div>
       <h1 class="hero__title" id="hero-title">
-        <span class="hero__brand" aria-hidden="true"><span class="hero__cody">cody</span></span>
+        <!-- Die Wolke vor dem Namen ist nur Schmuck und steht still (seit 19.12. kein Flug mehr: ohne data-wolke-start bleibt src/main.js Abschnitt 2 aus) -->
+        <span class="marke" aria-hidden="true"><span class="marke__wolke"><img class="wolke" src="/figuren/cody-linie-duenn.svg" width="624" height="580" alt=""></span><span class="marke__text"><span class="marke__open">Open</span><span class="marke__cody">CODY</span></span></span>
         <span class="sr-only">open cody: </span>
         <span class="hero__claim">Websites für Betriebe in Wien.</span>
       </h1>
@@ -96,42 +107,38 @@
   </section>
 
   <!-- ========== Arbeiten ========== -->
-  <section class="sec sec--flaeche" id="arbeiten" aria-labelledby="h-arbeiten">
-    <div class="wrap">
-      <div class="sec__kopf">
-        <h2 class="sec__title" id="h-arbeiten">Meine Arbeiten.</h2>
+  <!-- Seit 19.12.2026: Projekt im Stil „großes Projekt + weiße Karte“, eigene Bewegung (src/styles/projekt.css, src/projekt.js) -->
+  <section class="proj" id="arbeiten" aria-labelledby="h-arbeiten" data-proj>
+    <div class="proj__buehne">
+      <div class="proj__grund" aria-hidden="true"></div>
+      <p class="proj__riesig" aria-hidden="true">OUNJI</p>
+      <!-- Kiesel (19.12.2026): echte Brauen-Nahaufnahme aus OUNJIs eigener Seite (Vorher-Nachher 2, „nachher“, grünes Auge; 19.12. auf Lazars Wunsch: Rand mit Higgsfield-Outpaint erweitert, damit das Bild weniger nah wirkt. Alles innerhalb des Original-Fotos sind exakt die Original-Pixel, nur der Rand rundherum ist ergänzt). OUNJI (Andjelina, Lazars Schwester) hat am 19.12.2026 alles erlaubt.
+           Beim Scrollen öffnet sich die Maske von einem schmalen Schlitz genau über der Braue zum Kiesel (projekt.js). Ohne JS oder bei „weniger Bewegung“: gleich der fertige Kiesel. -->
+      <svg class="proj__kiesel" viewBox="0 0 480 430" width="480" height="430" aria-hidden="true" focusable="false">
+        <defs><clipPath id="kiesel-maske"><path class="proj__kiesel-pfad" d="M285.5 11.8 C399.4 13.6 470 119.2 467.7 217.7 C465.4 334.1 331.1 420 194.5 418.2 C80.6 416.4 10 325.1 12.3 208.7 C14.6 92.4 160.3 10 285.5 11.8 Z"/></clipPath></defs>
+        <g clip-path="url(#kiesel-maske)">
+          <rect width="480" height="430" fill="#d9b6a3"/>
+          <image class="proj__kiesel-bild" href="/works/ounji-braue.webp" x="-10" y="-10" width="500" height="450" preserveAspectRatio="xMidYMid slice"/>
+          <rect class="proj__kiesel-ton" x="-10" y="-10" width="500" height="450" fill="#816C93" opacity="0"/>
+        </g>
+      </svg>
+      <h2 class="proj__titel" id="h-arbeiten">Meine Arbeit.</h2>
+
+      <div class="proj__fenster" aria-hidden="true">
+        <div class="proj__leiste"><i></i><i></i><i></i></div>
+        <div class="proj__blick"><picture><source media="(max-width: 760px)" srcset="/works/ounji-seite-handy.webp" width="600" height="7317"><img class="proj__seite" src="/works/ounji-seite.webp" width="1440" height="3720" alt="" decoding="async"></picture></div>
       </div>
 
-      <ul class="werke" data-rev-gruppe>
-        <li class="karte werk">
-          <div class="werk__bild" aria-hidden="true">
-            <span class="werk__desk"><img src="/works/ounji-desk.webp" width="960" height="600" alt="" loading="lazy"></span>
-            <span class="werk__handy"><img src="/works/ounji-handy.webp" width="360" height="700" alt="" loading="lazy"></span>
-          </div>
-          <div class="werk__text">
-            <h3 class="werk__name">OUNJI <span class="werk__art">Brows &amp; Lashes</span></h3>
-            <a class="link" href="https://www.ounji.at/" target="_blank" rel="noopener">Seite ansehen<span class="sr-only">: OUNJI (öffnet in einem neuen Tab)</span></a>
-          </div>
-        </li>
+      <a class="proj__insta" href="https://www.instagram.com/by.ounji" target="_blank" rel="noopener">
+        <img src="/works/ounji-insta.webp" width="414" height="621" alt="Andjelina Antic von OUNJI in ihrem Studio" loading="lazy">
+        <span class="proj__insta-zeile"><svg class="proj__ig" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><radialGradient id="ig-farbe" cx="28%" cy="104%" r="135%"><stop offset="0" stop-color="#FFDD7A"/><stop offset=".22" stop-color="#FCAF45"/><stop offset=".45" stop-color="#F2483B"/><stop offset=".7" stop-color="#C9259C"/><stop offset="1" stop-color="#4F5BD5"/></radialGradient></defs><rect width="24" height="24" rx="6.5" fill="url(#ig-farbe)"/><rect x="5" y="5" width="14" height="14" rx="4.2" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="16.3" cy="7.7" r="1.05" fill="#fff"/></svg>@by.ounji<span aria-hidden="true">↗</span><span class="sr-only"> (Instagram, öffnet in einem neuen Tab)</span></span>
+      </a>
 
-        <li class="karte werk">
-          <div class="werk__bild" aria-hidden="true">
-            <span class="werk__desk"><img src="/works/sahan-desk.webp" width="960" height="600" alt="" loading="lazy"></span>
-            <span class="werk__handy"><img src="/works/sahan-handy.webp" width="360" height="700" alt="" loading="lazy"></span>
-          </div>
-          <div class="werk__text">
-            <h3 class="werk__name">Fleischerei</h3>
-            <a class="link" href="https://fleischerei-sahan.vercel.app/" target="_blank" rel="noopener">Seite ansehen<span class="sr-only">: Fleischerei (öffnet in einem neuen Tab)</span></a>
-          </div>
-        </li>
-
-        <li class="werk-frei">
-          <div>
-            <h3 class="werk-frei__titel">Als Nächstes: Ihr Betrieb.</h3>
-          </div>
-          <a class="btn btn--akzent" href="#kontakt">Gespräch vereinbaren</a>
-        </li>
-      </ul>
+      <!-- „Klick mich.“ (Lazars Wunsch 19.12.): ersetzt die Info-Karte. Live-Effekt „Brauen-Lifting“ aus projekt.js:
+           Buchstaben nahe am Mauszeiger werden fetter, heben sich und färben sich OUNJI-Lila, wie Härchen unter dem Bürstchen. -->
+      <a class="proj__karte proj__klick" href="https://www.ounji.at/" target="_blank" rel="noopener" aria-label="Klick mich: OUNJI-Website ansehen, ounji.at (öffnet in einem neuen Tab)">
+        <span class="proj__klick-text" aria-hidden="true">Klick mich.</span><span class="proj__klick-pfeil" aria-hidden="true">↗</span>
+      </a>
     </div>
   </section>
 
@@ -153,7 +160,7 @@
         </li>
 
         <li class="karte preis preis--haupt">
-          <img class="preis__wolke" src="/figuren/cody-linie.svg" width="156" height="145" alt="" loading="lazy">
+          <img class="preis__wolke" src="/figuren/cody-linie-duenn.svg" width="156" height="145" alt="" loading="lazy">
           <h3 class="preis__name">Website</h3>
           <p class="preis__zahl">ab <span data-zahl="950">950</span>&nbsp;€</p>
           <p class="preis__fuer">Mehrere Seiten für Betriebe, die mehr zeigen wollen.</p>
@@ -268,7 +275,7 @@
         <p class="kontakt__wer">Sie schreiben direkt mit mir, Lazar Guskic. Ich entwickle, prüfe und verantworte jede Seite selbst.</p>
       </div>
 
-      <img class="kontakt__mann" data-wolke-ziel src="/figuren/cody-linie.svg" width="624" height="580" alt="" loading="lazy">
+      <img class="kontakt__mann" data-wolke-ziel src="/figuren/cody-linie-duenn.svg" width="624" height="580" alt="" loading="lazy">
 
       <div class="kontakt__form">
         <!-- Notiz: Die Seite sendet selbst nichts. Der Knopf öffnet das E-Mail-Programm des Besuchers (mailto), der Text steht schon drin. -->
@@ -306,7 +313,7 @@
 <footer class="fuss on-dunkel">
   <div class="wrap fuss__in">
     <div class="fuss__marke">
-      <img class="fuss__logo" src="/figuren/cody-linie.svg" width="56" height="52" alt="" loading="lazy">
+      <img class="fuss__logo" src="/figuren/cody-linie-duenn.svg" width="56" height="52" alt="" loading="lazy">
       <p class="fuss__name">open cody</p>
       <p>Webdesign für Betriebe in Wien und Umgebung</p>
     </div>
