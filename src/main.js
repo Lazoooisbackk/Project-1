@@ -1,5 +1,5 @@
 /*
-  open cody – kleines Skript. Die Seite funktioniert auch ohne (Texte, Links, Knöpfe stehen im HTML).
+  Open codey – kleines Skript. Die Seite funktioniert auch ohne (Texte, Links, Knöpfe stehen im HTML).
   1) Menü am Handy  2) Wolke fällt beim Scrollen im Hintergrund mit  3) Notiz-Formular
 */
 const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
