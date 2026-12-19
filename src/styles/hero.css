@@ -47,7 +47,7 @@
   .ohne-intro .hero__wolke .wolke { animation: wolke-kommt .8s cubic-bezier(.2, 1.25, .35, 1) .05s both; }
   .ohne-intro .hero__brand { animation: name-kommt .7s cubic-bezier(.2, .9, .25, 1) .15s both; }
 
-  /* Intro: „open cody“ links oben steht schon auf dem Weiß (die Leiste liegt kurz über der Fläche, ihr Hintergrund und ihre Links erscheinen erst beim Auflösen) */
+  /* Intro: „Open codey“ links oben steht schon auf dem Weiß (die Leiste liegt kurz über der Fläche, ihr Hintergrund und ihre Links erscheinen erst beim Auflösen) */
   .intro-an .nav { z-index: 62; }
   .intro-an .nav__bar { animation: leiste-ein .8s cubic-bezier(.4, 0, .2, 1) 1.2s both; }
   .intro-an .nav__links, .intro-an .nav__menu, .intro-an .nav__cta { animation: blende-ein .8s cubic-bezier(.4, 0, .2, 1) 1.2s both; }}

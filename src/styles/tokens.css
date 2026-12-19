@@ -4,7 +4,7 @@
 @font-face { font-family: 'Bricolage'; font-weight: 200 800; font-display: swap; src: url('/fonts/bricolage-grotesque-s-cedilla-wght.woff2') format('woff2'); unicode-range: U+015E-015F; }
 @font-face { font-family: 'JetBrains Mono'; font-weight: 700; font-display: swap; src: url('/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
 
-/* open cody, Fassung 2 (11.12.2026): Schwarz, Papier und Rot statt Flieder. Alle Farben stehen hier.
+/* Open codey (früher open cody), Fassung 2 (11.12.2026): Schwarz, Papier und Rot statt Flieder. Alle Farben stehen hier.
    --tinte ist ein warmes Schwarz (Schrift, Umriss, dunkle Flächen), --hell das Papier (Seitenhintergrund), --beige die Creme (zweite Fläche),
    Seit 11.12.2026 abends ist die Akzentfarbe DUNKELBLAU statt Rot. Die Namen --orange, --rot-hell, --rot-dunkel bleiben aus Altlast:
    --orange ist das Dunkelblau der Wolken-Augen (Knöpfe, Akzente), --rot-hell das hellere Blau auf Schwarz (mehr Kontrast).
