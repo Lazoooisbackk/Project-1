@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="/src/styles/main.css">
 <link rel="stylesheet" href="/src/styles/projekt.css">
 <link rel="stylesheet" href="/src/styles/hero-himmel.css">
+<link rel="stylesheet" href="/src/styles/szenen.css">
 <title>Webdesign Wien für lokale Betriebe – Open codey</title>
 <!-- Die Preise stehen auch hier, in den Daten für Google weiter unten und in public/llms.txt. Ändert sich ein Preis, überall mitziehen. -->
 <meta name="description" content="Websites für Betriebe in Wien und Umgebung: Onepager ab 600 €, Entwurf in 5 Werktagen, fertig in 3 Wochen. Neue Seiten mit eigenem Code, Erstgespräch kostenlos.">
@@ -20,23 +21,25 @@
 <meta property="og:description" content="Websites für Betriebe in Wien und Umgebung. Entwurf in 5 Werktagen, fertig in 3 Wochen, Erstgespräch kostenlos.">
 <meta property="og:url" content="https://opencody.at/">
 <meta property="og:site_name" content="Open codey">
-<meta property="og:image" content="https://opencody.at/og-start.jpg">
+<!-- Vorschaubild seit 19.12.2026: Start mit Wolkendecke, Stephansdom, DC Tower, Uniqa Tower und „Open codey“ (neuer Dateiname, weil Messenger alte Bilder lange merken) -->
+<meta property="og:image" content="https://opencody.at/og-codey.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Open codey: Websites für Betriebe in Wien. Darüber das Logo: eine helle Wolke mit zwei Augen und einem Code-Zeichen.">
+<meta property="og:image:alt" content="Open codey: Websites für Betriebe in Wien. Wien über den Wolken mit Stephansdom, DC Tower und Uniqa Tower, davor das Wolken-Logo.">
 <meta property="og:locale" content="de_AT">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Webdesign Wien für lokale Betriebe – Open codey">
 <meta name="twitter:description" content="Websites für Betriebe in Wien und Umgebung. Entwurf in 5 Werktagen, fertig in 3 Wochen, Erstgespräch kostenlos.">
-<meta name="twitter:image" content="https://opencody.at/og-start.jpg">
+<meta name="twitter:image" content="https://opencody.at/og-codey.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://opencody.at/#studio","name":"Open codey","url":"https://opencody.at/","image":"https://opencody.at/og-start.jpg","logo":"https://opencody.at/favicon.png","description":"Webdesign für Betriebe in Wien und Umgebung: Onepager und Websites, neue Seiten mit eigenem Code, zuerst für das Handy gebaut.","telephone":"+43 676 491 61 44","contactPoint":{"@type":"ContactPoint","telephone":"+43 676 491 61 44","contactType":"customer service","availableLanguage":["de"],"hoursAvailable":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"16:30","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"14:00","closes":"18:00"}]},"email":"guskic.studio@gmail.com","priceRange":"ab 600 €","founder":{"@type":"Person","name":"Lazar Guskic"},"address":{"@type":"PostalAddress","addressCountry":"AT"},"areaServed":[{"@type":"City","name":"Wien"},{"@type":"State","name":"Niederösterreich"}],"knowsAbout":["Webdesign","Onepager","Websites für lokale Betriebe"],"makesOffer":[{"@type":"Offer","name":"Onepager","description":"Start, Leistungen und Kontakt auf einer Seite","priceSpecification":{"@type":"PriceSpecification","minPrice":600,"priceCurrency":"EUR"}},{"@type":"Offer","name":"Website","description":"Mehrere Seiten, bis zu sechs Unterseiten","priceSpecification":{"@type":"PriceSpecification","minPrice":950,"priceCurrency":"EUR"}}],"sameAs":["https://www.instagram.com/l.guskic/"]}
+{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://opencody.at/#studio","name":"Open codey","url":"https://opencody.at/","image":"https://opencody.at/og-codey.jpg","logo":"https://opencody.at/favicon.png","description":"Webdesign für Betriebe in Wien und Umgebung: Onepager und Websites, neue Seiten mit eigenem Code, zuerst für das Handy gebaut.","telephone":"+43 676 491 61 44","contactPoint":{"@type":"ContactPoint","telephone":"+43 676 491 61 44","contactType":"customer service","availableLanguage":["de"],"hoursAvailable":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"16:30","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"14:00","closes":"18:00"}]},"email":"guskic.studio@gmail.com","priceRange":"ab 600 €","founder":{"@type":"Person","name":"Lazar Guskic"},"address":{"@type":"PostalAddress","addressCountry":"AT"},"areaServed":[{"@type":"City","name":"Wien"},{"@type":"State","name":"Niederösterreich"}],"knowsAbout":["Webdesign","Onepager","Websites für lokale Betriebe"],"makesOffer":[{"@type":"Offer","name":"Onepager","description":"Start, Leistungen und Kontakt auf einer Seite","priceSpecification":{"@type":"PriceSpecification","minPrice":600,"priceCurrency":"EUR"}},{"@type":"Offer","name":"Website","description":"Mehrere Seiten, bis zu sechs Unterseiten","priceSpecification":{"@type":"PriceSpecification","minPrice":950,"priceCurrency":"EUR"}}],"sameAs":["https://www.instagram.com/l.guskic/"]}
 </script>
 <script src="/boot.js"></script>
 <!-- „Meine Arbeit“: Variante C = OUNJIs Foto mit der Geschenkbox als Hintergrund (class="hg-c" oben am <html>, Lazars Wahl 19.12.2026).
      Ohne die Klasse zeigt projekt.css Variante A (Foto in den OUNJI-Buchstaben), mit class="hg-b" Variante B. -->
 <script type="module" src="/src/main.js"></script>
 <script type="module" src="/src/projekt.js"></script>
+<script type="module" src="/src/szenen.js"></script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -53,7 +56,7 @@
 
 <header class="nav" data-nav>
   <div class="nav__bar">
-    <a class="nav__home" href="#top" aria-label="Open codey, zur Startseite"><span class="nav__name">Open codey</span></a>
+    <a class="nav__home" href="#top" aria-label="Open codey, zur Startseite"><span class="nav__name"><svg class="wortmarke" viewBox="0 -855 5744 1000" width="5744" height="1000" aria-hidden="true" focusable="false"><path d="M738 -349Q738 -243 695 -168H515Q568 -241 568 -348Q568 -453 520 -512Q472 -571 389 -571Q320 -571 256 -532V-683Q319 -712 394 -712Q554 -712 646 -614Q738 -516 738 -349ZM671 -128Q587 12 389 12Q229 12 137.5 -85.5Q46 -183 46 -351Q46 -462 90 -541.5Q134 -621 215 -660V-351Q215 -246 262.5 -187Q310 -128 393 -128ZM1204 -264Q1204 -398 1117 -404H1094Q1018 -404 932 -392H862V-502L1017 -533V-477Q1064 -514 1127 -526Q1163 -533 1189 -532Q1273 -527 1321 -456Q1369 -385 1369 -267Q1369 -189 1345.5 -131.5Q1322 -74 1283.5 -44.5Q1245 -15 1206 -1.5Q1167 12 1126 12Q1094 12 1064 4V-122Q1087 -117 1107 -117H1114Q1158 -120 1181 -154Q1204 -188 1204 -264ZM862 250V-352H1024V250ZM1926 -30Q1838 12 1731 12Q1608 12 1534.5 -62Q1461 -136 1461 -260Q1461 -330 1486 -385H1638Q1622 -357 1619 -314L1791 -316Q1797 -360 1779 -391.5Q1761 -423 1719 -423H1509Q1575 -533 1723 -533Q1852 -533 1905 -446Q1958 -359 1934 -238Q1855 -215 1623 -220Q1641 -109 1761 -109Q1829 -109 1905 -133ZM2226 -533V0H2064V-502ZM2556 -366V0H2395V-301Q2395 -358 2380.5 -381Q2366 -404 2327 -404Q2296 -404 2266 -392V-501Q2327 -533 2393 -533Q2467 -533 2511.5 -490.5Q2556 -448 2556 -366ZM3081 -261Q3081 -196 3106 -149H2931Q2912 -193 2912 -256Q2912 -381 2983.5 -457Q3055 -533 3182 -533Q3268 -533 3336 -499L3318 -387Q3265 -412 3204 -412Q3081 -412 3081 -261ZM3181 12Q3014 12 2950 -109H3203Q3269 -109 3321 -127L3337 -18Q3264 12 3181 12ZM3937 -260Q3937 -196 3916 -150H3751Q3773 -192 3773 -257Q3773 -330 3746.5 -369.5Q3720 -409 3670 -409Q3640 -409 3612 -398V-523Q3642 -533 3675 -533Q3793 -533 3865 -458Q3937 -383 3937 -260ZM3672 -111H3898Q3868 -53 3809.5 -20.5Q3751 12 3672 12Q3552 12 3480 -62Q3408 -136 3408 -260Q3408 -352 3451.5 -417.5Q3495 -483 3572 -509V-260Q3572 -189 3598.5 -150Q3625 -111 3672 -111ZM4289 -117Q4315 -117 4338 -127V-11Q4308 5 4275 8Q4254 13 4234 11Q4151 8 4091.5 -59Q4032 -126 4032 -253Q4032 -323 4053.5 -378.5Q4075 -434 4110.5 -466Q4146 -498 4185.5 -514.5Q4225 -531 4267 -533Q4284 -533 4293 -532Q4338 -529 4378 -506V-731L4540 -762V-396H4462Q4393 -404 4325 -404H4297Q4198 -398 4198 -255Q4198 -117 4289 -117ZM4396 0 4378 -87V-357H4540V0ZM5127 -30Q5039 12 4932 12Q4809 12 4735.5 -62Q4662 -136 4662 -260Q4662 -330 4687 -385H4839Q4823 -357 4820 -314L4992 -316Q4998 -360 4980 -391.5Q4962 -423 4920 -423H4710Q4776 -533 4924 -533Q5053 -533 5106 -446Q5159 -359 5135 -238Q5056 -215 4824 -220Q4842 -109 4962 -109Q5030 -109 5106 -133ZM5508 47Q5468 147 5412 196.5Q5356 246 5262 262L5233 151Q5340 105 5373 39Q5384 20 5391 -1L5197 -503L5352 -533L5535 -19ZM5733 -521 5560 -83 5495 -271 5588 -521Z"/></svg></span></a>
     <a class="nav__ig" href="https://www.instagram.com/l.guskic/" target="_blank" rel="noopener" aria-label="Instagram: l.guskic (öffnet in einem neuen Tab)"><svg aria-hidden="true" focusable="false"><use href="#i-ig"/></svg></a>
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menue" data-menu>Menü</button>
     <nav class="nav__links" id="menue" aria-label="Seite">
@@ -81,7 +84,7 @@
     <div class="hero__in">
       <h1 class="hero__title" id="hero-title">
         <!-- Die Wolke vor dem Namen ist nur Schmuck und steht still (seit 19.12. kein Flug mehr: ohne data-wolke-start bleibt src/main.js Abschnitt 2 aus) -->
-        <span class="marke" aria-hidden="true"><span class="marke__wolke"><img class="wolke" src="/figuren/cody-linie-duenn.svg" width="624" height="580" alt=""></span><span class="marke__text"><span class="marke__open">Open</span><span class="marke__cody">codey</span></span></span>
+        <span class="marke" aria-hidden="true"><span class="marke__wolke"><img class="wolke" src="/figuren/cody-linie-duenn.svg" width="624" height="580" alt=""></span><span class="marke__text"><span class="marke__open"><svg class="wortmarke" viewBox="0 -855 2633 1000" width="2633" height="1000" aria-hidden="true" focusable="false"><path d="M738 -349Q738 -243 695 -168H515Q568 -241 568 -348Q568 -453 520 -512Q472 -571 389 -571Q320 -571 256 -532V-683Q319 -712 394 -712Q554 -712 646 -614Q738 -516 738 -349ZM671 -128Q587 12 389 12Q229 12 137.5 -85.5Q46 -183 46 -351Q46 -462 90 -541.5Q134 -621 215 -660V-351Q215 -246 262.5 -187Q310 -128 393 -128ZM1204 -264Q1204 -398 1117 -404H1094Q1018 -404 932 -392H862V-502L1017 -533V-477Q1064 -514 1127 -526Q1163 -533 1189 -532Q1273 -527 1321 -456Q1369 -385 1369 -267Q1369 -189 1345.5 -131.5Q1322 -74 1283.5 -44.5Q1245 -15 1206 -1.5Q1167 12 1126 12Q1094 12 1064 4V-122Q1087 -117 1107 -117H1114Q1158 -120 1181 -154Q1204 -188 1204 -264ZM862 250V-352H1024V250ZM1926 -30Q1838 12 1731 12Q1608 12 1534.5 -62Q1461 -136 1461 -260Q1461 -330 1486 -385H1638Q1622 -357 1619 -314L1791 -316Q1797 -360 1779 -391.5Q1761 -423 1719 -423H1509Q1575 -533 1723 -533Q1852 -533 1905 -446Q1958 -359 1934 -238Q1855 -215 1623 -220Q1641 -109 1761 -109Q1829 -109 1905 -133ZM2226 -533V0H2064V-502ZM2556 -366V0H2395V-301Q2395 -358 2380.5 -381Q2366 -404 2327 -404Q2296 -404 2266 -392V-501Q2327 -533 2393 -533Q2467 -533 2511.5 -490.5Q2556 -448 2556 -366Z"/></svg></span><span class="marke__cody"><svg class="wortmarke" viewBox="0 -855 2875 1000" width="2875" height="1000" aria-hidden="true" focusable="false"><path d="M212 -261Q212 -196 237 -149H62Q43 -193 43 -256Q43 -381 114.5 -457Q186 -533 313 -533Q399 -533 467 -499L449 -387Q396 -412 335 -412Q212 -412 212 -261ZM312 12Q145 12 81 -109H334Q400 -109 452 -127L468 -18Q395 12 312 12ZM1068 -260Q1068 -196 1047 -150H882Q904 -192 904 -257Q904 -330 877.5 -369.5Q851 -409 801 -409Q771 -409 743 -398V-523Q773 -533 806 -533Q924 -533 996 -458Q1068 -383 1068 -260ZM803 -111H1029Q999 -53 940.5 -20.5Q882 12 803 12Q683 12 611 -62Q539 -136 539 -260Q539 -352 582.5 -417.5Q626 -483 703 -509V-260Q703 -189 729.5 -150Q756 -111 803 -111ZM1420 -117Q1446 -117 1469 -127V-11Q1439 5 1406 8Q1385 13 1365 11Q1282 8 1222.5 -59Q1163 -126 1163 -253Q1163 -323 1184.5 -378.5Q1206 -434 1241.5 -466Q1277 -498 1316.5 -514.5Q1356 -531 1398 -533Q1415 -533 1424 -532Q1469 -529 1509 -506V-731L1671 -762V-396H1593Q1524 -404 1456 -404H1428Q1329 -398 1329 -255Q1329 -117 1420 -117ZM1527 0 1509 -87V-357H1671V0ZM2258 -30Q2170 12 2063 12Q1940 12 1866.5 -62Q1793 -136 1793 -260Q1793 -330 1818 -385H1970Q1954 -357 1951 -314L2123 -316Q2129 -360 2111 -391.5Q2093 -423 2051 -423H1841Q1907 -533 2055 -533Q2184 -533 2237 -446Q2290 -359 2266 -238Q2187 -215 1955 -220Q1973 -109 2093 -109Q2161 -109 2237 -133ZM2639 47Q2599 147 2543 196.5Q2487 246 2393 262L2364 151Q2471 105 2504 39Q2515 20 2522 -1L2328 -503L2483 -533L2666 -19ZM2864 -521 2691 -83 2626 -271 2719 -521Z"/></svg></span></span></span>
         <span class="sr-only">Open codey: </span>
         <span class="hero__claim">Websites für Betriebe in Wien.</span>
       </h1>
@@ -89,21 +92,74 @@
   </section>
 
   <!-- ========== Leistungen: die Probleme, die ich löse ========== -->
-  <section class="sec" id="leistungen" aria-labelledby="h-leistungen">
-    <div class="wrap"><div class="kasten kasten--weiss">
+  <!-- Seit 19.12.2026 „Szenen“ (src/styles/szenen.css, src/szenen.js): vier Momente aus kleinen Betrieben, alle im selben Morgenlicht wie der Start.
+       Am Laptop bleibt das Foto links stehen, rechts scrollen die vier Texte vorbei. Am Handy, ohne Skript oder bei „weniger Bewegung“: untereinander.
+       Fotos: mit Higgsfield erzeugt (Nano Banana 3), ohne fremde Fotos als Vorlage, keine echten Personen, keine Gesichter. Farbe angeglichen, Dateien in public/szenen/.
+       „Vorbestellen per WhatsApp“ ist raus (war keine bestätigte Leistung), neu ist „Auf den ersten Blick überzeugen“. -->
+  <section class="sec szenen" id="leistungen" aria-labelledby="h-leistungen" data-szenen>
+    <div class="wrap">
       <div class="sec__kopf">
         <h2 class="sec__title" id="h-leistungen">Diese Probleme löse ich.</h2>
         <p class="sec__lead">Damit Sie sich um Ihren Betrieb kümmern können.</p>
       </div>
 
-      <ul class="probleme" data-rev-gruppe>
-        <li class="problem"><h3 class="problem__t">Gefunden werden.</h3><div class="problem__text"><p class="problem__nervt"><span class="sr-only">Das Problem: </span>„Bei Google finde ich Sie nicht.“</p><p class="problem__p">Ihre Seite ist so gebaut, dass Google sie lesen kann. Am Handy lädt sie schnell.</p></div><span class="problem__i" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span></li>
-        <li class="problem"><h3 class="problem__t">Vorbestellen per WhatsApp.</h3><div class="problem__text"><p class="problem__nervt"><span class="sr-only">Das Problem: </span>„Das Telefon steht nie still.“</p><p class="problem__p">Kunden schreiben mit einem Tipp, die Nachricht ist schon vorbereitet. Anrufen geht auch mit einem Tipp.</p></div><span class="problem__i" aria-hidden="true"><svg focusable="false"><use href="#i-wa"/></svg></span></li>
-        <li class="problem problem--stern"><h3 class="problem__t">Termine online buchen.</h3><div class="problem__text"><p class="problem__nervt"><span class="sr-only">Das Problem: </span>„Termine laufen über Zettel und Nachrichten.“</p><p class="problem__p">Kunden wählen Leistung und Zeit selbst. Sie sehen alle Termine an einem Ort.</p><span class="problem__tag">Auf Anfrage</span></div><span class="problem__i" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7.5 2.8v3.4M16.5 2.8v3.4M3.8 9h16.4M5.6 4.8h12.8c1 0 1.8.8 1.8 1.8v11.8c0 1-.8 1.8-1.8 1.8H5.6c-1 0-1.8-.8-1.8-1.8V6.6c0-1 .8-1.8 1.8-1.8z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="m8.6 14.4 2.3 2.3 4.5-4.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-        <li class="problem"><h3 class="problem__t">Aktuell bleiben.</h3><div class="problem__text"><p class="problem__nervt"><span class="sr-only">Das Problem: </span>„Die Seite ist veraltet, aber es fehlt die Zeit.“</p><p class="problem__p">Öffnungszeiten, Preise oder Fotos ändern? Eine Nachricht genügt, ich erledige es in 3 Werktagen.</p><span class="problem__tag">Mit Betreuung</span></div><span class="problem__i" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20 12a8 8 0 1 1-2.5-5.8M20.2 3.8v4.9h-4.9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-      </ul>
+      <div class="szenen__liste">
+        <div class="szenen__punkte" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+        <div class="szene szene--gefunden">
+          <figure class="szene__bild">
+            <img src="/szenen/szene-gefunden-800.webp" srcset="/szenen/szene-gefunden-800.webp 800w, /szenen/szene-gefunden-1400.webp 1400w" sizes="(min-width: 1500px) 680px, (min-width: 900px) 48vw, 100vw" width="1400" height="1750" alt="Wiener Gasse im Morgengrauen: Nur ein kleines Geschäft mit grüner Holzfassade ist beleuchtet." loading="lazy" decoding="async">
+            <figcaption class="szene__zitat"><span class="sr-only">Das Problem: </span>„Bei Google finde ich Sie nicht.“</figcaption>
+          </figure>
+          <div class="szene__text">
+            <p class="szene__nr" aria-hidden="true">&lt;01&gt;</p>
+            <h3 class="szene__titel">Gefunden werden.</h3>
+            <p class="szene__p">Ihre Seite ist so gebaut, dass Google sie lesen kann. Am Handy lädt sie schnell.</p>
+          </div>
+        </div>
+
+        <div class="szene szene--ueberzeugen">
+          <figure class="szene__bild">
+            <img src="/szenen/szene-ueberzeugen-800.webp" srcset="/szenen/szene-ueberzeugen-800.webp 800w, /szenen/szene-ueberzeugen-1400.webp 1400w" sizes="(min-width: 1500px) 680px, (min-width: 900px) 48vw, 100vw" width="1400" height="1750" alt="Hände beim Haareschneiden mit Schere und Kamm, Morgenlicht vom Fenster." loading="lazy" decoding="async">
+            <figcaption class="szene__zitat"><span class="sr-only">Das Problem: </span>„Meine Arbeit ist besser als meine Website.“</figcaption>
+          </figure>
+          <div class="szene__text">
+            <p class="szene__nr" aria-hidden="true">&lt;02&gt;</p>
+            <h3 class="szene__titel">Auf den ersten Blick überzeugen.</h3>
+            <p class="szene__p">Kunden entscheiden in Sekunden, ob sie bleiben. Ihre Seite zeigt Ihre Arbeit so gut, wie sie ist: Fotos aus Ihrem Betrieb, klare Preise, anrufen mit einem Tipp.</p>
+            <span class="szene__tag">Fotos vor Ort: 50&nbsp;€</span>
+          </div>
+        </div>
+
+        <div class="szene szene--termine">
+          <figure class="szene__bild">
+            <img src="/szenen/szene-termine-800.webp" srcset="/szenen/szene-termine-800.webp 800w, /szenen/szene-termine-1400.webp 1400w" sizes="(min-width: 1500px) 680px, (min-width: 900px) 48vw, 100vw" width="1400" height="1750" alt="Hände in schwarzen Handschuhen lackieren einen Fingernagel, daneben auf dem Tisch leuchtet ein Handy mit einem Anruf." loading="lazy" decoding="async">
+            <figcaption class="szene__zitat"><span class="sr-only">Das Problem: </span>„Mitten in der Behandlung läutet das Telefon.“</figcaption>
+          </figure>
+          <div class="szene__text">
+            <p class="szene__nr" aria-hidden="true">&lt;03&gt;</p>
+            <h3 class="szene__titel">Termine online buchen.</h3>
+            <p class="szene__p">Kunden buchen selbst, auch abends und am Wochenende. Sie sehen alle Termine an einem Ort, ohne Provision an eine Plattform.</p>
+            <span class="szene__tag szene__tag--schimmer">Auf Anfrage</span>
+          </div>
+        </div>
+
+        <div class="szene szene--aktuell">
+          <figure class="szene__bild">
+            <img src="/szenen/szene-aktuell-800.webp" srcset="/szenen/szene-aktuell-800.webp 800w, /szenen/szene-aktuell-1400.webp 1400w" sizes="(min-width: 1500px) 680px, (min-width: 900px) 48vw, 100vw" width="1400" height="1750" alt="Glastür eines Geschäfts: altes Schild „Öffnungszeiten“, darüber ein Zettel „Ab Jänner Samstag geschlossen!“." loading="lazy" decoding="async">
+            <figcaption class="szene__zitat"><span class="sr-only">Das Problem: </span>„Die Seite ist veraltet, aber es fehlt die Zeit.“</figcaption>
+          </figure>
+          <div class="szene__text">
+            <p class="szene__nr" aria-hidden="true">&lt;04&gt;</p>
+            <h3 class="szene__titel">Aktuell bleiben.</h3>
+            <p class="szene__p">Öffnungszeiten, Preise oder Fotos ändern? Eine Nachricht genügt, ich erledige es in 3 Werktagen.</p>
+            <span class="szene__tag">Mit Betreuung</span>
+          </div>
+        </div>
+      </div>
+
       <p class="vier__frage">Nervt im Betrieb etwas anderes? <a href="https://api.whatsapp.com/send?phone=436764916144&amp;text=Gr%C3%BC%C3%9F%20Gott%2C%20Lazar!%20In%20meinem%20Betrieb%20nervt%20gerade%3A%20" target="_blank" rel="noopener">Schreiben Sie mir →</a></p>
-    </div></div>
+    </div>
   </section>
 
   <!-- ========== Arbeiten ========== -->
@@ -314,7 +370,7 @@
   <div class="wrap fuss__in">
     <div class="fuss__marke">
       <img class="fuss__logo" src="/figuren/cody-linie-duenn.svg" width="56" height="52" alt="" loading="lazy">
-      <p class="fuss__name">Open codey</p>
+      <p class="fuss__name"><span class="sr-only">Open codey</span><svg class="wortmarke" viewBox="0 -855 5744 1000" width="5744" height="1000" aria-hidden="true" focusable="false"><path d="M738 -349Q738 -243 695 -168H515Q568 -241 568 -348Q568 -453 520 -512Q472 -571 389 -571Q320 -571 256 -532V-683Q319 -712 394 -712Q554 -712 646 -614Q738 -516 738 -349ZM671 -128Q587 12 389 12Q229 12 137.5 -85.5Q46 -183 46 -351Q46 -462 90 -541.5Q134 -621 215 -660V-351Q215 -246 262.5 -187Q310 -128 393 -128ZM1204 -264Q1204 -398 1117 -404H1094Q1018 -404 932 -392H862V-502L1017 -533V-477Q1064 -514 1127 -526Q1163 -533 1189 -532Q1273 -527 1321 -456Q1369 -385 1369 -267Q1369 -189 1345.5 -131.5Q1322 -74 1283.5 -44.5Q1245 -15 1206 -1.5Q1167 12 1126 12Q1094 12 1064 4V-122Q1087 -117 1107 -117H1114Q1158 -120 1181 -154Q1204 -188 1204 -264ZM862 250V-352H1024V250ZM1926 -30Q1838 12 1731 12Q1608 12 1534.5 -62Q1461 -136 1461 -260Q1461 -330 1486 -385H1638Q1622 -357 1619 -314L1791 -316Q1797 -360 1779 -391.5Q1761 -423 1719 -423H1509Q1575 -533 1723 -533Q1852 -533 1905 -446Q1958 -359 1934 -238Q1855 -215 1623 -220Q1641 -109 1761 -109Q1829 -109 1905 -133ZM2226 -533V0H2064V-502ZM2556 -366V0H2395V-301Q2395 -358 2380.5 -381Q2366 -404 2327 -404Q2296 -404 2266 -392V-501Q2327 -533 2393 -533Q2467 -533 2511.5 -490.5Q2556 -448 2556 -366ZM3081 -261Q3081 -196 3106 -149H2931Q2912 -193 2912 -256Q2912 -381 2983.5 -457Q3055 -533 3182 -533Q3268 -533 3336 -499L3318 -387Q3265 -412 3204 -412Q3081 -412 3081 -261ZM3181 12Q3014 12 2950 -109H3203Q3269 -109 3321 -127L3337 -18Q3264 12 3181 12ZM3937 -260Q3937 -196 3916 -150H3751Q3773 -192 3773 -257Q3773 -330 3746.5 -369.5Q3720 -409 3670 -409Q3640 -409 3612 -398V-523Q3642 -533 3675 -533Q3793 -533 3865 -458Q3937 -383 3937 -260ZM3672 -111H3898Q3868 -53 3809.5 -20.5Q3751 12 3672 12Q3552 12 3480 -62Q3408 -136 3408 -260Q3408 -352 3451.5 -417.5Q3495 -483 3572 -509V-260Q3572 -189 3598.5 -150Q3625 -111 3672 -111ZM4289 -117Q4315 -117 4338 -127V-11Q4308 5 4275 8Q4254 13 4234 11Q4151 8 4091.5 -59Q4032 -126 4032 -253Q4032 -323 4053.5 -378.5Q4075 -434 4110.5 -466Q4146 -498 4185.5 -514.5Q4225 -531 4267 -533Q4284 -533 4293 -532Q4338 -529 4378 -506V-731L4540 -762V-396H4462Q4393 -404 4325 -404H4297Q4198 -398 4198 -255Q4198 -117 4289 -117ZM4396 0 4378 -87V-357H4540V0ZM5127 -30Q5039 12 4932 12Q4809 12 4735.5 -62Q4662 -136 4662 -260Q4662 -330 4687 -385H4839Q4823 -357 4820 -314L4992 -316Q4998 -360 4980 -391.5Q4962 -423 4920 -423H4710Q4776 -533 4924 -533Q5053 -533 5106 -446Q5159 -359 5135 -238Q5056 -215 4824 -220Q4842 -109 4962 -109Q5030 -109 5106 -133ZM5508 47Q5468 147 5412 196.5Q5356 246 5262 262L5233 151Q5340 105 5373 39Q5384 20 5391 -1L5197 -503L5352 -533L5535 -19ZM5733 -521 5560 -83 5495 -271 5588 -521Z"/></svg></p>
       <p>Webdesign für Betriebe in Wien und Umgebung</p>
     </div>
     <nav class="fuss__spalte" aria-label="Seite, noch einmal">
