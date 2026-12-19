@@ -15,6 +15,8 @@ button, input, textarea { font: inherit; color: inherit; }
 ::selection { background: var(--akzent); color: var(--weiss); }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Schriftzug „Open codey“ als Logo-Grafik: Bespoke Stencil 700 (Fontshare, ITF-Lizenz erlaubt Logos als Vektor). Die Schriftdatei selbst liegt NICHT auf der Seite und nicht im Repo. 1em = Schriftgröße, Grundlinie wie bei echter Schrift. */
+.wortmarke { display: inline-block; height: 1em; width: auto; vertical-align: -.145em; fill: currentColor; overflow: visible; }
 .skip {
   position: fixed; left: 12px; top: 12px; z-index: 100; padding: 12px 18px;
   background: var(--akzent); color: var(--weiss); border: 1.5px solid var(--tinte); border-radius: var(--radius-pill);
