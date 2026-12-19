@@ -167,7 +167,7 @@ html:not(.js) .kontakt__ohnejs { display: block; }
 .fuss { position: relative; z-index: 2; background: var(--nacht); color: var(--weiss); border-top: 1px solid var(--strich-hell); padding: 72px 0 28px; }
 .fuss__in { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.3fr; gap: 40px; }
 .fuss__logo { width: 56px; height: auto; }
-.fuss__name { margin-top: 16px; font-weight: 800; font-size: 1.7rem; line-height: 1.1; letter-spacing: -.03em; }
+.fuss__name { margin-top: 16px; font-family: "Bespoke Stencil", var(--sans); font-weight: 700; font-size: 1.7rem; line-height: 1.1; letter-spacing: 0; }   /* „Open codey“ wie im Start */
 .fuss__marke p:last-child { margin-top: 6px; max-width: 24ch; color: var(--hell-leise); }
 .fuss__spalte { display: grid; align-content: start; justify-items: start; }
 .fuss__h { margin-bottom: 6px; font-size: .8rem; font-weight: 700; color: var(--akzent-hell); }

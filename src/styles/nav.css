@@ -22,8 +22,8 @@
 .nav__home { display: flex; align-items: center; flex: none; min-height: 44px; padding: 0 6px; border-radius: 12px; }
 .nav__home img { width: 32px; height: 32px; }
 .nav__home { gap: 10px; text-decoration: none; }
-/* „open cody“ links oben: schwarz, dieselbe Schrift wie der große Schriftzug am Start (Bricolage fett, enge Buchstaben) */
-.nav__name { font-weight: 800; font-size: 1.45rem; letter-spacing: -.05em; line-height: 1; color: #000; white-space: nowrap; }
+/* „Open codey“ links oben: schwarz, dieselbe Schrift wie der Schriftzug im Start (Bespoke Stencil, Dicke 700) */
+.nav__name { font-family: "Bespoke Stencil", var(--sans); font-weight: 700; font-size: 1.45rem; letter-spacing: 0; line-height: 1; color: #000; white-space: nowrap; }
 .nav__home { padding: 0 10px 0 4px; }
 .nav__ig { position: relative; display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; color: var(--dunkel); }
 .nav__ig svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -59,7 +59,7 @@
   .nav__links a { min-height: 52px; padding: 0 16px; font-size: 1.125rem; font-weight: 700; border-radius: 14px; }
   .nav.is-open .nav__links { display: flex; }
 }
-/* Handys (neu 20.12.2026): „open cody“ bleibt sichtbar, alles wird von 500 px bis 320 px stufenlos kleiner.
+/* Handys (neu 20.12.2026): „Open codey“ bleibt sichtbar, alles wird von 500 px bis 320 px stufenlos kleiner.
    Vorher sprangen die Größen in Stufen (440/360/340) und der Knopf „Erstgespräch“ wurde bei 320–335, 345–405 und 445–475 px gequetscht.
    Gemessen alle 5 px von 320 bis 500: nichts gequetscht, nichts ragt heraus, Knopf immer 44 px hoch. */
 @media (max-width: 500px) {

@@ -1,4 +1,4 @@
-# open cody
+# Open codey
 
 Website von Lazar Guskic (Webdesign für kleine Betriebe in Wien), live unter https://opencody.at (Domain bei INWX, gehostet bei Vercel; die alte Adresse guskicstudio.vercel.app leitet weiter)
 

@@ -24,18 +24,10 @@
   object-fit: cover; object-position: 50% 20%;   /* 19.12.: oben wenig wegschneiden, damit die DC-Tower-Antenne nie unter die Leiste rutscht */
   transform-origin: 50% 30%;
 }
-/* Abend-Ton: ein Hauch Flieder über dem Blau, macht es etwas dunkler (weiße Schrift bleibt lesbar) */
-.himmel::before {
-  content: ""; position: absolute; inset: 0; z-index: 1;
-  background: linear-gradient(180deg, rgba(58, 44, 96, .30) 0%, rgba(70, 52, 110, .34) 45%, rgba(56, 34, 86, .42) 100%);
-  mix-blend-mode: multiply;
-}
-/* Mitte leicht abgedunkelt, damit der Name auf den hellen Wolken steht */
+/* Himmel hell wie in Lazars Wahl (19.12.): kein Abend-Ton, keine Abdunklung in der Mitte; nur unten weich ins Dunkle auslaufen */
 .himmel::after {
   content: ""; position: absolute; inset: 0; z-index: 3;
-  background:
-    radial-gradient(40% 26% at 50% 50%, rgba(18, 14, 40, .32), rgba(18, 14, 40, 0) 100%),
-    linear-gradient(180deg, rgba(20, 12, 36, 0) 46%, rgba(40, 14, 44, .6) 80%, rgba(52, 16, 50, .85) 100%);
+  background: linear-gradient(180deg, rgba(20, 12, 36, 0) 46%, rgba(40, 14, 44, .6) 80%, rgba(52, 16, 50, .85) 100%);
 }
 
 /* ---------- unten immer weicher (wie beschlagen): fünf Lagen, jede stärker und weiter unten ---------- */
@@ -56,10 +48,10 @@
 }
 .hero--himmel .hero__title { margin: 0; font-weight: 400; color: #fff; }
 
-/* Wortmarke: Wolke + „open“ halbfett + „cody“ normal, eine Zeile (Abstände wie in der Vorlage: Zeichen ↔ Wort ½ Schrifthöhe) */
+/* Wortmarke „Open codey“ (Lazars Wahl 19.12.): Wolke + beide Wörter in Bespoke Stencil (Schablonen-Schrift), Dicke 700, weiß, eine Zeile */
 .marke {
   display: inline-flex; align-items: center; gap: .46em; white-space: nowrap;
-  font-family: "Inter", system-ui, sans-serif; font-feature-settings: "calt", "kern";
+  font-family: "Bespoke Stencil", "Inter", system-ui, sans-serif; font-feature-settings: "calt", "kern";
   font-size: min(4.9vw, 10vh, 88px);
   font-size: min(4.9vw, 10svh, 88px);
   line-height: 1;
@@ -67,13 +59,12 @@
 }
 .marke__wolke { flex: none; width: 1.12em; }
 .marke__wolke .wolke { width: 100%; filter: none; }
-.marke__text { display: inline-flex; gap: .26em; }
-.marke__open { font-weight: 600; letter-spacing: -.022em; color: #fff; }
-/* „Open CODY“ (Lazars Schreibweise 19.12.): CODY in Großbuchstaben, darum minimal mehr Luft zwischen den Buchstaben */
-.marke__cody { font-weight: 400; letter-spacing: .01em; color: rgba(255, 255, 255, .72); }
+.marke__text { display: inline-flex; gap: .24em; }   /* = Leerzeichen der Schrift */
+.marke__open, .marke__cody { font-weight: 700; letter-spacing: 0; color: #fff; }
+.hero--himmel .marke { display: flex; width: fit-content; margin-inline: auto; }   /* kein Zeilen-Kasten darunter: Abstand zur Zeile wie in der Vorschau */
 
 .hero--himmel .hero__claim {
-  margin-top: clamp(14px, 2.4vh, 26px);
+  margin-top: 1.45vw; line-height: 1.3;
   font-size: clamp(1rem, 1.3vw, 1.35rem); font-weight: 420; letter-spacing: -.01em;
   color: rgba(255, 255, 255, .9); text-shadow: 0 1px 18px rgba(14, 10, 34, .45);
 }
@@ -101,5 +92,5 @@
 @media (max-width: 640px) {
   .marke { font-size: 7.6vw; }
   .himmel__weich { height: 50%; }
-  .hero--himmel .hero__claim { font-size: 1rem; margin-top: 12px; }
+  .hero--himmel .hero__claim { font-size: 1rem; margin-top: 3.2vw; }
 }
