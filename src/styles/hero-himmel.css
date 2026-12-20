@@ -64,9 +64,18 @@
 .hero--himmel .marke { display: flex; width: fit-content; margin-inline: auto; }   /* kein Zeilen-Kasten darunter: Abstand zur Zeile wie in der Vorschau */
 
 .hero--himmel .hero__claim {
+  width: fit-content; margin-inline: auto;   /* Kasten = Text: der Schein liegt genau hinter den Worten */
   margin-top: 1.45vw; line-height: 1.3;
-  font-size: clamp(1rem, 1.3vw, 1.35rem); font-weight: 420; letter-spacing: -.01em;
-  color: rgba(255, 255, 255, .9); text-shadow: 0 1px 18px rgba(14, 10, 34, .45);
+  font-size: clamp(1rem, 1.3vw, 1.35rem); font-weight: 500; letter-spacing: -.01em;
+  color: #fff;
+  /* lesbar auf dem Himmel (vorher 3,4–3,9 : 1, jetzt mind. 4,5): dunkler Schein eng um die Buchstaben … */
+  text-shadow: 0 0 3px rgba(14, 10, 34, .5), 0 0 8px rgba(14, 10, 34, .55), 0 1px 14px rgba(14, 10, 34, .5), 0 2px 26px rgba(14, 10, 34, .35);
+  position: relative; isolation: isolate;
+}
+/* … und eine weiche dunkle Wolke ohne Rand dahinter */
+.hero--himmel .hero__claim::before {
+  content: ""; position: absolute; inset: -.7em -1.6em; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(14, 10, 34, .3), rgba(14, 10, 34, .18) 55%, rgba(14, 10, 34, 0));
 }
 
 /* ---------- Ankunft: Foto fährt langsam heran; Wolke blendet ein und steht dann still; „open“, „cody“, Zeile ---------- */
