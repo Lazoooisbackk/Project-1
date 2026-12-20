@@ -18,7 +18,11 @@
   position: relative; isolation: isolate;
   border-top: 0;                                            /* die weiße Linie zwischen Start und Abschnitt fällt weg */
   padding-top: clamp(260px, 70vh, 760px);                   /* erst Himmel und Licht, dann kommen die Karten */
-  padding-bottom: clamp(200px, 40vh, 440px);                /* unten Platz, damit der Himmel weich ins Lila der Seite übergeht */
+  padding-bottom: clamp(200px, 40vh, 440px);                /* unten Platz, damit der Himmel weich in den nächsten Abschnitt übergeht */
+  /* Kein lila Streifen mehr (Lazars Wunsch 20.12. spät): wo der Himmel unten ausläuft, liegt statt Lila ein Verlauf
+     vom hellen Flieder des Himmels ins Himmelblau, mit dem „Meine Arbeit“ oben beginnt.
+     Seit 20.12. noch später kein dunkelblauer Streifen mehr dazwischen (vorher #37436D: hell, dunkel, wieder hell; Lazar: „fixen mit dem Himmel“). */
+  background: linear-gradient(180deg, rgba(205, 185, 186, 0) calc(100% - 40vh), #CDB9BA calc(100% - 38vh), #4C6392 100%);
 }
 .sec--meer + .sec, .sec--meer + section { border-top: 0; }
 .sec--meer .kasten { box-shadow: 0 46px 90px -44px rgba(34, 38, 78, .62), 0 2px 10px rgba(34, 38, 78, .08); }

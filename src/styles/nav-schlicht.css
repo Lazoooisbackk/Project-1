@@ -1,0 +1,25 @@
+/* ==========================================================================
+   Kopfleiste schlicht (20.12.2026 spät, Lazars Wunsch): keine Form, kein Name, keine Menüpunkte, kein Fortschrittsbalken.
+   Der Name steht groß im Hero. Oben rechts bleibt nur Instagram: schwarzes Feld, weiße Linien.
+   Unterseiten (Impressum, Datenschutz) behalten die Pille.
+   ========================================================================== */
+html:has(.nav--schlicht)::after { content: none; }   /* der Strich ganz oben, der sich beim Scrollen füllt: weg */
+.nav--schlicht { --ig-b: clamp(44px, .8vw + 40px, 52px); }
+.nav--schlicht .nav__bar {
+  height: auto; padding: 0; justify-content: flex-end;
+  background: none; box-shadow: none; border-radius: 0; -webkit-backdrop-filter: none; backdrop-filter: none; pointer-events: none;
+}
+.nav--schlicht .nav__bar::before { content: none; }
+.nav--schlicht .nav__ig {
+  width: var(--ig-b); height: var(--ig-b); border-radius: 24%; pointer-events: auto; color: #FFFFFF;
+  background: var(--tinte); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), 0 8px 18px -6px rgba(23, 17, 15, .4);
+}
+.nav--schlicht .nav__ig svg { width: 54%; height: 54%; stroke-width: 2; }
+.nav--schlicht .nav__ig:focus-visible { outline: 3px solid var(--tinte); outline-offset: 3px; box-shadow: 0 0 0 3px #FFFFFF; }   /* weißer Saum: Rahmen auch auf dunklem Grund sichtbar */
+@media (hover: hover) { .nav--schlicht .nav__ig:hover { background: #2E2724; } }
+@media (prefers-reduced-motion: no-preference) {
+  .nav--schlicht .nav__ig { transition: translate .35s cubic-bezier(.2, .9, .3, 1), scale .2s ease, background-color .2s ease; }
+  @media (hover: hover) { .nav--schlicht .nav__ig:hover { translate: 0 -2px; } }
+  .nav--schlicht .nav__ig:active { scale: .94; }
+  .intro-an .nav--schlicht .nav__ig { animation: blende-ein .8s cubic-bezier(.4, 0, .2, 1) 1.2s both; }
+}

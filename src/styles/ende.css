@@ -1,0 +1,194 @@
+/* ==========================================================================
+   Arbeitsablauf und „Gespräch vereinbaren“ (20.12.2026 spät, Lazars Wunsch: „orientiere dich wie bei Preise“)
+   - Arbeitsablauf: derselbe Morgenhimmel wie bei Preise, weiße Überschrift, vier Karten mit den Wellen im Quadrat:
+     schwarz, weiß, weiß (ganz dunkelblaue Wellen, Schrift wechselt mit, src/preise.js), schwarz.
+     Weiße runde Pfeile zwischen den Karten, „Online“ als Kapsel im Morgenblau.
+   - Kontakt: oben das Hero-Bild mit Stephansdom, DC Tower und Uniqa, immer im echten Seitenverhältnis (object-fit: cover,
+     nie gestreckt), Cody klein und gerade in der Mitte über den Wolken (wie Lazars Hintergrundbild).
+     Darunter geht das Bild in sein eigenes Wolken-Blau (#3F4D6F) über; dort stehen Kasten und Notiz.
+   Kein Lila mehr zwischen Preise und Fußzeile.
+   ========================================================================== */
+#ablauf, #kontakt { --navy: #0F1A3C; --gruen: #25D366; --morgen: linear-gradient(120deg, #7A99C7, #A6BADC); --wellen-gr: 1800px 1350px; }
+@media (max-width: 700px) { #ablauf, #kontakt { --wellen-gr: 1100px 825px; } }
+
+/* ---------- Arbeitsablauf ---------- */
+/* Hintergrund: kein zweites Wolkenfoto (sonst Himmel, Wolken, Himmel, Wolken; Lazar 20.12. spät), sondern ein ruhiger Verlauf:
+   oben das Dunkelblau, in dem der Preise-Himmel endet (#3F4D6F), unten das Himmelblau, mit dem das Kontakt-Bild oben beginnt.
+   Oben blendet er weich über den Preise-Himmel, unten reicht er um --ueber in den Kontakt hinein. */
+.sec-himmel--ablauf {
+  --himmel-oben: #6181B2;
+  --kante: url(/hero/kante-oben.png);   /* die oberste Zeile des Kontakt-Bildes, nach oben ausgeblendet: so gibt es dort keine Kante */
+  background: var(--kante) left bottom / 100% calc(var(--ueber) + 220px) no-repeat,
+    linear-gradient(180deg, #3F4D6F 0, #4A5B84 45%, var(--himmel-oben) calc(100% - var(--ueber)), var(--himmel-oben) 100%);
+  -webkit-mask-image: linear-gradient(rgba(0, 0, 0, 0) 0, #000 var(--ueber));
+  mask-image: linear-gradient(rgba(0, 0, 0, 0) 0, #000 var(--ueber));
+}
+@media (max-aspect-ratio: 4/5) { .sec-himmel--ablauf { --himmel-oben: #5677AA; --kante: url(/hero/kante-oben-hoch.png); } }   /* dort kommt das hohe Bild */
+
+.ablauf-reihe {
+  --abstand: clamp(36px, 4vw, 56px);
+  list-style: none; margin: clamp(28px, 3.6vw, 48px) 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--abstand);
+}
+.ablauf-karte {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 14px;
+  padding: clamp(24px, 2.6vw, 36px); border-radius: var(--radius-lg);
+  background: var(--tinte); color: var(--weiss); box-shadow: 0 30px 54px -22px rgba(10, 8, 30, .55);
+}
+/* die Wellen, wie bei den Preis-Karten; jede Karte mit eigenem Ausschnitt */
+.ablauf-karte::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: var(--welle, rgba(255, 255, 255, .12));
+  -webkit-mask: url(/muster/wellen.svg) var(--wx, 0px) var(--wy, 0px) / var(--wellen-gr) repeat;
+  mask: url(/muster/wellen.svg) var(--wx, 0px) var(--wy, 0px) / var(--wellen-gr) repeat;
+}
+.ablauf-karte:nth-child(1) { --wx: -480px;  --wy: -260px; }
+/* Die zwei weißen Karten (Entwurf, Auftrag): große Wellen auf jeder Breite, und je Breitenbereich eine eigene, nachgemessene Lage,
+   damit keine dünne Linie und keine Kante der Wellen durch eine Zeile läuft (sonst sieht die Schrift durchgestrichen aus). */
+.ablauf-karte--navy { --wellen-gr: 1800px 1350px; }
+.ablauf-karte:nth-child(2) { --wx: -488px; --wy: -1290px; }
+@media (max-width: 1389px) { .ablauf-karte:nth-child(2) { --wx: -552px; --wy: -1270px; } }
+@media (max-width: 1279px) { .ablauf-karte:nth-child(2) { --wx: -580px; --wy: -1262px; } }
+@media (max-width: 1229px) { .ablauf-karte:nth-child(2) { --wx: -180px; --wy: -1054px; } }
+@media (max-width: 1179px) { .ablauf-karte:nth-child(2) { --wx: -184px; --wy: -1058px; } }
+@media (max-width: 1129px) { .ablauf-karte:nth-child(2) { --wx: -232px; --wy: -1062px; } }
+@media (max-width: 999px)  { .ablauf-karte:nth-child(2) { --wx: -240px; --wy: -1066px; } }
+@media (max-width: 860px)  { .ablauf-karte:nth-child(2) { --wx: -76px;  --wy: -618px; } }
+@media (max-width: 675px)  { .ablauf-karte:nth-child(2) { --wx: -128px; --wy: -1030px; } }
+@media (max-width: 587px)  { .ablauf-karte:nth-child(2) { --wx: -84px;  --wy: -1086px; } }
+@media (max-width: 584px)  { .ablauf-karte:nth-child(2) { --wx: -180px; --wy: -1062px; } }
+@media (max-width: 365px)  { .ablauf-karte:nth-child(2) { --wx: -544px; --wy: -758px; } }
+.ablauf-karte:nth-child(3) { --wx: -172px; --wy: -554px; }
+@media (max-width: 860px)  { .ablauf-karte:nth-child(3) { --wx: -68px;  --wy: -618px; } }
+@media (max-width: 689px)  { .ablauf-karte:nth-child(3) { --wx: -88px;  --wy: -1086px; } }
+@media (max-width: 489px)  { .ablauf-karte:nth-child(3) { --wx: -232px; --wy: -1014px; } }
+@media (max-width: 419px)  { .ablauf-karte:nth-child(3) { --wx: -484px; --wy: -570px; } }
+@media (max-width: 404px)  { .ablauf-karte:nth-child(3) { --wx: -508px; --wy: -778px; } }
+.ablauf-karte:nth-child(4) { --wx: -160px;  --wy: -1020px; }
+
+.ablauf-karte__titel { margin: 0; font-weight: 800; font-size: clamp(1.45rem, 2.1vw, 1.95rem); line-height: 1.08; letter-spacing: -.03em; }
+.ablauf-karte__text { margin: 0; max-width: 34ch; font-weight: 500; font-size: clamp(1.05rem, 1.25vw, 1.18rem); line-height: 1.45; }
+
+/* Mitte: weiß, Wellen ganz dunkelblau, Schrift wechselt mit den Wellen (ohne Skript: hellblaue Wellen, schwarze Schrift) */
+.ablauf-karte--navy { --welle: #C8D3EA; background: #FFFFFF; color: var(--tinte); }
+.ablauf-karte--navy[data-wellen-schrift] { --welle: var(--navy); }
+.ablauf-karte--navy[data-wellen-schrift] :is(.ablauf-karte__titel, .ablauf-karte__text) {
+  color: transparent; -webkit-text-fill-color: transparent;
+  background: url(/muster/wellen-weiss.svg) calc(var(--wx) - var(--tx, 0px)) calc(var(--wy) - var(--ty, 0px)) / var(--wellen-gr) repeat, var(--tinte);
+  -webkit-background-clip: text; background-clip: text;
+}
+
+/* weiße runde Pfeile zwischen den Karten (auf dem Handy nach unten) */
+.ablauf-karte + .ablauf-karte::before {
+  content: ''; position: absolute; z-index: 2; top: 50%; left: calc(var(--abstand) / -2 - 23px);
+  width: 46px; height: 46px; margin-top: -23px; border-radius: 50%;
+  background: #FFFFFF url(/muster/pfeil.svg) center / 22px no-repeat;
+  box-shadow: 0 10px 24px -8px rgba(10, 8, 30, .6), 0 0 0 4px rgba(255, 255, 255, .28);
+}
+
+/* vier Karten im Quadrat (Lazar 20.12. spät: Schritt „Auftrag und Anzahlung“ dazu): der Pfeil vor der dritten Karte sitzt in der Mitte
+   zwischen allen vier Karten und zeigt von der zweiten schräg nach unten zur dritten */
+.ablauf-karte:nth-child(3)::before { top: calc(var(--abstand) / -2 - 23px); left: calc(100% + var(--abstand) / 2 - 23px); margin: 0; transform: rotate(135deg); }
+
+/* Ziel: „Online“ im Morgenblau, wie das letzte Feld der Zahlungsleiste */
+.ablauf-karte__online {
+  margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 18px 10px 14px; border-radius: var(--radius-pill);
+  background: var(--morgen); color: var(--tinte); font-weight: 800; font-size: 1.05rem; line-height: 1;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .55);
+}
+.ablauf-karte__online .ok { width: 18px; height: 18px; flex: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .rev-an .ablauf-reihe.is-in .ablauf-karte__online { animation: online-ein .6s cubic-bezier(.2, 1.5, .4, 1) 1.1s backwards; }
+}
+@keyframes online-ein { from { opacity: 0; transform: scale(.6); } }
+
+@media (max-width: 860px) {
+  .ablauf-reihe { grid-template-columns: minmax(0, 1fr); }
+  .ablauf-karte + .ablauf-karte::before { top: calc(var(--abstand) / -2 - 23px); left: 50%; margin: 0 0 0 -23px; transform: rotate(90deg); }
+  .ablauf-karte__text { max-width: none; }
+}
+
+/* ---------- Kontakt ---------- */
+#kontakt {
+  --bild-h: max(56.25vw, 100vh); --bild-h: max(56.25vw, 100svh);   /* Höhe des Bildes oben: mindestens ein Bildschirm, nie gestreckt */
+  --cody: clamp(84px, 7.6vw, 116px);
+  position: relative; border-top: 0; padding-top: 0; background: transparent;
+}
+.kontakt-himmel {
+  position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: #3F4D6F;
+  -webkit-mask-image: linear-gradient(rgba(0, 0, 0, 0) 0, #000 90px); mask-image: linear-gradient(rgba(0, 0, 0, 0) 0, #000 90px);
+}
+.kontakt-himmel__halt {
+  position: absolute; left: 0; right: 0; top: 0; height: var(--bild-h);
+  -webkit-mask-image: linear-gradient(#000 72%, rgba(0, 0, 0, 0) 100%); mask-image: linear-gradient(#000 72%, rgba(0, 0, 0, 0) 100%);
+}
+.kontakt-himmel__bild { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 30%; }
+
+/* unter Cody: links der Kasten, rechts die Notiz (auf schmalen Bildschirmen untereinander) */
+#kontakt .kontakt {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: 'mann mann' 'text form';
+  align-items: start; column-gap: clamp(24px, 3vw, 40px);
+}
+@media (max-width: 900px) { #kontakt .kontakt { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'mann' 'text' 'form'; } }
+/* Cody: klein, gerade, in der Mitte über den Wolken */
+#kontakt .kontakt__mann {
+  grid-area: mann; justify-self: center; width: var(--cody); height: auto; transform: none; filter: none;
+  margin: calc(var(--bild-h) * .52 - var(--cody) * .465) 0 calc(var(--bild-h) * .16);
+}
+#kontakt .kontakt__text { align-self: start; padding-bottom: 0; }
+#kontakt .kontakt__form { align-self: start; }
+@media (max-width: 900px) { #kontakt .kontakt__form { margin-top: clamp(28px, 4vw, 48px); } }
+
+/* der schwarze Kasten mit Wellen */
+#kontakt .kontakt__kasten { position: relative; isolation: isolate; border-radius: var(--radius-lg); box-shadow: 0 30px 54px -22px rgba(10, 8, 30, .6); --wx: -700px; --wy: -380px; }
+#kontakt .kontakt__kasten::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; background: rgba(255, 255, 255, .12);
+  -webkit-mask: url(/muster/wellen.svg) var(--wx) var(--wy) / var(--wellen-gr) repeat;
+  mask: url(/muster/wellen.svg) var(--wx) var(--wy) / var(--wellen-gr) repeat;
+}
+
+/* Knöpfe: WhatsApp grün-weiß wie bei Preise, Anrufen weiß */
+#kontakt .kontakt__knoepfe .btn { border: 0; border-radius: var(--radius-pill); font-weight: 800; color: var(--tinte); }
+#kontakt .kontakt__knoepfe .btn svg { color: var(--tinte); }
+#kontakt .kontakt__knoepfe .btn--akzent { background: var(--gruen); box-shadow: 0 0 0 3px #FFFFFF; }
+#kontakt .kontakt__knoepfe .btn--akzent::before {
+  inset: 0; transform: none; transition: none; background: rgba(255, 255, 255, .42);
+  -webkit-mask: url(/muster/wellen.svg) right -520px top -640px / 1100px 825px repeat; mask: url(/muster/wellen.svg) right -520px top -640px / 1100px 825px repeat;
+}
+#kontakt .kontakt__knoepfe .btn:not(.btn--akzent) { background: #FFFFFF; }
+#kontakt .kontakt__knoepfe .btn:focus-visible { outline: 3px solid var(--weiss); outline-offset: 4px; }
+@media (hover: hover) {
+  #kontakt .kontakt__knoepfe .btn--akzent:hover { background: #1FBF5B; color: var(--tinte); border: 0; }
+  #kontakt .kontakt__knoepfe .btn:not(.btn--akzent):hover { background: #E6EBF5; color: var(--tinte); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #kontakt .kontakt__knoepfe .btn { transition: background-color .2s ease, translate .25s cubic-bezier(.2, .9, .3, 1), scale .12s ease; }
+  #kontakt .kontakt__knoepfe .btn:hover { translate: 0 -2px; }
+  #kontakt .kontakt__knoepfe .btn:active { scale: .97; }
+}
+
+/* Anrufzeiten im Morgenblau statt Lila */
+#kontakt .kontakt__zeiten { background: var(--morgen); color: var(--tinte); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .55); }
+
+/* Instagram: weiße Fläche, Zeichen in den echten Instagram-Farben */
+#kontakt .griff { --beige: #FFFFFF; --tinte: #17110F; color: #17110F; box-shadow: none; }
+#kontakt .griff__icon { stroke: url(#griff-ig); }
+#kontakt .griff__icon circle:last-of-type { fill: url(#griff-ig); }
+@media (hover: hover) { #kontakt .griff:hover { background: #E6EBF5; } }
+
+#kontakt .kontakt__wer { border-radius: var(--radius-md); }
+
+/* Notiz: weiße Karte mit runden Ecken, Knöpfe als Kapseln */
+#kontakt .karte.notiz { border-radius: var(--radius-lg); box-shadow: 0 30px 54px -22px rgba(10, 8, 30, .6); }
+#kontakt .notiz textarea { border-radius: 14px; }
+/* die Notiz ist jetzt eine halbe Spalte: innen immer untereinander */
+#kontakt .notiz { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'titel' 'text' 'knopf' 'hinweis' 'direkt' 'klein'; }
+#kontakt .notiz.ist-danach { grid-template-areas: 'titel' 'danach' 'klein'; }
+#kontakt .notiz__direkt { padding: 16px 0 0; border-left: 0; border-top: 1.5px solid var(--strich); }
+#kontakt .notiz .btn { border-radius: var(--radius-pill); }
+#kontakt .kontakt__ohnejs, #kontakt .kontakt__ohnejs .link { color: #FFFFFF; }
+
+@media (max-width: 700px) {
+  #kontakt .kontakt__mann { margin-bottom: calc(var(--bild-h) * .12); }
+}

@@ -1,0 +1,187 @@
+/* ==========================================================================
+   Wellen hinter den vier Glas-Karten (ENTWURF 20.12.2026, noch nicht live)
+   Lazars Vorlage: Wellen-Bild, „nur die Farbe ändern, auf Blau-Weiß: helles Beige weiß, der dünne Strich hellblau,
+   das dicke bisschen dunkleres Blau“, und „es soll mehr als das Milchglas zu sehen sein“.
+   - Bild: public/muster/wellen.svg, eigene Zeichnung (werkzeug/wellen-erzeugen.py), nahtlos gekachelt, weißer Grund.
+   - Der Himmel aus meer.css bleibt im HTML, ist hier nur ausgeblendet (Klasse sec--wellen weg = alter Himmel zurück).
+   - Oben läuft das Blau vom unteren Rand des Start-Fotos weich in die Wellen aus, unten ins Weiß.
+   - Glas klarer: weniger Weiß, weniger Unschärfe, damit man die Wellen durch die Karten sieht.
+   ========================================================================== */
+.sec.sec--wellen {
+  background: #FFFFFF url(/muster/wellen.svg) 50% 0 / 2400px 1800px repeat;
+  padding-top: clamp(150px, 24vh, 260px);
+  padding-bottom: clamp(110px, 16vh, 200px);
+}
+.sec--wellen .meer { display: none; }
+.sec--wellen::before, .sec--wellen::after { content: ''; position: absolute; z-index: 0; left: 0; right: 0; pointer-events: none; }
+/* oben: beginnt 160 px über dem Abschnitt (deckt die Kante des Start-Fotos weich ab), dann Hero-Blau -> Himmelblau -> durchsichtig,
+   ohne Grau und ohne harte Stufe */
+.sec--wellen::before { top: -160px; height: calc(160px + clamp(170px, 26vh, 280px)); background: linear-gradient(180deg, rgba(63, 76, 111, 0) 0, rgba(63, 76, 111, .55) 90px, #43517A 160px, #7586AD 48%, rgba(169, 184, 216, .8) 74%, rgba(169, 184, 216, 0) 100%); }
+.sec--wellen::after { bottom: 0; height: clamp(110px, 16vh, 200px); background: linear-gradient(180deg, rgba(255, 255, 255, 0), #FFFFFF); }
+@media (max-width: 700px) { .sec.sec--wellen { background-size: 1400px 1050px; } }
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .sec--wellen .widget:not(.widget--stern) {
+    background: linear-gradient(150deg, rgba(255, 255, 255, .44) 0%, rgba(255, 255, 255, .28) 55%, rgba(255, 255, 255, .38) 100%);
+    -webkit-backdrop-filter: blur(6px) saturate(1.3); backdrop-filter: blur(6px) saturate(1.3);
+  }
+}
+
+/* ==========================================================================
+   ENTWURF B (20.12.2026 spät, Lazars Wunsch): der Wolkenhimmel bleibt hinter den Karten, die dünnen Linien in den Karten
+   fallen weg, die vier Glas-Karten tragen die Wellen. Schalter: Klasse sec--wellen-karten am Abschnitt.
+   Fassung „geätztes Glas“ (Lazar: „wirkt wie ein eingefügtes Bild“, „scharf, beim Drüberfahren ganz leicht beschlagen“,
+   „zu viel Weiß-Blau und das leichte Gelb“, „gut angepasst an den Hintergrund“):
+   - Die Wellen sind keine Farbe mehr, sondern klare Stellen im Milchglas: dort sieht man den Himmel dahinter.
+     Die Farbe kommt also immer aus dem Hintergrund. Kanten scharf, keine Unschärfe auf den Wellen.
+   - Ein einziges Muster läuft über alle vier Karten (src/glas.js setzt --wx/--wy je Karte), wie eine geätzte Scheibe,
+     die in vier Stücke geschnitten ist.
+   - Maus darüber: die klaren Stellen beschlagen ganz leicht (ein Hauch Weiß, kein Weichzeichner).
+   - Kein Gelb: das Licht oben auf dem Glas ist neutral weiß.
+   - Karte 3 (lila): dieselben Wellen als ganz leicht hellere Stellen im lila Glas.
+   ========================================================================== */
+.sec--wellen-karten { --wellen-gr: 1800px 1350px; }
+@media (max-width: 700px) { .sec--wellen-karten { --wellen-gr: 1100px 825px; } }
+
+/* klares Glas als Grund: wenig Weiß, der Himmel schimmert durch */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .sec--wellen-karten .widget:not(.widget--stern) {
+    background: rgba(236, 241, 255, .14);   /* ein Hauch kühles Weiß nimmt dem Himmel in den klaren Stellen den Pfirsich-/Gelbstich */
+    -webkit-backdrop-filter: blur(10px) saturate(.75); backdrop-filter: blur(10px) saturate(.75);
+  }
+}
+/* Milchglas überall, nur nicht in den Wellen (Rechteck minus Wellen) */
+.sec--wellen-karten .widget:not(.widget--stern) .widget__kopf::before {
+  inset: 0; opacity: 1; filter: none; transition: none;
+  background: rgba(255, 255, 255, .74);
+  -webkit-mask-image: linear-gradient(#000 0 0), url(/muster/wellen.svg);
+  -webkit-mask-size: 100% 100%, var(--wellen-gr);
+  -webkit-mask-repeat: no-repeat, repeat;
+  -webkit-mask-position: 0 0, var(--wx, 0px) var(--wy, 0px);
+  -webkit-mask-composite: xor;
+  mask-image: linear-gradient(#000 0 0), url(/muster/wellen.svg);
+  mask-size: 100% 100%, var(--wellen-gr);
+  mask-repeat: no-repeat, repeat;
+  mask-position: 0 0, var(--wx, 0px) var(--wy, 0px);
+  mask-composite: exclude;
+}
+/* beschlagen: nur die klaren Stellen, nur mit Maus darüber, ganz leicht */
+.sec--wellen-karten .widget:not(.widget--stern) .widget__kopf::after {
+  content: ''; position: absolute; inset: 0; z-index: -2; pointer-events: none; opacity: 0;
+  background: rgba(255, 255, 255, .2);
+  -webkit-mask: url(/muster/wellen.svg) var(--wx, 0px) var(--wy, 0px) / var(--wellen-gr) repeat;
+  mask: url(/muster/wellen.svg) var(--wx, 0px) var(--wy, 0px) / var(--wellen-gr) repeat;
+}
+@media (hover: hover) { .sec--wellen-karten .widget:not(.widget--stern):hover .widget__kopf::after { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) { .sec--wellen-karten .widget:not(.widget--stern) .widget__kopf::after { transition: opacity .7s ease; } }
+/* Licht oben auf dem Glas: neutral weiß statt gelblich */
+.sec--wellen-karten .widget:not(.widget--stern)::before {
+  background: radial-gradient(85% 70% at var(--sonne-x, 50%) -14%, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 66%);
+}
+/* Karte 3: die Wellen als ganz leicht hellere Stellen im lila Glas */
+.sec--wellen-karten .widget--stern .widget__kopf::before {
+  inset: 0; opacity: 1; filter: none; transition: none;
+  background: rgba(255, 255, 255, .07);
+  -webkit-mask: url(/muster/wellen.svg) var(--wx, 0px) var(--wy, 0px) / var(--wellen-gr) repeat;
+  mask: url(/muster/wellen.svg) var(--wx, 0px) var(--wy, 0px) / var(--wellen-gr) repeat;
+}
+
+/* ==========================================================================
+   ENTWURF C (20.12.2026 spät, Lazar: „mach das Weiße in Schwarz, sonst nix“): wie Entwurf B (geätztes Glas),
+   nur das weiße Milchglas der Karten 1, 2, 4 ist schwarzes Rauchglas. Schalter: Klasse sec--schwarz am Abschnitt (weg = Entwurf B).
+   Nötig, damit es lesbar bleibt: die Schrift direkt auf dem Glas wird hell (wie auf der lila Karte 3),
+   das schwarze Schild „Mit Betreuung“ wird weiß wie „Auf Anfrage“. Die kleinen Vorführungen bleiben unverändert.
+   ========================================================================== */
+.sec--schwarz .widget:not(.widget--stern) {
+  background: #1C1A21;   /* ohne Unschärfe-Unterstützung: deckend dunkel */
+  color: var(--weiss); border-color: rgba(255, 255, 255, .16);
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, .22), 0 2px 8px rgba(10, 8, 20, .18), 0 34px 64px -36px rgba(10, 8, 20, .7);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .sec--schwarz .widget:not(.widget--stern) { background: rgba(12, 11, 16, .64); }   /* klare Stellen: der Himmel schimmert dunkel durch */
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sec--schwarz .widget:not(.widget--stern):hover { box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, .26), 0 2px 8px rgba(10, 8, 20, .18), 0 44px 74px -36px rgba(10, 8, 20, .78); }
+}
+.sec--schwarz .widget:not(.widget--stern) .widget__kopf::before { background: rgba(14, 13, 18, .8); }        /* schwarzes Milchglas */
+.sec--schwarz .widget:not(.widget--stern) .widget__kopf::after { background: rgba(255, 255, 255, .07); }      /* beschlagen: ganz leicht heller */
+.sec--schwarz .widget:not(.widget--stern)::before { background: radial-gradient(85% 70% at var(--sonne-x, 50%) -14%, rgba(255, 255, 255, .1), rgba(255, 255, 255, 0) 66%); }
+.sec--schwarz .widget:not(.widget--stern)::after { background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, .1), rgba(255, 255, 255, 0) 62%); }
+.sec--schwarz .widget:not(.widget--stern) .widget__p { color: rgba(255, 255, 255, .94); }
+.sec--schwarz .widget:not(.widget--stern) .widget__nr { color: #FFE6F4; }
+.sec--schwarz .widget:not(.widget--stern) .widget__tag { background: var(--weiss); color: var(--tinte); }
+.sec--schwarz .widget:not(.widget--stern) :focus-visible { outline-color: var(--weiss); }
+.sec--schwarz .widget:not(.widget--stern) .demo { color: var(--tinte); }   /* die kleinen Vorführungen bleiben, wie sie waren (eigene helle Flächen, dunkle Schrift) */
+
+/* Entwurf C, Karte 3 (20.12.2026 spät, Lazar: „bei 03 das Lila zu normalem Weiß ohne Glaseffekt, Muster und Schleife
+   im gleichen Orange wie bei Claude, Schrift Rest schwarz“). Orange = #D97757; schwarze Schrift darauf 5,9 : 1.
+   „Schleife“ = das Schild „Neu gebucht“; der neue Termin im Kalender bekommt dasselbe Orange (gehört zusammen). */
+.sec--schwarz { --orange: #D97757; }
+.sec--schwarz .widget.widget--stern {
+  background: #FFFFFF; -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--tinte);
+  border-color: rgba(23, 17, 15, .1); box-shadow: 0 2px 8px rgba(10, 8, 20, .08), 0 34px 64px -36px rgba(10, 8, 20, .45);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sec--schwarz .widget.widget--stern:hover { box-shadow: 0 2px 8px rgba(10, 8, 20, .08), 0 44px 74px -36px rgba(10, 8, 20, .55); }
+}
+.sec--schwarz .widget.widget--stern::before, .sec--schwarz .widget.widget--stern::after { content: none; }   /* kein Glaslicht, kein Lichtfleck */
+.sec--schwarz .widget.widget--stern .widget__rand { display: none; }                                             /* kein Leuchtrand */
+.sec--schwarz .widget.widget--stern .widget__kopf::after { content: none; animation: none; }                    /* kein Schimmer */
+.sec--schwarz .widget.widget--stern .widget__kopf::before { background: var(--orange); }                        /* Wellen in Orange */
+.sec--schwarz .widget.widget--stern .widget__nr, .sec--schwarz .widget.widget--stern .widget__p { color: var(--tinte); }
+.sec--schwarz .widget.widget--stern .widget__tag { background: var(--tinte); color: var(--weiss); }
+.sec--schwarz .widget.widget--stern :focus-visible { outline-color: var(--tinte); }
+/* Kalender: weiße Fläche, graue Termine, schwarze Schrift */
+.sec--schwarz .widget--stern .woche { background: #FFFFFF; border-color: rgba(23, 17, 15, .14); }
+.sec--schwarz .widget--stern .woche::before { background: repeating-linear-gradient(180deg, rgba(23, 17, 15, .1) 0 1px, transparent 1px 30px); }
+.sec--schwarz .widget--stern .block { background: #F1EFEE; border-color: rgba(23, 17, 15, .14); color: var(--tinte); }
+.sec--schwarz .widget--stern .block--neu { background: var(--orange); border-color: var(--orange); box-shadow: 0 0 0 3px rgba(217, 119, 87, .25), 0 10px 22px -8px rgba(0, 0, 0, .3); }
+.sec--schwarz .widget--stern .termin__ok { background: var(--orange); color: var(--tinte); box-shadow: 0 0 0 3px #FFFFFF; }   /* weißer Rand: hebt das Schild von einer orangen Welle ab */
+.sec--schwarz .widget--stern .termin__ok svg { color: var(--tinte); }
+@media (prefers-reduced-motion: no-preference) {
+  .sec--schwarz .widget--stern .demo--termin.spielt .block--neu { animation: g-neu .6s cubic-bezier(.2, 1.35, .4, 1) 1.6s both, g-ring-orange 1s ease 2.05s both; }
+  @keyframes g-ring-orange {
+    0% { box-shadow: 0 0 0 0 rgba(217, 119, 87, .7), 0 10px 22px -8px rgba(0, 0, 0, .3); }
+    45% { box-shadow: 0 0 0 9px rgba(217, 119, 87, .18), 0 10px 22px -8px rgba(0, 0, 0, .3); }
+    100% { box-shadow: 0 0 0 3px rgba(217, 119, 87, .25), 0 10px 22px -8px rgba(0, 0, 0, .3); }
+  }
+}
+
+/* Entwurf C, die Frage unter den Karten (20.12.2026 spät, Lazar: „viel auffälliger, nicht glasig, gleicher Stil wie 03,
+   nur eine andere Form, in die Länge gezogen“): eine lange weiße Leiste über die ganze Breite, Kapselform,
+   orange Wellen wie Karte 3, große schwarze Frage, schwarzer Knopf. Die ganze Leiste ist der Link (WhatsApp). */
+.sec--schwarz .vier__frage {
+  position: relative; isolation: isolate; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 16px 28px; margin-top: clamp(14px, 1.6vw, 22px); min-height: clamp(104px, 10vw, 136px); padding: 22px clamp(22px, 3.4vw, 48px) 22px clamp(28px, 4.4vw, 64px);
+  border-radius: var(--radius-pill); background: #FFFFFF; border: 1px solid rgba(23, 17, 15, .1);
+  -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--tinte);
+  box-shadow: 0 2px 8px rgba(10, 8, 20, .08), 0 34px 64px -36px rgba(10, 8, 20, .45);
+}
+.sec--schwarz .vier__frage::before {   /* dieselben Wellen wie auf Karte 3, seit 20.12. spät in WhatsApp-Grün (Lazars Wunsch) */
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: #25D366;
+  -webkit-mask: url(/muster/wellen.svg) right -410px top -600px / var(--wellen-gr) repeat; mask: url(/muster/wellen.svg) right -410px top -600px / var(--wellen-gr) repeat;   /* am rechten Rand verankert: Wellen bleiben bei jeder Breite beim Knopf, keine Linie durch die Frage */
+}
+.sec--schwarz .vier__text { font-size: clamp(1.3rem, 2.3vw, 2rem); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; text-wrap: balance; }
+.sec--schwarz .vier__frage a {
+  display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; border-radius: var(--radius-pill);
+  background: var(--tinte); color: var(--weiss); font-size: 1.05rem; font-weight: 800; text-decoration: none; white-space: nowrap;
+  box-shadow: 0 0 0 3px #FFFFFF;   /* hebt den Knopf von einer orangen Welle ab, wie beim Schild auf Karte 3 */
+}
+.sec--schwarz .vier__frage a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }   /* die ganze Leiste ist klickbar */
+.sec--schwarz .vier__frage a:focus-visible { outline: 3px solid var(--tinte); outline-offset: 3px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sec--schwarz .vier__frage { transition: translate .3s cubic-bezier(.2, .9, .3, 1), box-shadow .3s ease; }
+  .sec--schwarz .vier__frage a, .sec--schwarz .vier__pfeil { transition: background-color .2s ease, translate .25s cubic-bezier(.2, .9, .3, 1), scale .12s ease; }
+  .sec--schwarz .vier__frage:hover { translate: 0 -2px; box-shadow: 0 2px 8px rgba(10, 8, 20, .08), 0 44px 74px -36px rgba(10, 8, 20, .55); }
+  .sec--schwarz .vier__frage:hover a { background: #2E2724; }
+  .sec--schwarz .vier__frage:hover .vier__pfeil { translate: 4px 0; }
+  .sec--schwarz .vier__frage:active a { scale: .97; }
+}
+@media (min-width: 701px) and (max-width: 960px) {   /* Tablet: Frage ist fast so breit wie die Leiste, Welle weiter nach rechts */
+  .sec--schwarz .vier__frage::before { -webkit-mask-position: right -660px top -600px; mask-position: right -660px top -600px; }
+}
+@media (max-width: 700px) {
+  .sec--schwarz .vier__frage { border-radius: 28px; padding: 24px 22px 22px; }
+  .sec--schwarz .vier__frage::before { -webkit-mask-position: -150px -300px; mask-position: -150px -300px; }
+  .sec--schwarz .vier__frage a { width: 100%; justify-content: center; padding: 16px 16px; font-size: .95rem; line-height: 1.25; white-space: normal; text-align: center; text-wrap: balance; }   /* längerer Text „… auf WhatsApp“: passt am Handy in eine Zeile, bei 320 px in zwei */
+}
