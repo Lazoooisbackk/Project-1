@@ -9,7 +9,7 @@ if (sek && !ruhig) {
   const wurzel = document.documentElement;
   const kiesel = baueKiesel(sek);
   const klick = baueKlick(sek);
-  let p = -1, a = -1, offen = false;
+  let p = -1, a = -1, t = -1, g = -1, offen = false;
   const rechne = () => {
     offen = false;
     const r = sek.getBoundingClientRect();
@@ -17,6 +17,19 @@ if (sek && !ruhig) {
     const neu = Math.min(1, Math.max(0, -r.top / weg));
     /* Ausgang (20.12.): wenn der Abschnitt nach oben wegscrollt, schließt sich der Kiesel. 0 = Abschnitt endet unten am Bildschirm, 1 = 32 % weiter */
     const raus = Math.min(1, Math.max(0, (innerHeight - r.bottom) / (innerHeight * 0.32)));
+    /* Himmel (20.12. spät): s = wie weit die Oberkante des Abschnitts über dem Bildschirmrand ist, in Bildschirmhöhen (negativ = kommt noch).
+       Gebäude: ganz da, bis die Oberkante 30 % unter dem oberen Rand ist; ganz weg, sobald die Bühne oben steht (s = 0).
+       Danach bleibt nur die Morgendämmerung, bis das Arbeitsfoto (.proj__grund, ab p = .05) sie zudeckt.
+       Oberer Rand: weicher Übergang aus dem Lila, so lang wie der Abstand der Oberkante zum Bildschirmrand (höchstens 24 % der Höhe):
+       er wird kürzer, je näher die Bühne nach oben kommt, und ist 0, wenn sie steht. So gibt es nie eine harte Kante. */
+    const s = -r.top / innerHeight;
+    const tuerme = Math.min(1, Math.max(0, -s / 0.3));
+    const rand = Math.round(Math.min(innerHeight * 0.24, Math.max(0, r.top)));
+    if (Math.abs(tuerme - t) > 0.0005 || rand !== g) {
+      t = tuerme; g = rand;
+      sek.style.setProperty('--tuerme', t.toFixed(4));
+      sek.style.setProperty('--rand', g + 'px');
+    }
     /* solange das Projekt den Bildschirm füllt, blendet die fliegende cody-Wolke aus (Lazars Wunsch 19.12.) */
     wurzel.classList.toggle('im-projekt', r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.5);
     if (Math.abs(neu - p) < 0.0005 && Math.abs(raus - a) < 0.0005) return;

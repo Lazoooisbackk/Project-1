@@ -1,7 +1,7 @@
 /* ==========================================================================
    „Diese Probleme löse ich.“ als Milchglas-Widgets über dem Himmel (Entwurf 2, 19.12.2026: „kreativer, nicht so basic“)
    - Vier Glaskarten liegen direkt auf dem Himmel (meer.css). Das Glas fängt das Licht aus der Mitte ein (--sonne-x),
-     trägt eine große, eingeätzte Nummer und bekommt unter dem Mauszeiger eine leuchtende Kante.
+     und bekommt unter dem Mauszeiger eine leuchtende Kante. (Die großen eingeätzten Nummern 01–04 sind seit 20.12. weg, Lazars Wunsch.)
    - Jede Karte zeigt die Lösung als kleine Szene mit Tiefe:
      1. Suche: Ergebnisse liegen als Stapel, „Ihr Betrieb“ steigt von hinten nach vorn und leuchtet auf.
      2. WhatsApp: Nachrichten stapeln sich, ein Tipp auf den grünen Knopf schickt die vorbereitete Nachricht in den Stapel.
@@ -46,6 +46,7 @@
 @media (min-width: 1200px) {
   .widget--breit { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); column-gap: clamp(28px, 3vw, 48px); row-gap: 10px; align-content: center; }
   .widget--breit > :not(.demo) { grid-column: 1; }
+  .widget--breit > .widget__rand { grid-column: auto; }   /* Leuchtrand (absolut) läuft um die ganze Karte, nicht nur um die Textspalte (Fehler bis 20.12., auf schwarzem Glas als Strich sichtbar) */
   .widget--breit > .demo { grid-column: 2; grid-row: 1 / span 4; align-self: center; margin-top: 0; padding-top: 0; }
 }
 /* Licht aus der Mitte auf dem Glas */
@@ -57,12 +58,6 @@
 .widget::after {
   content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .35s ease;
   background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 62%);
-}
-/* große Nummer, ins Glas geätzt (oben rechts, vom Rand angeschnitten) */
-.widget__gross {
-  position: absolute; z-index: -1; top: -.2em; right: -.04em; pointer-events: none; user-select: none;
-  font-weight: 800; font-size: clamp(6.5rem, 11vw, 11rem); line-height: 1; letter-spacing: -.06em;
-  color: rgba(255, 255, 255, .3); -webkit-text-stroke: 1.5px rgba(255, 255, 255, .7);
 }
 /* leuchtende Kante, folgt dem Zeiger (nur der Rand, das Innere bleibt frei) */
 .widget__rand {
@@ -76,8 +71,47 @@
   .widget:hover::after, .widget:hover .widget__rand { opacity: 1; }
 }
 
+/* ---------- Muster im Glas (20.12.2026, Lazars Wünsche: „kleine Muster im Hintergrund der Widgets“,
+   dann „durcheinander und spiralmäßig“, dann „mehr sichtbar, eine dezente Farbe, die wir noch nicht haben, 02 und 04 wie 01“) ----------
+   Farben (20.12.: „in dem Blau wie auf meiner Hero und dem Gelb wie die Sonne, pro Strich beide Farben, sehr wenig Gelb“):
+   jeder Strich hat seinen eigenen Verlauf aus Hero-Blau #4E648E, hellem Himmelblau #A9B8D8 und an der Spitze Sonnengelb #F0C27A.
+   Die gelbe Spitze zeigt zum Lichtpunkt. Auf der violetten Karte 3 ist das Raster hellblau und nur am Lichtpunkt gelb.
+   1. Suche: Wirbel aus Spiral-Armen (public/muster/wirbel.svg)
+   2. WhatsApp: weite, wackelige Schnecken-Spiralen (public/muster/schnecke.svg)
+   3. Termine: Kalender-Raster (public/muster/raster.svg)
+   4. Aktuell: Bögen, die sich um die Mitte drehen (public/muster/boegen.svg)
+   Die Bilder sind 1400 px groß, ihre Mitte liegt auf dem Lichtpunkt der Karte (--sonne-x: 96 % oder 4 %, am Handy oben mittig).
+   Das Muster liegt unter Licht, Nummer und Text, ist am Lichtpunkt am deutlichsten und läuft zur anderen Seite aus.
+   Unter dem Mauszeiger wird es etwas deutlicher. Die Kopfzeile ist nicht positioniert,
+   darum füllt ihr ::before die ganze Karte (wie der Schimmer auf Karte 3).
+   Kontrast: schlechtester Pixel unter jeder Textzeile, gemessen bei 1440, 1024, 390 px mit werkzeug/glas-kontrast.py
+   (seit 20.12. spät korrigiert: liest color(srgb …) und halbdurchsichtige Schrift richtig; frühere Werte waren zu gut).
+   Entwurf C (schwarzes geätztes Glas, src/styles/wellen.css): Fließtext mind. 5,67 : 1, Nummern 6,20, Zitat 5,98, Überschriften 5,59.
+   Zum Vergleich die Live-Seite (PR #24): Fließtext 6,64, Überschriften 3,42 (große Schrift, Grenze 3). */
+@property --muster-zeiger { syntax: '<number>'; inherits: true; initial-value: 0; }
+.widget__kopf::before {
+  content: ''; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background-repeat: no-repeat; background-size: 1400px 1400px;
+  -webkit-mask: radial-gradient(130% 100% at var(--sonne-x, 50%) 0%, #000 0%, rgba(0, 0, 0, .6) 45%, rgba(0, 0, 0, 0) 88%),
+                radial-gradient(210px circle at var(--mx, 50%) var(--my, 0%), rgba(0, 0, 0, var(--muster-zeiger)), rgba(0, 0, 0, 0) 75%);
+  mask: radial-gradient(130% 100% at var(--sonne-x, 50%) 0%, #000 0%, rgba(0, 0, 0, .6) 45%, rgba(0, 0, 0, 0) 88%),
+        radial-gradient(210px circle at var(--mx, 50%) var(--my, 0%), rgba(0, 0, 0, var(--muster-zeiger)), rgba(0, 0, 0, 0) 75%);
+  transition: --muster-zeiger .4s ease;
+}
+/* Lichtpunkt rechts (96 %): Bildmitte 28 px vor der rechten Kante. Lichtpunkt links (4 %): 28 px nach der linken Kante. */
+.widget--suche .widget__kopf::before { background-image: url(/muster/wirbel.svg); background-position: right -672px top -700px; }
+.widget--chat .widget__kopf::before { background-image: url(/muster/schnecke.svg); background-position: left -672px top -700px; }
+.widget--zeiten .widget__kopf::before { background-image: url(/muster/boegen.svg); background-position: left -672px top -700px; }
+.widget--termin .widget__kopf::before { background-image: url(/muster/raster.svg); background-size: 1400px 1800px; background-position: right -672px top -700px; }
+@media (max-width: 700px) { .widget--suche .widget__kopf::before, .widget--chat .widget__kopf::before, .widget--termin .widget__kopf::before, .widget--zeiten .widget__kopf::before { background-position: center top -700px; } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .widget:hover { --muster-zeiger: 1; }
+}
+
 .widget__kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 26px; }
 .widget__nr { font: 700 .78rem var(--mono); letter-spacing: .08em; color: var(--akzent-text); }
+.widget__kopf > .widget__tag:only-child { margin-left: auto; }   /* Karte ohne Nummer: Schild bleibt rechts */
+.widget__kopf:empty { min-height: 0; margin-bottom: -10px; }   /* Karte ohne Nummer und Schild (seit 20.12.): die Kopfzeile bleibt nur als Ebene für Glas und Muster, nimmt keinen Platz */
 .widget__tag { padding: 4px 12px; border-radius: var(--radius-pill); background: var(--tinte); color: var(--weiss); font-size: .8rem; font-weight: 800; letter-spacing: .02em; white-space: nowrap; }
 .widget__t { margin-top: 2px; font-weight: 800; font-size: clamp(1.6rem, 2.5vw, 2.35rem); line-height: 1; letter-spacing: -.04em; text-wrap: balance; }
 .widget__nervt { font-weight: 700; }
@@ -91,7 +125,6 @@
 }
 .widget--stern::before { background: radial-gradient(85% 70% at var(--sonne-x, 50%) -14%, rgba(255, 214, 236, .32), rgba(255, 214, 236, 0) 66%); }
 .widget--stern::after { background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 62%); }
-.widget--stern .widget__gross { color: rgba(255, 255, 255, .05); -webkit-text-stroke: 1.5px rgba(255, 255, 255, .24); }
 .widget--stern .widget__rand { background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), #FFD3EC, rgba(255, 211, 236, 0) 70%); }
 .widget--stern .widget__nr { color: var(--akzent-hell); }
 .widget--stern .widget__tag { background: var(--weiss); color: var(--tinte); }
@@ -187,11 +220,11 @@
 .woche__tag { grid-row: 1; align-self: center; text-align: center; font-size: .72rem; font-weight: 800; opacity: .85; }
 .woche__tag:nth-child(1) { grid-column: 2; } .woche__tag:nth-child(2) { grid-column: 3; } .woche__tag:nth-child(3) { grid-column: 4; }
 .woche__tag:nth-child(4) { grid-column: 5; } .woche__tag:nth-child(5) { grid-column: 6; }
-.woche__zeit { grid-column: 1; align-self: start; margin-top: -2px; font: 700 .64rem var(--mono); opacity: .7; }
+.woche__zeit { grid-column: 1; align-self: start; margin-top: -2px; font: 700 .7rem var(--sans); font-variant-numeric: tabular-nums; opacity: .7; }   /* Seitenschrift statt Code-Schrift (Lazar 20.12.) */
 .woche__zeit--1 { grid-row: 2; } .woche__zeit--3 { grid-row: 4; } .woche__zeit--5 { grid-row: 6; }
 .block {
   position: relative; display: flex; align-items: flex-start; min-width: 0; overflow: hidden; padding: 5px 5px 0; border-radius: 7px;
-  background: rgba(255, 255, 255, .2); border: 1px solid rgba(255, 255, 255, .3); color: #FFFFFF; font: 700 .62rem var(--mono); white-space: nowrap;
+  background: rgba(255, 255, 255, .2); border: 1px solid rgba(255, 255, 255, .3); color: #FFFFFF; font: 700 .7rem var(--sans); font-variant-numeric: tabular-nums; white-space: nowrap;
 }
 .b1 { grid-area: 2 / 2 / span 2; } .b2 { grid-area: 5 / 2; } .b3 { grid-area: 3 / 3 / span 2; } .b4 { grid-area: 2 / 4; }
 .b5 { grid-area: 6 / 4; } .b6 { grid-area: 4 / 6 / span 2; } .b7 { grid-area: 7 / 6; }

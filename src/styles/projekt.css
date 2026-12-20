@@ -5,14 +5,34 @@
    Ohne Skript oder bei „weniger Bewegung“: Endzustand, nichts klebt fest.
    Lazars Wünsche 19.12.: Hintergrund-Wort voll in OUNJI-Lila, echtes Instagram-Logo, Info ohne Kasten, keine Adresse in der Fensterleiste. */
 
-.proj { --creme: #F6F4DA; --ounji: #816C93; --links: clamp(230px, 22vw, 340px); --p: 1; position: relative; }
+.proj { --creme: #F6F4DA; --ounji: #816C93; --links: clamp(230px, 22vw, 340px); --p: 1; --tuerme: 1; --rand: 24svh; position: relative; }
 .js .proj[data-proj-an] { height: 320svh; }
 
 .proj__buehne { position: relative; min-height: 100svh; overflow: clip; display: grid; place-items: center; padding: calc(var(--nav-h) + 40px) var(--pad) 48px; }
 .js .proj[data-proj-an] .proj__buehne { position: sticky; top: 0; height: 100svh; padding: calc(var(--nav-h) + 28px) var(--pad) 28px; }
 
-/* Grund: von durchsichtig (Pflaume der Seite scheint durch) zu OUNJI-Creme */
-.proj__grund { position: absolute; inset: 0; z-index: 0; background: var(--creme); opacity: calc(min(1, var(--p) / .32)); }
+/* Himmel wie im Hero (20.12. spät, Lazars Wunsch): zwei deckungsgleiche Fotos übereinander, oben mit Gebäuden, unten ohne.
+   --tuerme (projekt.js): 1 beim Hereinscrollen, 0 sobald die Bühne steht → die Gebäude lösen sich auf, die Morgendämmerung bleibt.
+   --rand: Länge des weichen Übergangs oben, solange der Himmel noch hereinkommt (projekt.js; 0, sobald die Bühne oben steht).
+   Unten läuft er aus wie im Hero. Danach deckt das Arbeitsbild (.proj__grund) alles zu. Ohne Skript oder bei „weniger Bewegung“ liegt der Grund schon darüber. */
+.proj__himmel { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;   /* --tuerme und --rand erbt er vom Abschnitt (projekt.js) */
+  -webkit-mask-image: linear-gradient(rgba(0, 0, 0, 0) 0, #000 var(--rand), #000 74%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(rgba(0, 0, 0, 0) 0, #000 var(--rand), #000 74%, rgba(0, 0, 0, 0) 100%); }
+.proj__himmel-bild { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 20%; }   /* wie im Hero */
+.proj__tuerme { opacity: var(--tuerme); }
+/* unter dem weichen oberen Rand: dasselbe Dämmerungsblau, in das der Abschnitt darüber ausläuft. So scheint kein Lila durch. */
+.proj__buehne::before { content: ""; position: absolute; left: 0; right: 0; top: 0; z-index: 0; height: calc(var(--rand) + 2px); background: #4C6392; pointer-events: none; }   /* = Himmel oben mit Schleier, = Ende des Verlaufs in meer.css */
+/* oben nur ein leichter Schleier (20.12. noch später, vorher .5: das gab einen dunklen Streifen zwischen hellem Himmel oben und unten).
+   „Meine Arbeit“ in Creme bleibt lesbar durch den weichen Schatten der Schrift (gemessen mind. 3 : 1). */
+.proj__himmel::before { content: ""; position: absolute; inset: 0; z-index: 1;
+  background: radial-gradient(ellipse 46vw 36vh at 0 0, rgba(22, 14, 46, .34), rgba(22, 14, 46, 0)),   /* nur oben links hinter „Meine Arbeit“, kein Streifen über die ganze Breite */
+    linear-gradient(180deg, rgba(22, 14, 46, .25) 0%, rgba(22, 14, 46, .15) 22%, rgba(22, 14, 46, 0) 40%); }
+.proj__titel { text-shadow: 0 2px 22px rgba(20, 30, 70, .5); }
+.proj:not([data-proj-an]) .proj__himmel { display: none; }   /* ohne Skript oder bei „weniger Bewegung“ liegt das Foto ohnehin darüber: Himmel gar nicht erst laden */
+.proj__himmel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 12, 36, 0) 46%, rgba(40, 14, 44, .6) 80%, rgba(52, 16, 50, .85) 100%); }   /* wie im Hero */
+
+/* Grund: das Arbeitsbild. Kommt erst, wenn die Gebäude weg sind (ab p = .05), und deckt bei p = .25 den Himmel ganz zu */
+.proj__grund { position: absolute; inset: 0; z-index: 0; background: var(--creme); opacity: calc(min(1, max(0, (var(--p) - .05) / .2))); }
 
 /* großes Wort im Hintergrund in OUNJI-Lila; die Box ist genau so breit wie das Wort (für das Foto darin) */
 .proj__riesig { position: absolute; z-index: 1; left: 50%; top: 52%; width: max-content; margin: 0; white-space: nowrap; pointer-events: none;

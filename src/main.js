@@ -75,7 +75,7 @@ if (startBild && zielBild && !ruhig) {
     return {
       x: mix(mix(a.left + a.width / 2, fx, ab), zx, an),
       y: mix(mix(a.top + a.height / 2, fy, ab), zy, an) - grenze(tempo * 0.08, vh * 0.14) * frei,   // beim schnellen Scrollen zieht es sie kurz mit, dann sinkt sie zurück
-      r: mix(mix(0, fr, ab), 7, an) + grenze(tempo * 0.005, 7) * frei,
+      r: mix(mix(0, fr, ab), 0, an)   /* landet gerade (Lazar 20.12. spät: Cody beim Kontakt klein und gerade) */ + grenze(tempo * 0.005, 7) * frei,
       k: mix(1, zielBild.offsetWidth / b0, an),
       frei,
     };
