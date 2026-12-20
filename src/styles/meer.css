@@ -1,0 +1,101 @@
+/* ==========================================================================
+   „Diese Probleme löse ich.“ über den Wolken (Entwurf 19.12.2026, Lazars Wunsch)
+   - Start: unten kein Lila mehr. Die Wolken laufen unscharf weiter in den Abschnitt hinein.
+   - Abschnitt: derselbe Himmel. Beim Scrollen bleibt der Himmel kurz stehen, die dunklen Wolken sinken nach unten weg,
+     die Wolken liegen nur noch unten als Meer (wie im Start-Foto), und aus der Mitte steigt warmes, weiches Licht auf
+     (Fassung 3, 19.12. spät: „Sonne weg machen, nur Licht da lassen“ – keine Scheibe, keine Strahlen, kein heller Punkt).
+     Fährt der Kasten darüber, leuchtet das Licht rundherum hervor.
+   - Bilder: nur aus dem Hero-Foto gerechnet (public/himmel/, Skript: /Users/Lazo99/Lazo-studio/.tools/himmel/textur.py), kein neues KI-Bild.
+   - Bewegt werden nur translate und opacity. Ohne Bewegung (reduced motion) steht alles ruhig.
+   ========================================================================== */
+
+/* ---------- Start: unten kein Lila, das Foto bleibt bis zum Rand deckend ---------- */
+.hero--himmel .himmel { -webkit-mask-image: none; mask-image: none; }
+.hero--himmel .himmel::after { content: none; }
+
+/* ---------- Abschnitt ---------- */
+.sec.sec--meer {
+  position: relative; isolation: isolate;
+  border-top: 0;                                            /* die weiße Linie zwischen Start und Abschnitt fällt weg */
+  padding-top: clamp(260px, 70vh, 760px);                   /* erst Himmel und Licht, dann kommen die Karten */
+  padding-bottom: clamp(200px, 40vh, 440px);                /* unten Platz, damit der Himmel weich ins Lila der Seite übergeht */
+}
+.sec--meer + .sec, .sec--meer + section { border-top: 0; }
+.sec--meer .kasten { box-shadow: 0 46px 90px -44px rgba(34, 38, 78, .62), 0 2px 10px rgba(34, 38, 78, .08); }
+
+/* Der Himmel beginnt 40vh oberhalb des Abschnitts, also über dem unteren Teil des Starts, und blendet dort weich ein. */
+.meer {
+  position: absolute; z-index: 0; left: 0; right: 0; top: -40vh; bottom: 0;
+  overflow: clip; pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 30vh, #000 calc(100% - 38vh), transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 30vh, #000 calc(100% - 38vh), transparent 100%);
+}
+/* Fenster: so hoch wie der Bildschirm, bleibt beim Scrollen stehen (sticky), der Kasten fährt darüber */
+.meer__fenster { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
+.meer__fenster > * { position: absolute; left: 0; right: 0; }
+
+/* 1. Grund: Himmel, oben Blau wie im Start-Foto, zur Mitte warm, unten Flieder */
+.meer__grund {
+  top: 0; bottom: 0;
+  background: linear-gradient(180deg, #93A0C6 0%, #B8B8D3 22%, #DCCBCF 40%, #EBD8CB 52%, #D7C6CB 66%, #AFA5C3 82%, #8F8AB0 100%);
+}
+
+/* 2. Licht in der Mitte: ein weiter, flacher, warmer Schein ohne hellen Punkt (keine Sonnenscheibe, keine Strahlen) */
+.meer__sonne { left: calc(50% - 60vmax); right: auto; top: calc(38% - 60vmax); width: 120vmax; height: 120vmax; translate: 0 32vh; }
+.meer__sonne > i { position: absolute; inset: 0; border-radius: 50%; }
+.sonne__hof { background: radial-gradient(closest-side, rgba(255, 236, 206, .52) 0%, rgba(255, 233, 204, .46) 24%, rgba(255, 228, 202, .28) 50%, rgba(255, 222, 200, .09) 76%, rgba(255, 218, 200, 0) 100%); opacity: .6; }
+
+/* 3. + 4. Wolken nur noch unten als Meer (wie im Start-Foto): oben frei, die Kante sinkt beim Scrollen mit nach unten */
+.meer__wolken { top: -32vh; height: calc(100% + 64vh); background: url(/himmel/meer-wolken.webp) 50% 0 / cover no-repeat; }
+.meer__wolken--fern {
+  opacity: .9; translate: 0 -12vh;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent 46%, rgba(0, 0, 0, .55) 58%, #000 72%);
+  mask-image: linear-gradient(180deg, transparent 0, transparent 46%, rgba(0, 0, 0, .55) 58%, #000 72%);
+}
+.meer__wolken--nah {
+  top: -50vh; height: calc(100% + 100vh); transform: scaleX(-1); background-position: 30% 0; opacity: .35; translate: 0 -20vh;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent 58%, #000 80%);
+  mask-image: linear-gradient(180deg, transparent 0, transparent 58%, #000 80%);
+}
+/* 5. Nebel: die dunklen Wolken vom unteren Rand des Start-Fotos, gespiegelt. Oben deckend, nach unten durchsichtig.
+   Zweimal: „steht“ bleibt oben und löst sich nur auf (deckt die Naht zum Start), „sinkt“ hat oben einen weichen Rand und fährt nach unten weg. */
+.meer__nebel { top: 0; height: 72%; background: url(/himmel/meer-nebel.webp) 50% 0 / cover no-repeat; }
+.meer__nebel--sinkt { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 38%); mask-image: linear-gradient(180deg, transparent 0, #000 38%); }
+/* 6. Schein vor allem: das Licht strahlt durch den Dunst (aufhellen, nie abdunkeln) */
+.meer__schein {
+  top: -20vh; height: 140vh; mix-blend-mode: screen; opacity: .25;
+  background: radial-gradient(56vmax 44vmax at 50% 42%, rgba(255, 234, 196, .55), rgba(255, 228, 196, .22) 45%, rgba(255, 220, 196, 0) 100%);
+}
+
+/* ---------- Bewegung beim Scrollen ----------
+   Zeitleiste = der Himmel selbst (.meer). entry: er kommt von unten herein; contain: er füllt den Bildschirm (Fenster steht);
+   exit: er geht oben hinaus. Dieselben Werte stehen in src/meer.js (Ersatz für Browser ohne CSS-Scroll-Zeitleiste). */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .meer { view-timeline: --meer block; view-timeline-inset: 0px; }   /* inset 0: sonst zählt der Abstand für die Kopfleiste (scroll-padding) mit, und die Bewegung beginnt nicht genau, wenn das Fenster steht */
+    .meer__wolken--fern { animation: meer-fern linear both; animation-timeline: --meer; animation-range: entry 0% contain 100%; }
+    .meer__wolken--nah  { animation: meer-nah linear both;  animation-timeline: --meer; animation-range: entry 0% contain 100%; }
+    .meer__nebel--steht { animation: meer-steht linear both; animation-timeline: --meer; animation-range: contain 0% contain 14%; }
+    .meer__nebel--sinkt { animation: meer-sinkt linear both; animation-timeline: --meer; animation-range: contain 0% contain 26%; }
+    .meer__sonne        { animation: sonne-steigt linear both; animation-timeline: --meer; animation-range: contain 0% contain 34%; }
+    .sonne__hof         { animation: sonne-hof linear both; animation-timeline: --meer; animation-range: contain 0% contain 34%; }
+    .meer__schein       { animation: meer-schein linear both; animation-timeline: --meer; animation-range: contain 0% contain 34%; }
+  }
+}
+@keyframes meer-fern  { from { translate: 0 -12vh; } to { translate: 0 24vh; } }
+@keyframes meer-nah   { from { translate: 0 -20vh; opacity: .35; } to { translate: 0 45vh; opacity: .25; } }
+@keyframes meer-steht { from { opacity: 1; } to { opacity: 0; } }
+@keyframes meer-sinkt { from { translate: 0 0; opacity: 1; } to { translate: 0 48vh; opacity: 0; } }
+@keyframes sonne-steigt { from { translate: 0 32vh; } to { translate: 0 0; } }
+@keyframes sonne-hof  { from { opacity: .6; } to { opacity: 1; } }
+@keyframes meer-schein { from { opacity: .25; } to { opacity: .7; } }
+
+/* Ohne Bewegung: kein stehendes Fenster, der Himmel liegt hinter dem ganzen Abschnitt, das Licht steht schon oben */
+@media (prefers-reduced-motion: reduce) {
+  .meer__fenster { position: absolute; inset: 0; height: auto; }
+  .meer__nebel { height: 60vh; }
+  .meer__nebel--sinkt { display: none; }
+  .meer__sonne { top: calc(30% - 60vmax); translate: none; }
+  .sonne__hof { opacity: 1; }
+  .meer__schein { opacity: .55; }
+}
