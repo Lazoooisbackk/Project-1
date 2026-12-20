@@ -69,3 +69,22 @@ if (!ruhig && karten.length && 'IntersectionObserver' in window) {
     });
   }
 }
+
+/* Entwurf B „geätztes Glas“ (src/styles/wellen.css): ein durchgehendes Wellen-Muster über alle vier Karten.
+   Jede Karte bekommt ihren Abstand zum Raster als --wx/--wy, damit ihr Ausschnitt genau dort weitergeht, wo die Nachbarkarte aufhört.
+   Nur Position, keine Bewegung: läuft auch mit „weniger Bewegung“. Ohne JS zeigt jede Karte das Muster ab ihrer eigenen Ecke. */
+const raster = document.querySelector('.sec--wellen-karten .widgets');
+if (raster) {
+  const setzen = () => {
+    const r = raster.getBoundingClientRect();
+    raster.querySelectorAll('.widget').forEach((k) => {
+      const kr = k.getBoundingClientRect();
+      k.style.setProperty('--wx', `${Math.round(r.left - kr.left)}px`);
+      const ty = parseFloat(getComputedStyle(k).translate.split(' ')[1]) || 0;   // Karte gerade angehoben (Maus): ohne die 2 px messen
+      k.style.setProperty('--wy', `${Math.round(r.top - kr.top + ty)}px`);
+    });
+  };
+  setzen();
+  if ('ResizeObserver' in window) new ResizeObserver(setzen).observe(raster);
+  else addEventListener('resize', setzen);
+}
