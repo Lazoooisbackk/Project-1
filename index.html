@@ -11,6 +11,8 @@
 <link rel="stylesheet" href="/src/styles/main.css">
 <link rel="stylesheet" href="/src/styles/projekt.css">
 <link rel="stylesheet" href="/src/styles/hero-himmel.css">
+<link rel="stylesheet" href="/src/styles/meer.css">
+<link rel="stylesheet" href="/src/styles/glas.css">
 <title>Webdesign Wien für lokale Betriebe – Open codey</title>
 <!-- Die Preise stehen auch hier, in den Daten für Google weiter unten und in public/llms.txt. Ändert sich ein Preis, überall mitziehen. -->
 <meta name="description" content="Websites für Betriebe in Wien und Umgebung: Onepager ab 600 €, Entwurf in 5 Werktagen, fertig in 3 Wochen. Neue Seiten mit eigenem Code, Erstgespräch kostenlos.">
@@ -37,6 +39,8 @@
      Ohne die Klasse zeigt projekt.css Variante A (Foto in den OUNJI-Buchstaben), mit class="hg-b" Variante B. -->
 <script type="module" src="/src/main.js"></script>
 <script type="module" src="/src/projekt.js"></script>
+<script type="module" src="/src/meer.js"></script>
+<script type="module" src="/src/glas.js"></script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -89,21 +93,95 @@
   </section>
 
   <!-- ========== Leistungen: die Probleme, die ich löse ========== -->
-  <section class="sec" id="leistungen" aria-labelledby="h-leistungen">
-    <div class="wrap"><div class="kasten kasten--weiss">
+  <section class="sec sec--meer sec--glas" id="leistungen" aria-labelledby="h-leistungen">
+    <!-- Himmel über den Wolken (src/styles/meer.css): reiner Schmuck, Bilder aus dem Start-Foto gerechnet -->
+    <div class="meer" aria-hidden="true"><div class="meer__fenster"><div class="meer__grund"></div><div class="meer__sonne"><i class="sonne__hof"></i></div><div class="meer__wolken meer__wolken--fern"></div><div class="meer__wolken meer__wolken--nah"></div><div class="meer__nebel meer__nebel--sinkt"></div><div class="meer__nebel meer__nebel--steht"></div><div class="meer__schein"></div></div></div>
+    <div class="wrap">
       <div class="sec__kopf">
         <h2 class="sec__title" id="h-leistungen">Diese Probleme löse ich.</h2>
         <p class="sec__lead">Damit Sie sich um Ihren Betrieb kümmern können.</p>
       </div>
 
-      <ul class="probleme" data-rev-gruppe>
-        <li class="problem"><h3 class="problem__t">Gefunden werden.</h3><div class="problem__text"><p class="problem__nervt"><span class="sr-only">Das Problem: </span>„Bei Google finde ich Sie nicht.“</p><p class="problem__p">Ihre Seite ist so gebaut, dass Google sie lesen kann. Am Handy lädt sie schnell.</p></div><span class="problem__i" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span></li>
-        <li class="problem"><h3 class="problem__t">Vorbestellen per WhatsApp.</h3><div class="problem__text"><p class="problem__nervt"><span class="sr-only">Das Problem: </span>„Das Telefon steht nie still.“</p><p class="problem__p">Kunden schreiben mit einem Tipp, die Nachricht ist schon vorbereitet. Anrufen geht auch mit einem Tipp.</p></div><span class="problem__i" aria-hidden="true"><svg focusable="false"><use href="#i-wa"/></svg></span></li>
-        <li class="problem problem--stern"><h3 class="problem__t">Termine online buchen.</h3><div class="problem__text"><p class="problem__nervt"><span class="sr-only">Das Problem: </span>„Termine laufen über Zettel und Nachrichten.“</p><p class="problem__p">Kunden wählen Leistung und Zeit selbst. Sie sehen alle Termine an einem Ort.</p><span class="problem__tag">Auf Anfrage</span></div><span class="problem__i" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7.5 2.8v3.4M16.5 2.8v3.4M3.8 9h16.4M5.6 4.8h12.8c1 0 1.8.8 1.8 1.8v11.8c0 1-.8 1.8-1.8 1.8H5.6c-1 0-1.8-.8-1.8-1.8V6.6c0-1 .8-1.8 1.8-1.8z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="m8.6 14.4 2.3 2.3 4.5-4.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-        <li class="problem"><h3 class="problem__t">Aktuell bleiben.</h3><div class="problem__text"><p class="problem__nervt"><span class="sr-only">Das Problem: </span>„Die Seite ist veraltet, aber es fehlt die Zeit.“</p><p class="problem__p">Öffnungszeiten, Preise oder Fotos ändern? Eine Nachricht genügt, ich erledige es in 3 Werktagen.</p><span class="problem__tag">Mit Betreuung</span></div><span class="problem__i" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20 12a8 8 0 1 1-2.5-5.8M20.2 3.8v4.9h-4.9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+      <!-- Milchglas-Widgets (src/styles/glas.css, src/glas.js): jede Karte zeigt die Lösung als kleine Vorführung.
+           Die Vorführungen sind Schmuck (aria-hidden), der Text darüber sagt alles. Ohne JS oder ohne Bewegung steht der Endzustand. -->
+      <ul class="widgets">
+        <li class="widget widget--breit widget--suche">
+          <span class="widget__gross" aria-hidden="true">01</span><span class="widget__rand" aria-hidden="true"></span>
+          <div class="widget__kopf"><span class="widget__nr">&lt;01&gt;</span></div>
+          <h3 class="widget__t">Gefunden werden.</h3>
+          <p class="widget__nervt"><span class="sr-only">Das Problem: </span>„Bei Google finde ich Sie nicht.“</p>
+          <p class="widget__p">Ihre Seite ist so gebaut, dass Google sie lesen kann. Am Handy lädt sie schnell.</p>
+          <div class="demo demo--suche" aria-hidden="true">
+            <div class="suche__feld"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="suche__text" data-tippen>Friseur in der Nähe</span><i class="suche__strich"></i></div>
+            <div class="deck">
+              <div class="deck__karte deck__karte--3"><i></i><i></i></div>
+              <div class="deck__karte deck__karte--2"><i></i><i></i></div>
+              <div class="deck__karte deck__karte--1"><i></i><i></i></div>
+              <div class="deck__treffer"><span class="treffer__marke"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 9.5 5.6 4h12.8L20 9.5M4 9.5c0 1.5 1.2 2.6 2.7 2.6s2.6-1.1 2.6-2.6c0 1.5 1.2 2.6 2.7 2.6s2.7-1.1 2.7-2.6c0 1.5 1.1 2.6 2.6 2.6S20 11 20 9.5M4 9.5h16M5.6 12v8h12.8v-8M10 20v-4.6h4V20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="treffer__wer"><b>Ihr Betrieb</b><small>ihr-betrieb.at · Geöffnet</small></span><span class="treffer__knoepfe"><em>Website</em><em>Route</em><em>Anrufen</em></span></div>
+            </div>
+          </div>
+        </li>
+        <li class="widget widget--chat">
+          <span class="widget__gross" aria-hidden="true">02</span><span class="widget__rand" aria-hidden="true"></span>
+          <div class="widget__kopf"><span class="widget__nr">&lt;02&gt;</span></div>
+          <h3 class="widget__t">Vorbestellen per WhatsApp.</h3>
+          <p class="widget__nervt"><span class="sr-only">Das Problem: </span>„Das Telefon steht nie still.“</p>
+          <p class="widget__p">Kunden schreiben mit einem Tipp, die Nachricht ist schon vorbereitet. Anrufen geht auch mit einem Tipp.</p>
+          <div class="demo demo--chat" aria-hidden="true">
+            <div class="stapel">
+              <div class="note note--a"><p class="note__kopf"><span class="chat__wa"><svg focusable="false"><use href="#i-wa"/></svg></span><b>WhatsApp</b><small>jetzt</small></p><p class="note__text">„Ist morgen um 10 Uhr noch frei?“</p></div>
+              <div class="note note--b"><p class="note__kopf"><span class="chat__wa"><svg focusable="false"><use href="#i-wa"/></svg></span><b>WhatsApp</b><small>jetzt</small></p><p class="note__text">„Bitte zwei Stück für Samstag reservieren.“</p></div>
+              <div class="note note--c"><p class="note__kopf"><span class="chat__wa"><svg focusable="false"><use href="#i-wa"/></svg></span><b>WhatsApp</b><small>jetzt</small></p><p class="note__text">„Grüß Gott! Ich möchte für Samstag vorbestellen.“<svg class="note__haken" viewBox="0 0 18 11" focusable="false"><path d="m1 5.8 3.2 3.2L11 1.6M7.6 8.6l.6.6L17 1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></p></div>
+            </div>
+            <p class="wa-knopf"><span class="chat__wa"><svg focusable="false"><use href="#i-wa"/></svg></span>Vorbestellen per WhatsApp<i class="wa-knopf__tipp"></i></p>
+          </div>
+        </li>
+        <li class="widget widget--stern widget--termin">
+          <span class="widget__gross" aria-hidden="true">03</span><span class="widget__rand" aria-hidden="true"></span>
+          <div class="widget__kopf"><span class="widget__nr">&lt;03&gt;</span><span class="widget__tag">Auf Anfrage</span></div>
+          <h3 class="widget__t">Termine online buchen.</h3>
+          <p class="widget__nervt"><span class="sr-only">Das Problem: </span>„Termine laufen über Zettel und Nachrichten.“</p>
+          <p class="widget__p">Kunden wählen Leistung und Zeit selbst. Sie sehen alle Termine an einem Ort.</p>
+          <div class="demo demo--termin" aria-hidden="true">
+            <div class="woche">
+              <i class="woche__tag">Mo</i><i class="woche__tag">Di</i><i class="woche__tag">Mi</i><i class="woche__tag">Do</i><i class="woche__tag">Fr</i>
+              <i class="woche__zeit woche__zeit--1">9</i><i class="woche__zeit woche__zeit--3">11</i><i class="woche__zeit woche__zeit--5">13</i>
+              <b class="block b1">9:00</b><b class="block b2">12:00</b><b class="block b3">10:00</b><b class="block b4">9:00</b><b class="block b5">13:00</b><b class="block b6">11:00</b><b class="block b7">14:00</b>
+              <b class="block block--neu">14:00</b>
+            </div>
+            <p class="termin__ok"><svg viewBox="0 0 24 24" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Neu gebucht: Do, 14:00</p>
+          </div>
+        </li>
+        <li class="widget widget--breit widget--zeiten">
+          <span class="widget__gross" aria-hidden="true">04</span><span class="widget__rand" aria-hidden="true"></span>
+          <div class="widget__kopf"><span class="widget__nr">&lt;04&gt;</span><span class="widget__tag">Mit Betreuung</span></div>
+          <h3 class="widget__t">Aktuell bleiben.</h3>
+          <p class="widget__nervt"><span class="sr-only">Das Problem: </span>„Die Seite ist veraltet, aber es fehlt die Zeit.“</p>
+          <p class="widget__p">Öffnungszeiten, Preise oder Fotos ändern? Eine Nachricht genügt, ich erledige es in 3 Werktagen.</p>
+          <div class="demo demo--zeiten" aria-hidden="true">
+            <p class="zeiten__bitte"><span class="chat__wa"><svg focusable="false"><use href="#i-wa"/></svg></span>„Samstag ab jetzt bis 14 Uhr, bitte.“</p>
+            <div class="mini">
+              <div class="mini__seite mini__seite--alt">
+                <p class="mini__kopf"><b>Ihr Betrieb</b><span>Startseite · Kontakt</span></p>
+                <p class="mini__titel">Öffnungszeiten</p>
+                <p class="mini__zeile"><span>Mo – Fr</span><span>8 – 18 Uhr</span></p>
+                <p class="mini__zeile mini__zeile--sa"><span>Sa</span><span>8 – 13 Uhr</span></p>
+                <p class="mini__fuss">Stand: 2021</p>
+              </div>
+              <div class="mini__seite mini__seite--neu">
+                <p class="mini__kopf"><b>Ihr Betrieb</b><span>Termine · Kontakt</span></p>
+                <p class="mini__titel">Öffnungszeiten<em class="mini__neu">Aktualisiert</em></p>
+                <p class="mini__zeile"><span>Mo – Fr</span><span>8 – 18 Uhr</span></p>
+                <p class="mini__zeile mini__zeile--sa"><span>Sa</span><span>8 – 14 Uhr</span></p>
+                <p class="mini__fuss">Stand: heute</p>
+              </div>
+              <i class="mini__linie"></i>
+            </div>
+          </div>
+        </li>
       </ul>
       <p class="vier__frage">Nervt im Betrieb etwas anderes? <a href="https://api.whatsapp.com/send?phone=436764916144&amp;text=Gr%C3%BC%C3%9F%20Gott%2C%20Lazar!%20In%20meinem%20Betrieb%20nervt%20gerade%3A%20" target="_blank" rel="noopener">Schreiben Sie mir →</a></p>
-    </div></div>
+    </div>
   </section>
 
   <!-- ========== Arbeiten ========== -->
