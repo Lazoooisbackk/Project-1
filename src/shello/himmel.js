@@ -1,8 +1,17 @@
 // Der Himmel der Startseite als Umgebung: er spiegelt sich in Perle, Muschel und Kamera, und die Linse filmt ihn.
 import * as T from 'three';
 export const SONNE = new T.Vector3(-.93, .10, -.36).normalize();
+/* Kurz Luft lassen, damit die Seite zwischen zwei Aufbauschritten weiter scrollt */
+export const luft = (ms = 0) => new Promise((f) => setTimeout(f, ms));
+/* Grafikprogramme im Hintergrund uebersetzen: einmal fuer Bilder im Speicher (Spiegelung, Linse), einmal fuer den Schirm. Sonst steht die Seite beim ersten Bild. */
+export async function bereite(r, s, k, ziel, netze = [null]) {
+  const programme = new Map();
+  for (const n of netze) { r.setRenderTarget(ziel); let stoffe; try { stoffe = n ? r.compile(n, k, s) : r.compile(s, k); } finally { r.setRenderTarget(null); } stoffe.forEach((m) => { const q = r.properties.get(m).currentProgram; if (q) programme.set(m, q); }); await luft(); }
+  const alle = [...new Set(programme.values())]; let versuche = 0; do await luft(50); while (++versuche < 160 && !alle.every((q) => q.isReady()));   // jede Nachfrage haelt kurz an, darum selten fragen
+  return programme;
+}
 export async function baueHimmel(renderer, szene, bild) {
-  const foto = await new T.TextureLoader().loadAsync(bild);
+  const foto = await new T.TextureLoader().loadAsync(bild); if (foto.image.decode) await foto.image.decode().catch(() => {});
   foto.colorSpace = T.SRGBColorSpace; foto.wrapS = T.MirroredRepeatWrapping; foto.wrapT = T.ClampToEdgeWrapping;
   foto.generateMipmaps = false; foto.minFilter = T.LinearFilter;
   const mat = new T.ShaderMaterial({
@@ -26,7 +35,10 @@ export async function baueHimmel(renderer, szene, bild) {
   });
   const kugel = new T.Mesh(new T.SphereGeometry(60, 48, 32), mat); kugel.layers.set(1); kugel.renderOrder = -10; kugel.frustumCulled = false;
   const s = new T.Scene(); const k2 = kugel.clone(); k2.layers.set(0); s.add(k2);
-  const pm = new T.PMREMGenerator(renderer); const umgebung = pm.fromScene(s, .012, .1, 100).texture; pm.dispose();
+  const probe = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType }); await bereite(renderer, s, new T.PerspectiveCamera(), probe); renderer.setRenderTarget(probe); renderer.initTexture(foto); renderer.setRenderTarget(null); await luft();
+  const pm = new T.PMREMGenerator(renderer);
+  if (pm._setSize && pm._allocateTargets) { pm._setSize(256); pm._allocateTargets(); if (pm._blurMaterial) { const m = new T.Mesh(new T.PlaneGeometry(1, 1), pm._blurMaterial); await bereite(renderer, m, new T.OrthographicCamera(-1, 1, 1, -1, 0, 1), probe); } await luft(); }
+  const umgebung = pm.fromScene(s, .012, .1, 100).texture; pm.dispose(); probe.dispose(); await luft();
   szene.add(kugel); szene.environment = umgebung;
   return { kugel, umgebung, setzeLicht: (v) => { mat.uniforms.licht.value = v; } };
 }

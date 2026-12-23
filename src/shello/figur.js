@@ -1,6 +1,7 @@
 // Shello: schwarze Perle mit Gesicht, zwei biegsame Arme, zwei Beine, orange Muschel (unten Brett, oben Segel).
 import * as T from 'three';
 import { KORN } from './kamera.js';
+import { luft } from './himmel.js';
 export const BRETT_L = 3.35, BRETT_B = 3.5;
 const FARBEN = `vec3 oel(float t){ return .5 + .5 * cos(6.28318 * (t + vec3(0.0, .33, .67))); }`;
 
@@ -108,14 +109,14 @@ export class Arm {
     this.g.attributes.position.needsUpdate = this.g.attributes.normal.needsUpdate = true; }
 }
 
-export function baueShello(umgebung, spiegelLive, spiegelRuhig, daten) {
+export async function baueShello(umgebung, spiegelLive, spiegelRuhig, daten) {
   const perle = { value: new T.Vector4(0, 0, 0, 1) }; const fuss = { value: [new T.Vector4(0, 0, 0, .3), new T.Vector4(0, 0, 0, .3)] }; const st = stoffe(umgebung, perle, fuss);
   const haut = perlenStoff(spiegelLive, true), glied = perlenStoff(spiegelRuhig, false);
   const flug = new T.Group();                                  // alles, was fliegt
   const muschel = new T.Group(); flug.add(muschel);            // dreht sich beim Trick
   const brett = haelfte(BRETT_L, BRETT_B, .15, st, .34, .098); brett.rotation.x = Math.PI / 2; brett.scale.z = -1;   // liegt flach, Perlmutt nach oben
-  brett.position.set(0, 0, -1.55);
-  const segelHalter = new T.Group(); segelHalter.position.set(0, .16, -1.55); const segel = haelfte(BRETT_L * .98, BRETT_B * 1.04, .42, st, .16, .112); segelHalter.add(segel); segelHalter.rotation.x = -.30;
+  brett.position.set(0, 0, -1.55); await luft();
+  const segelHalter = new T.Group(); segelHalter.position.set(0, .16, -1.55); const segel = haelfte(BRETT_L * .98, BRETT_B * 1.04, .42, st, .16, .112); segelHalter.add(segel); segelHalter.rotation.x = -.30; await luft();
   const scharnier = new T.Mesh(new T.CapsuleGeometry(.17, .95, 8, 24), st.orange); scharnier.rotation.z = Math.PI / 2; scharnier.position.set(0, .06, -1.6);
   muschel.add(brett, segelHalter, scharnier);
   const koerper = new T.Group(); koerper.position.set(0, 1.22, .12); flug.add(koerper);

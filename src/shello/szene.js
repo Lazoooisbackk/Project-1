@@ -1,7 +1,7 @@
 // Shello mit der Kamera beim Kontakt. Kamera ziehen: Arm und Gimbal gehen mit. Freie Flaeche quer ziehen: alles drehen. Tippen: Shello, Bildschirm, Aufnahmeknopf.
 import * as T from 'three';
 import { ladeDaten } from './daten.js';
-import { baueHimmel } from './himmel.js';
+import { baueHimmel, bereite, luft } from './himmel.js';
 import { baueKamera, GROSS } from './kamera.js';
 import { baueShello } from './figur.js';
 const GELENK = new T.Vector3(.62, -.08, -.32), GELENK_RICHTUNG = new T.Vector3(.90, -.40, -.10).normalize();
@@ -16,10 +16,10 @@ let B = 1, H = 1, kasten = { left: 0, top: 0 };
 const r = new T.WebGLRenderer({ canvas: c, antialias: true, alpha: true, powerPreference: 'high-performance' });
 r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
 const s = new T.Scene(), k = new T.PerspectiveCamera(28, 1, .1, 200);
-const [h, daten] = await Promise.all([baueHimmel(r, s, '/hero/himmel-v2-1920.webp'), ladeDaten('/shello/shello.bin')]); const o = baueKamera(h.umgebung, daten.kamera);
+const [h, daten] = await Promise.all([baueHimmel(r, s, '/hero/himmel-v2-1920.webp'), ladeDaten('/shello/shello.bin')]); await luft(); const o = baueKamera(h.umgebung, daten.kamera); await luft();
 const wuerfel = (n) => new T.WebGLCubeRenderTarget(n, { type: T.HalfFloatType, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter });
 const wL = wuerfel(handy ? 256 : 448), wR = wuerfel(192), kL = new T.CubeCamera(.05, 100, wL), kR = new T.CubeCamera(.05, 100, wR); kL.layers.enable(1); kR.layers.enable(1);
-const sh = baueShello(h.umgebung, wL.texture, wR.texture, daten), welt = new T.Group(); s.add(welt, kL, kR); h.setzeLicht(.7); kR.update(r, s);
+const sh = await baueShello(h.umgebung, wL.texture, wR.texture, daten), welt = new T.Group(); await luft(); s.add(welt, kL, kR); h.setzeLicht(.7); kR.update(r, s);
 welt.add(sh.flug, sh.armHalt.netz, sh.armFrei.netz, sh.winkHand, o.kamera); o.kamera.add(sh.faust);
 const sonne = new T.DirectionalLight(0xffb27a, 2.4), oben = new T.DirectionalLight(0xdfe8ff, .7); sonne.position.set(-6, 1.4, -2.2); oben.position.set(-1, 6, 5); s.add(sonne, oben);
 
@@ -166,12 +166,19 @@ function rechne(dt, jetzt) {
 }
 /* Fuer die Linse schaut er direkt in die Linse, damit man auf dem Bildschirm und auf dem Foto sein Gesicht sieht */
 function insBild(l) { sh.koerper.worldToLocal(l.getWorldPosition(a1)); sh.haut.uniforms.blick.value.set(Math.atan2(a1.x, a1.z), Math.atan2(a1.y, Math.hypot(a1.x, a1.z)) * .82); }
-function zeichne() {
-  const jedes = handy ? 3 : 2; bildNr++;
-  if (bildNr % jedes === 1 || bildNr < 3) { sh.kugel.visible = false; h.setzeLicht(.55); kL.position.copy(m0); kL.update(r, s); sh.kugel.visible = true; }
-  if (bildNr % jedes === 0 || bildNr < 3) { h.setzeLicht(0); insBild(o.linse); r.setRenderTarget(o.ziel); r.render(s, o.linse); r.setRenderTarget(null); sh.haut.uniforms.blick.value.copy(kW); }
-  r.render(s, k);
+function spiegle() { sh.kugel.visible = false; h.setzeLicht(.55); kL.position.copy(m0); kL.update(r, s); sh.kugel.visible = true; }
+function filme() { h.setzeLicht(0); insBild(o.linse); r.setRenderTarget(o.ziel); r.render(s, o.linse); r.setRenderTarget(null); sh.haut.uniforms.blick.value.copy(kW); }
+/* Jedes Material einmal klein vorzeichnen, mit Luft dazwischen: so verteilt sich die erste Arbeit der Grafikkarte, statt die Seite anzuhalten */
+async function waermeAuf() {
+  const netze = [], nachStoff = new Map(); s.traverse((m) => { if (m.isMesh && m.visible) { netze.push(m); nachStoff.set(m.material, [...(nachStoff.get(m.material) || []), m]); } });
+  const probe = (samples) => new T.WebGLRenderTarget(64, 64, { type: T.HalfFloatType, samples }), proben = [probe(4), probe(0), null];
+  const muster = [...nachStoff.values()].map((g) => g[0]), speicher = await bereite(r, s, k, proben[0], muster), schirm = await bereite(r, s, k, null, muster);
+  r.setRenderTarget(o.ziel); r.setRenderTarget(wL); r.setRenderTarget(null); k.layers.enable(1); netze.forEach((m) => { m.visible = false; });
+  for (const p of proben) { const da = new Set(); if (!p) k.layers.disable(1);
+    for (const [stoff, g] of nachStoff) { const q = (p ? speicher : schirm).get(stoff); if (p !== proben[0] && da.has(q)) continue; da.add(q); g.forEach((m) => { m.visible = true; }); r.setRenderTarget(p); r.render(s, k); r.setRenderTarget(null); g.forEach((m) => { m.visible = false; }); await luft(); } }
+  netze.forEach((m) => { m.visible = true; }); proben.forEach((p) => p && p.dispose());
 }
+function zeichne() { const jedes = handy ? 3 : 2; bildNr++; if (bildNr % jedes === 1) spiegle(); if (bildNr % jedes === 0) filme(); r.render(s, k); }
 /* Hinweis haengt an der Kamera, bis man sie zum ersten Mal anfasst */
 function hinweis() { if (benutzt) return; o.kamera.localToWorld(a1.set(0, 2.42, 0)).project(k); const x = (a1.x * .5 + .5) * B, y = (.5 - a1.y * .5) * H; tipp.style.transform = `translate(${klemme(x, 78, B - 78).toFixed(1)}px,${Math.max(14, y - 40).toFixed(1)}px) translateX(-50%)`; tipp.classList.add('da'); }
 /* Nur rechnen, wenn man es sieht. Wird es zu langsam, sinkt zuerst die Schaerfe. */
@@ -181,7 +188,7 @@ const bild = (t) => {
   if (roh < .25) { summe += roh; if (++anzahl === 90) { if (summe / anzahl > .024 && guete < FEIN.length - 1) { guete++; groesse(); } summe = anzahl = 0; } }
 };
 const schalte = () => { const soll = sichtbar && !document.hidden; if (soll === an) return; an = soll; tAlt = performance.now(); summe = anzahl = 0; r.setAnimationLoop(an ? bild : null); };
-rechne(.016, performance.now()); if (r.compileAsync) await r.compileAsync(s, k); zeichne(); hinweis(); halter.classList.add('ist-bereit');
+rechne(.016, performance.now()); await waermeAuf(); spiegle(); await luft(); filme(); await luft(); r.render(s, k); hinweis(); halter.classList.add('ist-bereit');
 new IntersectionObserver((es) => { sichtbar = es[es.length - 1].isIntersecting; schalte(); }, { rootMargin: '80px' }).observe(halter); document.addEventListener('visibilitychange', schalte);
 return { r, s, k, o, sh, tat, welt, dreheAuf: (w) => { drehZiel = w; }, zustand: () => ({ zerlegt, schirmQuer, linseZuDir, trick, guete, an, hand: hand.toArray() }) };
 }

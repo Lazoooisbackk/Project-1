@@ -1,5 +1,6 @@
 // Liest public/shello/shello.bin (gzip): Kamerateile, Haende und Beine. Gepackt mit einem eigenen Skript, siehe Aufbau dort: Laenge, JSON-Kopf, Puffer.
 import * as T from 'three';
+import { luft } from './himmel.js';
 export async function ladeDaten(adresse) {
   const a = await fetch(adresse); if (!a.ok) throw new Error('Modell fehlt');
   const buf = await new Response(a.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
@@ -17,6 +18,6 @@ export async function ladeDaten(adresse) {
     return g;
   };
   const stoffe = kopf.stoffe.map((m) => new T.MeshStandardMaterial({ name: m.name, color: new T.Color().setRGB(...m.farbe, T.LinearSRGBColorSpace), roughness: m.rau, metalness: m.metall }));
-  const kamera = new T.Group(); for (const t of kopf.teile) { const g = new T.Group(); g.name = t.n; t.netze.forEach((e) => g.add(new T.Mesh(form(e), stoffe[e.s]))); kamera.add(g); }
+  const kamera = new T.Group(); for (const t of kopf.teile) { const g = new T.Group(); g.name = t.n; t.netze.forEach((e) => g.add(new T.Mesh(form(e), stoffe[e.s]))); kamera.add(g); await luft(); }
   return { kamera, faust: form(kopf.glieder.faust), wink: form(kopf.glieder.wink), bein: form(kopf.glieder.bein) };
 }
