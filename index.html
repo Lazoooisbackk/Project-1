@@ -374,7 +374,7 @@
 
       <!-- Shello, das Maskottchen, mit der Kamera in der Hand: echtes 3D, lädt erst kurz vor dem Kontakt. Skript: src/shello/laden.js -->
       <div class="shello" data-shello role="group" aria-label="Shello, eine schwarze Perle auf einer orangen Muschel, filmt sich mit einer kleinen Kamera">
-        <img class="shello__poster" src="/shello/shello-poster.webp" width="1200" height="800" alt="" loading="lazy" decoding="async">
+        <picture><source media="(max-width: 900px) and (orientation: portrait)" srcset="/shello/shello-hoch.webp" width="900" height="1500"><img class="shello__poster" src="/shello/shello-quer.webp" width="1600" height="800" alt="" fetchpriority="low" decoding="async"></picture>
         <span class="shello__tipp" data-tipp aria-hidden="true">Kamera ziehen</span>
         <div class="shello__leiste" data-leiste>
           <button type="button" data-tat="trick">Trick</button>
@@ -385,7 +385,7 @@
         </div>
         <figure class="shello__foto" data-foto hidden>
           <img alt="Foto von Shello, aufgenommen mit seiner Kamera">
-          <figcaption><a download="shello.jpg">Speichern</a><button type="button">Schließen</button></figcaption>
+          <figcaption><button type="button">Schließen</button></figcaption>
         </figure>
         <div class="shello__blitz" data-blitz aria-hidden="true"></div>
       </div>
